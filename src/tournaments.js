@@ -1,5 +1,7 @@
-import {heroForId} from './hero-copies.js?v=0.53.6';
-import {championshipTeamError} from './championship-battle.js?v=0.53.6';
+import {pacificMidnight} from './competition-calendar.js?v=0.53.7';
+export {pacificMidnight} from './competition-calendar.js?v=0.53.7';
+import {heroForId} from './hero-copies.js?v=0.53.7';
+import {championshipTeamError} from './championship-battle.js?v=0.53.7';
 export const FIRST_TOURNAMENT_MONTH='2027-02-01';
 export const TOURNAMENT_RULES=[
  {id:'rares',name:'Only Rares',rarities:['rare']},
@@ -14,12 +16,16 @@ export const TOURNAMENT_RULES=[
  {id:'rares-no-yellow',name:'Only Rares · No Yellow',rarities:['rare'],bannedColors:['yellow']},
  {id:'rares-no-blue-purple',name:'Only Rares · No Blue or Purple',rarities:['rare'],bannedColors:['blue','purple']}
 ];
-export const validTournamentMonth=m=>typeof m==='string'&&/^\d{4}-\d{2}-01$/.test(m)&&m>=FIRST_TOURNAMENT_MONTH&&Number.isFinite(Date.parse(m+'T12:00:00Z'))&&new Date(m+'T12:00:00Z').toISOString().slice(0,10)===m;
-export function tournamentRule(month){if(!validTournamentMonth(month))throw Error('Unknown tournament month.');const [y,m]=month.split('-').map(Number),[fy,fm]=FIRST_TOURNAMENT_MONTH.split('-').map(Number);return TOURNAMENT_RULES[((y-fy)*12+m-fm)%TOURNAMENT_RULES.length];}
-function midnight(date){const [y,m,d]=date.split('-').map(Number);let t=Date.UTC(y,m-1,d,8);for(let i=0;i<3;i++){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(t)),get=k=>Number(parts.find(p=>p.type===k).value);t+=Date.UTC(y,m-1,d)-Date.UTC(get('year'),get('month')-1,get('day'),get('hour'),get('minute'));}return new Date(t);}
+// Legacy API/database field "month" now identifies a tournament's start date.
+export const TOURNAMENT_DAYS=7,TOURNAMENT_CYCLE_DAYS=14;
+const dayMs=86400000,firstDay=Date.parse(FIRST_TOURNAMENT_MONTH+'T00:00:00Z');
+export const addTournamentDays=(date,days)=>new Date(Date.parse(date+'T00:00:00Z')+days*dayMs).toISOString().slice(0,10);
+export const validTournamentMonth=m=>typeof m==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m)&&Number.isFinite(Date.parse(m+'T00:00:00Z'))&&new Date(m+'T00:00:00Z').toISOString().slice(0,10)===m&&Date.parse(m+'T00:00:00Z')>=firstDay&&(Date.parse(m+'T00:00:00Z')-firstDay)%(14*dayMs)===0;
+export function tournamentRule(start){if(!validTournamentMonth(start))throw Error('Unknown tournament.');return TOURNAMENT_RULES[((Date.parse(start+'T00:00:00Z')-firstDay)/dayMs/14)%TOURNAMENT_RULES.length];}
 export function tournamentCalendar(now=new Date(),requested){
- const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit'}).formatToParts(now),get=k=>parts.find(p=>p.type===k).value,current=`${get('year')}-${get('month')}-01`,month=requested||(current<FIRST_TOURNAMENT_MONTH?FIRST_TOURNAMENT_MONTH:current);if(!validTournamentMonth(month))throw Error('Unknown tournament month.');
- const [y,m]=month.split('-').map(Number),nextMonth=new Date(Date.UTC(y,m,1)).toISOString().slice(0,10),signupDate=new Date(Date.UTC(y,m-1,-1)).toISOString().slice(0,10),start=midnight(month),end=midnight(nextMonth),opens=midnight(signupDate),phase=now<opens?'upcoming':now<start?'signup':now<end?'active':'closed';
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).filter(p=>p.type!=='literal').map(p=>[p.type,p.value])),day=Date.parse(`${parts.year}-${parts.month}-${parts.day}T00:00:00Z`),elapsed=Math.max(0,Math.floor((day-firstDay)/dayMs));
+ const cycle=Math.floor(elapsed/14)+(elapsed%14>=7?1:0),month=requested||addTournamentDays(FIRST_TOURNAMENT_MONTH,cycle*14);if(!validTournamentMonth(month))throw Error('Unknown tournament.');
+ const nextMonth=addTournamentDays(month,14),start=pacificMidnight(month),end=pacificMidnight(addTournamentDays(month,7)),opens=pacificMidnight(addTournamentDays(month,-2)),phase=now<opens?'upcoming':now<start?'signup':now<end?'active':'closed';
  return {month,nextMonth,rule:tournamentRule(month),startsAt:start.toISOString(),signupOpensAt:opens.toISOString(),closesAt:end.toISOString(),phase};
 }
 export function tournamentTeamError(ids,profile,roster,month){

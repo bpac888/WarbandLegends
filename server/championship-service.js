@@ -24,14 +24,14 @@ export async function runChampionshipRequest({action,input,user,upstream,configu
   return rpc('championship_publish',{player:user.id,player_name:profile.name,attack:profile.team,defense,snapshot});
  }
  if(action==='championship-start'){
-  if(!/^[0-9a-f-]{36}$/i.test(input.opponent||'')||input.opponent===user.id)fail(400,'Choose another player’s defense.');
-  const {profile}=await getProfile(),rows=await query(`/rest/v1/championship_teams?user_id=in.(${user.id},${input.opponent})&select=*`),own=rows.find(t=>t.user_id===user.id),rival=rows.find(t=>t.user_id===input.opponent);
+  const opponent=await rpc('championship_random_opponent',{player:user.id});
+  const {profile}=await getProfile(),rows=await query(`/rest/v1/championship_teams?user_id=in.(${user.id},${opponent})&select=*`),own=rows.find(t=>t.user_id===user.id),rival=rows.find(t=>t.user_id===opponent);
   if(!own?.defense_ids?.length)fail(409,'Select your active defense team from Teams first.');if(!rival)fail(409,'This defense is unavailable. Refresh the field.');
   const error=championshipTeamError(profile.team,profile,roster);if(error)fail(409,error);
-  const {profile:defenderProfile}=await getProfile(input.opponent);
-  const defenseError=championshipTeamError(rival.defense_ids,defenderProfile,roster);if(defenseError)fail(409,'This defense needs an updated team. Choose another opponent.');
+  const {profile:defenderProfile}=await getProfile(opponent);
+  const defenseError=championshipTeamError(rival.defense_ids,defenderProfile,roster);if(defenseError)fail(409,'An opponent’s defense is unavailable. Try Battle again.');
   const attack=championshipSnapshot(profile,profile.team,roster),defense=championshipSnapshot(defenderProfile,rival.defense_ids,roster),id=randomUUID(),state=createChampionshipBattle(roster,attack,defense,randomInt(1,0x100000000),id);
-  return rpc('championship_start',{player:user.id,rival:input.opponent,battle_id:id,state,defense_updated:rival.updated_at});
+  return rpc('championship_start',{player:user.id,rival:opponent,battle_id:id,state,defense_updated:rival.updated_at});
  }
  if(action==='championship-finish'){
   if(!/^[0-9a-f-]{36}$/i.test(input.id||''))fail(400,'Unknown battle.');

@@ -1,16 +1,17 @@
-import {TITANS,TITAN_RULES} from './titan-catalog.js?v=0.53.6';
-import {CHAMPIONSHIP_RULES} from './championship-catalog.js?v=0.53.6';
-import {initializeWeekly,weeklyRunes,weeklyDamage,weeklyCopy,weeklyMirror,weeklyBeforeEnemies,weeklyFinish,weeklyAfterAction,weeklyUnitSpecial} from './weekly-combat.js?v=0.53.6';
-import {weeklyWindow,weeklyDetails,validWeeklyBattle} from './weekly.js?v=0.53.6';
-import {factionRule,initializeFactionBonuses,factionUpkeep,validFactionState} from './faction-bonuses.js?v=0.53.6';
-import {awakenedStats,normalLevelCap,ASCENSION_CAPS,LIMIT_BREAK_BUFF_TURNS} from './ascension.js?v=0.53.6';
-import {specialPlan,describeSpecial,specialTargeting,enemyTargetLabel} from './special-plan.js?v=0.53.6';
-import {SCENARIOS,validScenario} from './chapter.js?v=0.53.6';
+import {EVENT_BOSSES} from './special-events.js?v=0.53.7';
+import {TITANS,TITAN_RULES} from './titan-catalog.js?v=0.53.7';
+import {CHAMPIONSHIP_RULES} from './championship-catalog.js?v=0.53.7';
+import {initializeWeekly,weeklyRunes,weeklyDamage,weeklyCopy,weeklyMirror,weeklyBeforeEnemies,weeklyFinish,weeklyAfterAction,weeklyUnitSpecial} from './weekly-combat.js?v=0.53.7';
+import {weeklyWindow,weeklyDetails,validWeeklyBattle} from './weekly.js?v=0.53.7';
+import {factionRule,initializeFactionBonuses,factionUpkeep,validFactionState} from './faction-bonuses.js?v=0.53.7';
+import {awakenedStats,normalLevelCap,ASCENSION_CAPS,LIMIT_BREAK_BUFF_TURNS} from './ascension.js?v=0.53.7';
+import {specialPlan,describeSpecial,specialTargeting,enemyTargetLabel} from './special-plan.js?v=0.53.7';
+import {SCENARIOS,validScenario} from './chapter.js?v=0.53.7';
 // Pure, deterministic combat. No network, UI, original-game API, or shared saves.
-import {EFFECTS,BUFFS,DEBUFFS,DOTS,OPPOSITES,effectName} from './effects.js?v=0.53.6';
-import {statsAtLevel,levelCap} from './development.js?v=0.53.6';
-import {CAMPAIGN_STAGES,getEncounter,encounterAppearance,enemyLanes} from './encounters.js?v=0.53.6';
-export {effectName} from './effects.js?v=0.53.6';
+import {EFFECTS,BUFFS,DEBUFFS,DOTS,OPPOSITES,effectName} from './effects.js?v=0.53.7';
+import {statsAtLevel,levelCap} from './development.js?v=0.53.7';
+import {CAMPAIGN_STAGES,getEncounter,encounterAppearance,enemyLanes} from './encounters.js?v=0.53.7';
+export {effectName} from './effects.js?v=0.53.7';
 export const VERSION = 3;
 export const COLS = 7, ROWS = 5, SIZE = COLS * ROWS;
 export const COLORS = ['red', 'green', 'blue', 'yellow', 'purple'];
@@ -103,8 +104,8 @@ export function createBattle(roster,teamIds,stageId=STAGES[0].id,seed=Date.now()
     state.championship={id:options.matchId,practice:options.practice===true};
     for(const enemy of state.enemies){enemy.championshipDefender=true;const source=byId.get(enemy.id),d=options.defense;enemy.level=Math.max(1,Math.min(levelCap(source),Math.trunc(d.levels?.[enemy.id])||1));const tier=Math.max(0,Math.min(ASCENSION_CAPS[source.rarity].length-1,Math.trunc(d.ascensions?.[enemy.id])||0)),rank=source.rarity!=='common'&&tier===ASCENSION_CAPS[source.rarity].length-1?Math.max(0,Math.min(2,Math.trunc(d.awakenings?.[enemy.id])||0)):0;if(rank)enemy.awakening=rank;Object.assign(enemy,awakenedStats(statsAtLevel(source,enemy.level),rank,tier));enemy.maxHp=enemy.hp;}
   }
-  if(stage.mode==='titans'){
-    const titan=TITANS[stage.titanIndex],enemy=state.enemies[0];state.titan={month:options.titanMonth,index:stage.titanIndex,initialHp:options.titanHp||titan.health};state.championship={id:options.matchId,practice:false};enemy.titanBoss=true;enemy.name=titan.name;enemy.portrait=titan.art;enemy.color=titan.color;enemy.dualColors=titan.dualColors;enemy.neutralAffinity=!!titan.dualColors;enemy.passive=null;enemy.faction='titan';enemy.role='attack';enemy.special=clone(titan.special);enemy.manaSpeed='slow';enemy.manaMax=12;enemy.maxHp=options.titanMaxHp||titan.health;enemy.hp=options.titanHp||titan.health;
+  if(['titans','special-event'].includes(stage.mode)){
+    const titan=stage.mode==='special-event'?EVENT_BOSSES[stage.raidIndex]:TITANS[stage.titanIndex],enemy=state.enemies[0];if(stage.mode==='special-event')state.specialEvent={eventId:stage.eventId,key:options.titanMonth};state.titan={month:options.titanMonth,index:stage.raidIndex??stage.titanIndex,initialHp:options.titanHp||titan.health};state.championship={id:options.matchId,practice:false};enemy.titanBoss=true;enemy.name=titan.name;enemy.portrait=titan.art;enemy.color=titan.color;enemy.dualColors=titan.dualColors;enemy.neutralAffinity=!!titan.dualColors;enemy.passive=null;enemy.faction='titan';enemy.role='attack';enemy.special=clone(titan.special);enemy.manaSpeed='slow';enemy.manaMax=12;enemy.maxHp=options.titanMaxHp||titan.health;enemy.hp=options.titanHp||titan.health;
   }
   encounterAppearance(state);
   state.board=freshBoard(state);message(state,`${stage.name} · Match runes to awaken your warband.`);
@@ -194,7 +195,7 @@ function finish(state) {
   weeklyFinish(state,{gainMana,log:message});
   if(!living(state.enemies).length){state.phase='victory';message(state,'VICTORY · The runes fall silent.','victory');}
   else if(!living(state.heroes).length){state.phase='defeat';message(state,'DEFEAT · Your warband will rise again.','damage');}
-  if(state.titan&&state.phase==='playing'&&state.moves>=TITAN_RULES.moves){state.phase='defeat';message(state,'Titan attack complete · 30 moves reached.','neutral');}
+  if(state.titan&&state.phase==='playing'&&state.moves>=TITAN_RULES.moves){state.phase='defeat';message(state,'Attack complete · 30 moves reached.','neutral');}
   if(state.championship&&state.phase==='playing'&&state.moves>=CHAMPIONSHIP_RULES.maxMoves){state.phase='defeat';message(state,'The defense holds · 150-move limit reached.','damage');}
   return state.phase!=='playing';
 }
@@ -370,15 +371,17 @@ export function validateSave(value,roster) {
   if(!['playing','victory','defeat'].includes(value.phase)||!Array.isArray(value.board)||value.board.length!==SIZE||value.board.some(t=>!t||!COLORS.includes(t.color)||!integer(t.id,1)||t.id>=value.nextTile||!([null,'blast','prism'].includes(t.special))))return false;
   if(value.eventWindow!==undefined&&(getEncounter(value.stageId)?.mode!=='event'||typeof value.eventWindow!=='string'||!value.eventWindow.startsWith(getEncounter(value.stageId).eventId+':')||!/^\w+:\d{4}-(0[1-9]|1[0-2])$/.test(value.eventWindow)))return false;
   if(!validScenario(value,getEncounter(value.stageId))||!validWeeklyBattle(value,getEncounter(value.stageId)))return false;
-  if(Boolean(value.titan)!==(getEncounter(value.stageId).mode==='titans')||value.titan&&(!TITANS[value.titan.index]||getEncounter(value.stageId).titanIndex!==value.titan.index))return false;
+  const encounter=getEncounter(value.stageId),raidBoss=encounter.mode==='special-event'?EVENT_BOSSES[encounter.raidIndex]:TITANS[encounter.titanIndex];
+  if(Boolean(value.titan)!==['titans','special-event'].includes(encounter.mode)||value.titan&&(!raidBoss||(encounter.raidIndex??encounter.titanIndex)!==value.titan.index))return false;
+  if(encounter.mode==='special-event'&&(!value.specialEvent||value.specialEvent.eventId!==encounter.eventId||value.specialEvent.key!==value.titan.month))return false;
   const ids=new Set(roster.map(c=>c.id));
   if(!Array.isArray(value.heroes)||value.heroes.length!==5||!Array.isArray(value.enemies)||value.enemies.length!==getEncounter(value.stageId).enemyIds.length)return false;
   if(value.heroes?.some(u=>!u||u.awakening!==undefined&&(!integer(u.awakening,1)||u.awakening>2||u.level<normalLevelCap(roster.find(c=>c.id===u.id)||{rarity:'common'})+(u.awakening-1)*5)))return false;
   if(value.progression!==undefined&&(value.progression!==true||typeof value.sandbox!=='boolean'||value.heroes.some(u=>!u||!ids.has(u.id)||!integer(u.level,1)||u.level>levelCap(roster.find(c=>c.id===u.id)))))return false;
   if(new Set(value.board.map(t=>t.id)).size!==SIZE||new Set(value.heroes.map(u=>u.id)).size!==5)return false;
   const units=[...value.heroes,...value.enemies];
-  if(units.some(u=>!u||!ids.has(u.id)||!COLORS.includes(u.color)||!u.effects||Array.isArray(u.effects)||typeof u.effects!=='object'||!['attack','defense','support'].includes(u.role)||!Number.isFinite(u.hp)||!Number.isFinite(u.maxHp)||u.maxHp<=0||u.hp<0||u.hp>u.maxHp||!Number.isFinite(u.atk)||u.atk<0||!Number.isFinite(u.def)||u.def<0||!Number.isFinite(u.mana)||u.mana<0||u.mana>u.manaMax||u.manaMax!==(value.titan&&u.side==='enemy'?TITANS[value.titan.index]?.special:weeklyUnitSpecial(value,u,roster.find(c=>c.id===u.id))).levels.at(-1)?.tiles||!Number.isFinite(u.shield)||u.shield<0||!integer(u.actions)))return false;
-  if(units.some(u=>JSON.stringify(u.special)!==JSON.stringify((value.titan&&u.side==='enemy'?TITANS[value.titan.index]?.special:weeklyUnitSpecial(value,u,roster.find(c=>c.id===u.id))))))return false;
+  if(units.some(u=>!u||!ids.has(u.id)||!COLORS.includes(u.color)||!u.effects||Array.isArray(u.effects)||typeof u.effects!=='object'||!['attack','defense','support'].includes(u.role)||!Number.isFinite(u.hp)||!Number.isFinite(u.maxHp)||u.maxHp<=0||u.hp<0||u.hp>u.maxHp||!Number.isFinite(u.atk)||u.atk<0||!Number.isFinite(u.def)||u.def<0||!Number.isFinite(u.mana)||u.mana<0||u.mana>u.manaMax||u.manaMax!==(value.titan&&u.side==='enemy'?raidBoss?.special:weeklyUnitSpecial(value,u,roster.find(c=>c.id===u.id))).levels.at(-1)?.tiles||!Number.isFinite(u.shield)||u.shield<0||!integer(u.actions)))return false;
+  if(units.some(u=>JSON.stringify(u.special)!==JSON.stringify((value.titan&&u.side==='enemy'?raidBoss?.special:weeklyUnitSpecial(value,u,roster.find(c=>c.id===u.id))))))return false;
   if(units.some(u=>Object.entries(u.effects).some(([id,e])=>!BUFFS.has(id)&&!DEBUFFS.has(id)||!e||!integer(e.turns,1)||e.turns>4||e.turns>3&&!e.factionExtended||e.factionExtended!==undefined&&(e.factionExtended!==true||!DEBUFFS.has(id)||u.side!=='enemy'||!units.some(t=>t.uid===e.source&&t.side==='hero'&&factionRule(t).extendChance))||!integer(e.appliedMove)||e.appliedMove>value.moves||!units.some(t=>t.uid===e.source))))return false;
   if(value.heroes.some((u,i)=>u.uid!==`hero-${i}`||u.side!=='hero')||value.enemies.some((u,i)=>u.uid!==`enemy-${i}`||u.side!=='enemy'||!integer(u.countdown)||!integer(u.baseCountdown,1)||!Array.isArray(u.lanes)||JSON.stringify(u.lanes)!==JSON.stringify(enemyLanes(i,value.enemies.length))))return false;
   if(!validFactionState(value,roster))return false;

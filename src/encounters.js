@@ -1,8 +1,9 @@
-import {TITAN_STAGES} from './titan-catalog.js?v=0.53.6';
-import {CHAMPIONSHIP_STAGE} from './championship-catalog.js?v=0.53.6';
-import {WEEKLY_STAGES,weeklyWindow} from './weekly.js?v=0.53.6';
-import {authoredStage} from './chapter.js?v=0.53.6';
-import {ARENA_STAGES,EVENT_STAGES,SPECIAL_EVENTS,eventWindow,eventAttemptsLeft} from './modes.js?v=0.53.6';
+import {SPECIAL_EVENT_STAGES} from './special-events.js?v=0.53.7';
+import {TITAN_STAGES} from './titan-catalog.js?v=0.53.7';
+import {CHAMPIONSHIP_STAGE} from './championship-catalog.js?v=0.53.7';
+import {WEEKLY_STAGES,weeklyWindow} from './weekly.js?v=0.53.7';
+import {authoredStage} from './chapter.js?v=0.53.7';
+import {ARENA_STAGES,EVENT_STAGES,SPECIAL_EVENTS,eventWindow,eventAttemptsLeft} from './modes.js?v=0.53.7';
 // Independent Legends encounters. Structure/names/art adapted from the owner's source game.
 export const DIFFICULTIES=[
  {id:'normal',label:'Normal',realm:'The First Crossing',description:'A living realm. The first shadows gather.',art:'assets/scenes/world-map.svg',mult:1,color:'#92c99c'},
@@ -20,7 +21,8 @@ const formations=[
  ['ghoul_scavenger','necropolis_titan','cinder_mender_vessa'],['pit_grunt','archangel_lucifer','demon_witchblade'],
  ['dragon_samurai_kenshin','dragon_empress','jade_mender_lian'],['shadow_thrall','yshmir_worldwound','umbral_hierarch'],
 ];
-// The final Nightmare encounters resolve the campaign story. Other formations stay unchanged.
+export const CAMPAIGN_GIANTS={6:{source:'crimson_praetor',name:'Ember Colossus',portrait:'assets/titans/ember.webp'},11:{source:'elder_rootmother',name:'Worldroot Guardian',portrait:'assets/titans/verdant.webp'},16:{source:'ice_shaman_sigrid',name:'Glacier Behemoth',portrait:'assets/titans/frost.webp'},21:{source:'yshmir_worldwound',name:'Eclipse Sovereign',portrait:'assets/titans/ultimate.webp'}};
+// Keep the final Nightmare story encounters; former Titan artwork is reused on four ordinary road enemies.
 const nightmareFinale={20:['spore_engineer','plague_doctor','cursed_acolyte'],25:['fjordwatch_hald','yshmir_worldwound','rimebow_tessa']};
 const route=[[15,77],[20,70],[25,63],[30,57],[34,50],[29,44],[23,39],[22,32],[28,27],[35,24],[43,28],[49,34],[56,37],[61,32],[63,25],[60,18],[53,15],[46,19],[40,14],[42,7],[54,7],[68,12],[77,18],[83,25],[90,14]];
 export const CAMPAIGN_STAGES=DIFFICULTIES.flatMap((diff,d)=>STAGE_NAMES.map((name,i)=>{
@@ -29,7 +31,7 @@ export const CAMPAIGN_STAGES=DIFFICULTIES.flatMap((diff,d)=>STAGE_NAMES.map((nam
  const stats=base.map((v,k)=>Math.round(v*diff.mult*(boss?(k===0?1.08:1.03):1)));
  const authored=authoredStage(n),formation=(diff.id==='nightmare'&&nightmareFinale[n])||authored?.enemyIds||(i<3?formations[i]:formations[(i+(d*3))%formations.length]);
  const legacyReward=[{gold:50,xp:80},{gold:75,xp:120},{gold:100,xp:180}][i];
- return {id:d===0&&i<3?legacyIds[i]:`campaign-${diff.id}-${String(n).padStart(2,'0')}`,mode:'campaign',difficulty:diff.id,number:n,name,region:['Emberfall','Frostwake','Umbra'][i]||['The Golden March','Thornwild Reach','The Broken Crown','The Eclipse Road','Worldwound'][Math.floor(i/5)],description:authored?.story||(boss?'Defeat the guardian who holds this crossing.':'Break the warband guarding the road.'),...(authored?{chapter:authored.chapter,tactic:authored.tactic,tacticLabel:authored.label,objective:'Defeat the enemy warband.',opening:authored.opening,scenario:authored.scenario,...(authored.bossHp?{bossHp:authored.bossHp}:{})}:{}),enemyIds:formation,hp:i===0?.7:i===1?1:1.2,atk:i===0?.65:.9,countdown:d===2?2:3,stats,boss,map:route[i],art:diff.art,portrait:`assets/champions/${formation[1]}.webp`,recommendedLevel:Math.min(80,Math.round(1+i*1.7+d*17)),rewards:d===0&&legacyReward?legacyReward:{gold:Math.round((80+n*9)*diff.mult),xp:Math.round((120+n*15)*diff.mult)}};
+ return {id:d===0&&i<3?legacyIds[i]:`campaign-${diff.id}-${String(n).padStart(2,'0')}`,mode:'campaign',difficulty:diff.id,number:n,name,region:['Emberfall','Frostwake','Umbra'][i]||['The Golden March','Thornwild Reach','The Broken Crown','The Eclipse Road','Worldwound'][Math.floor(i/5)],description:authored?.story||(boss?'Defeat the guardian who holds this crossing.':'Break the warband guarding the road.'),...(authored?{chapter:authored.chapter,tactic:authored.tactic,tacticLabel:authored.label,objective:'Defeat the enemy warband.',opening:authored.opening,scenario:authored.scenario,...(authored.bossHp?{bossHp:authored.bossHp}:{})}:{}),enemyIds:CAMPAIGN_GIANTS[n]?[formation[0],CAMPAIGN_GIANTS[n].source,formation[2]]:formation,hp:i===0?.7:i===1?1:1.2,atk:i===0?.65:.9,countdown:d===2?2:3,stats,boss,map:route[i],art:diff.art,portrait:CAMPAIGN_GIANTS[n]?.portrait||`assets/champions/${formation[1]}.webp`,recommendedLevel:Math.min(80,Math.round(1+i*1.7+d*17)),rewards:d===0&&legacyReward?legacyReward:{gold:Math.round((80+n*9)*diff.mult),xp:Math.round((120+n*15)*diff.mult)}};
 }));
 export const DUNGEONS=[
  {id:'ashen_crypt',name:'Ashen Crypt',boss:'The Cinder Warden',bossId:'pit_grunt',guards:['redknife_tavin','demon_witchblade'],lore:'A sealed crypt where ash still breathes.',color:'red',rank:0},
@@ -45,7 +47,7 @@ export const ENCOUNTERS=[...CAMPAIGN_STAGES,...DUNGEON_STAGES,...ARENA_STAGES,..
 // Keep the permanent encounter catalog stable; rotating challenges are additional entries.
 export const ALL_ENCOUNTERS=[...ENCOUNTERS,...WEEKLY_STAGES];
 const byId=new Map(ALL_ENCOUNTERS.map(e=>[e.id,e]));
-export const getEncounter=id=>id===CHAMPIONSHIP_STAGE.id?CHAMPIONSHIP_STAGE:TITAN_STAGES.find(t=>t.id===id)||byId.get(id);
+export const getEncounter=id=>id===CHAMPIONSHIP_STAGE.id?CHAMPIONSHIP_STAGE:SPECIAL_EVENT_STAGES.find(t=>t.id===id)||TITAN_STAGES.find(t=>t.id===id)||byId.get(id);
 export const campaignStages=(difficulty='normal')=>CAMPAIGN_STAGES.filter(e=>e.difficulty===difficulty);
 export function entryError(profile,id,now=new Date()){const e=getEncounter(id);if(!e)return 'Unknown encounter.';
  if(e.mode==='weekly'){if(!weeklyWindow(now).stages.some(s=>s.challengeId===e.challengeId))return 'This challenge has rotated. Open Weekly Challenges for the current week.';return null;}
@@ -55,6 +57,7 @@ export function entryError(profile,id,now=new Date()){const e=getEncounter(id);i
  if(e.mode==='campaign')return e.number<=(profile.campaignProgress?.[e.difficulty]||0)+1?null:`Clear stage ${e.number-1} on ${e.difficulty} first.`;
  const index=DIFFICULTIES.findIndex(d=>d.id===e.difficulty);return index===0||profile.dungeonClears?.[`dungeon-${e.dungeonId}-${DIFFICULTIES[index-1].id}`]?null:`Clear ${DIFFICULTIES[index-1].label} in this dungeon first.`;
 }
-export function encounterAppearance(state){const e=getEncounter(state.stageId);if(['dungeon','event'].includes(e?.mode)&&state.enemies?.[1]){state.enemies[1].name=e.bossName;if(e.bossPortrait)state.enemies[1].portrait=e.bossPortrait;}return state;}
+
+export function encounterAppearance(state){const e=getEncounter(state.stageId);const giant=e?.mode==='campaign'&&CAMPAIGN_GIANTS[e.number];if(giant&&state.enemies?.[1]){state.enemies[1].name=giant.name;state.enemies[1].portrait=giant.portrait;}if(['dungeon','event'].includes(e?.mode)&&state.enemies?.[1]){state.enemies[1].name=e.bossName;if(e.bossPortrait)state.enemies[1].portrait=e.bossPortrait;}return state;}
 
 export function enemyLanes(index,count){return count===1?[[0,1,2,3,4,5,6]][index]:count===5?[[0],[1,2],[3],[4,5],[6]][index]:count===4?[[0,1],[2,3],[4],[5,6]][index]:[[0,1],[2,3,4],[5,6]][index];}

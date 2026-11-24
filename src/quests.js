@@ -1,11 +1,11 @@
-import {championshipWins} from './championship-progress.js?v=0.53.6';
-import {TUTORIAL_QUESTS,tutorialProgress,tutorialQuestAvailable} from './tutorial.js?v=0.53.6';
-import {nextCopyId} from './hero-copies.js?v=0.53.6';
-import {heroForId,uniqueHeroCount} from './hero-copies.js?v=0.53.6';
-import {addAccountXp,accountDevelopment,bumpPath} from './keeper.js?v=0.53.6';
-import {addHeroXp} from './development.js?v=0.53.6';
-import {addMaterials} from './ascension.js?v=0.53.6';
-import {GEM_LIMIT} from './economy.js?v=0.53.6';
+import {championshipWins} from './championship-progress.js?v=0.53.7';
+import {TUTORIAL_QUESTS,tutorialProgress,tutorialQuestAvailable} from './tutorial.js?v=0.53.7';
+import {nextCopyId} from './hero-copies.js?v=0.53.7';
+import {heroForId,uniqueHeroCount} from './hero-copies.js?v=0.53.7';
+import {addAccountXp,accountDevelopment,bumpPath} from './keeper.js?v=0.53.7';
+import {addHeroXp} from './development.js?v=0.53.7';
+import {addMaterials} from './ascension.js?v=0.53.7';
+import {GEM_LIMIT} from './economy.js?v=0.53.7';
 export const QUEST_CATEGORIES=[['all','All quests'],['campaign','Campaign'],['dungeons','Dungeons'],['arena','Arena'],['championships','Championships'],['events','Events'],['collection','Collection'],['growth','Growth']];
 const q=(id,name,category,metric,goal,text,rewards)=>({id,name,category,metric,goal,text,gold:0,gems:0,xp:0,items:{},...rewards,accountXp:rewards.accountXp??50});
 export const QUESTS=[
@@ -23,7 +23,7 @@ export const QUESTS=[
  ...[[1,'Silver',150,1500],[2,'Gold',250,3000],[3,'Platinum',400,6000]].map(([goal,tier,gems,gold])=>q('championship-tier-'+tier.toLowerCase(),tier+' Contender','championships','championshipTier',goal,`Reach ${tier} in The Championships.`,{gems,gold,items:{'aether-crystal':goal*2},accountXp:75})),
  ...[[2,'Silver on the Podium',400,7500],[3,'Bronze on the Podium',300,5000]].map(([place,name,gems,gold])=>q('championship-podium-'+place,name,'championships','championshipPodium',1,`Finish a Championships week in ${place===2?'second':'third'} place.`,{gems,gold,placement:place,accountXp:100})),
  ...[[50,'Top 50',100,1500],[10,'Top 10',250,4000],[1,'Weekly Champion',500,10000]].map(([rank,title,gems,gold])=>q('championship-finish-'+rank,title,'championships','championshipFinish',1,rank===1?'Finish a Championships week in first place.':`Finish a Championships week in the top ${rank}.`,{gems,gold,placement:rank,accountXp:100})),
- ...[[1,100,500],[3,150,1200],[10,300,3000]].map(([goal,gems,gold])=>q('event-wins-'+goal,'When Legends Gather · '+goal,'events','eventWins',goal,`Win ${goal} Special Event battle${goal===1?'':'s'}.`,{gems,gold,items:{'awakened-ember':goal===10?3:1},xp:goal*25})),
+ ...[[1,100,500],[3,150,1200],[10,300,3000]].map(([goal,gems,gold])=>q('event-wins-'+goal,'When Legends Gather · '+goal,'events','eventWins',goal,`Contribute damage in ${goal} Special Event attack${goal===1?'':'s'}.`,{gems,gold,items:{'awakened-ember':goal===10?3:1},xp:goal*25})),
  ...[[10,150,500],[30,250,1500],[100,500,4000]].map(([goal,gems,gold])=>q('summons-'+goal,'Voices through the Gate · '+goal,'collection','summons',goal,`Summon ${goal} champions in total.`,{gems,gold,xp:100})),
  ...[[20,200,1000],[40,350,2500],[80,500,5000]].map(([goal,gems,gold])=>q('collection-'+goal,'Hall of Legends · '+goal,'collection','collection',goal,`Collect ${goal} different champions.`,{gems,gold,items:{'star-thread':4},xp:200})),
  ...[[500,75,300],[5000,150,1000],[25000,250,2500]].map(([goal,gems,gold])=>q('growth-xp-'+goal,'Strength in the Making · '+goal,'growth','totalXp',goal,`Build ${goal.toLocaleString()} total champion XP through battles, training or quests.`,{gems,gold,items:{'star-thread':3},xp:goal===500?75:250})),
@@ -37,7 +37,7 @@ export const QUESTS=[
  ...[[25,100,1000],[75,150,2500]].map(([goal,gems,gold])=>q('campaign-wins-'+goal,'Return to the Road · '+goal,'campaign','wins',goal,`Win ${goal} campaign battles in total, including replays.`,{gems,gold,xp:150,accountXp:75})),
  q('dungeon-wins-60','Veteran of the Depths','dungeons','dungeonWins',60,'Win 60 dungeon battles.',{gems:200,gold:4000,xp:350,items:{'aether-crystal':4},accountXp:100}),
  q('arena-wins-50','Laurels of the Arena','arena','arenaWins',50,'Win 50 Arena battles.',{gems:200,gold:4000,xp:300,accountXp:100}),
- q('event-wins-25','Witness of Wonders','events','eventWins',25,'Win 25 Special Event battles.',{gems:200,gold:4000,xp:350,items:{'awakened-ember':2},accountXp:100}),
+ q('event-wins-25','Witness of Wonders','events','eventWins',25,'Contribute damage in 25 Special Event attacks.',{gems:200,gold:4000,xp:350,items:{'awakened-ember':2},accountXp:100}),
  q('summons-200','The Gate Remembers','collection','summons',200,'Summon 200 champions in total.',{gems:250,gold:3000,xp:250,accountXp:100}),
  ...[[120,250,4000],[160,350,6000]].map(([goal,gems,gold])=>q('collection-'+goal,'A Living Chronicle · '+goal,'collection','collection',goal,`Collect ${goal} different champions.`,{gems,gold,xp:300,items:{'star-thread':4},accountXp:100})),
  q('growth-xp-75000','A Warband Forged','growth','totalXp',75000,'Build 75,000 total champion XP through battles, training or quests.',{gems:200,gold:4000,xp:400,accountXp:100}),

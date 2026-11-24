@@ -1,6 +1,6 @@
 # The Championships
 
-A separate asynchronous player-versus-player tournament: attack another player's published five-champion defense while that player is offline. The painted welcome scene uses a larger phone composition with open sky for the title, flowing waterfalls, torchlight and a pulsing portal. The page has Battle, Rankings, Tournaments and Titans tabs. Rewards open as a collapsible section above Rankings. A compact trophy button sits in the navigation row. The original Arena remains available.
+A separate asynchronous player-versus-player tournament: attack another player's published five-champion defense while that player is offline. The painted welcome scene uses a larger phone composition with open sky for the title, flowing waterfalls, torchlight and a pulsing portal. The page has Battle, Rankings, Tournaments tabs. Rewards open as a collapsible section above Rankings. A compact trophy button sits in the navigation row. The original Arena remains available.
 
 ## Access
 
@@ -21,7 +21,7 @@ Attacks always use the regular active team. Set a defense explicitly on Collecti
 
 Attack wins earn 30 points and can promote the player. Attack defeats cost 10 points. Defense wins earn no points. Defense defeats cost 1 point. Losses move a player down when their points fall below their tier’s threshold. There are no protection counters.
 
-Each player can begin 20 attacks per Pacific calendar day, with a maximum of three against any one defense. Only one attack may be open at a time. Battles expire after 30 minutes or at the weekly cutoff, whichever comes first; 150 board moves is the combat limit. Abandoning or expiring an attack costs the attacker a defeat. An expired, unfinished battle does not penalize the defender. A completed surrender counts as a defense hold.
+Each player can begin 20 attacks per Pacific calendar day, with a maximum of three against any one defense. Press Battle to receive a random eligible opponent selected by the server; there is no opponent picker. Only one attack may be open at a time. Battles expire after 30 minutes or at the weekly cutoff, whichever comes first; 150 board moves is the combat limit. Abandoning or expiring an attack costs the attacker a defeat. An expired, unfinished battle does not penalize the defender. A completed surrender counts as a defense hold.
 
 Both sides use their current champion levels, Specials, passives, ascensions, Limit Breaks and faction bonuses. Upgrades apply automatically to saved teams. At battle start, the server loads both players’ latest cloud profiles and checks ownership. A battle keeps the stats it started with so its replay remains verifiable. Players save their lineup again only when changing its members.
 
@@ -75,6 +75,6 @@ This is a baseline asynchronous competition system, not a complete competitive a
 
 Artwork: original generated citadel concept art in `assets/championships/citadel.webp`, with expanded welcome paintings in `citadel-welcome.webp` and `citadel-welcome-phone.webp`; the tier crests are original SVG interface artwork.
 
-## Monthly modes
+## Tournaments and Special Events
 
-See [Monthly Tournaments and Titans](MONTHLY_COMPETITIONS.md) for schedules, rules, rewards and the combined Supabase update required for release 0.53.6.
+See [Tournaments and multiplayer Special Events](MONTHLY_COMPETITIONS.md) for the alternating-week schedule, random matchmaking, multiplayer events, notifications and combined Supabase update.

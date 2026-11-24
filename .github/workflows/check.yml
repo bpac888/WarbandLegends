@@ -22,10 +22,10 @@ jobs:
       - run: npm run test:supabase
       - run: npm run test:championships:database
       - run: npm run test:tournaments:database
-      - run: npm run test:titans:database
+      - run: npm run test:special-events:database
       - run: npm run test:championships
       - run: npm run test:tournaments
-      - run: npm run test:titans
+      - run: npm run test:special-events
       - run: npm run test:accounts
       - run: npm run test:campaign-atmosphere
       - run: npm run test:aerie-court

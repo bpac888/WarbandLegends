@@ -6,7 +6,7 @@ Public configuration is already set in `src/backend-config.js` for project **ksk
 
 ## 1. Database — already completed for this project
 
-If starting a different project, run `supabase/accounts.sql` and then `supabase/championships.sql` in Supabase SQL Editor. **Do not run them again if they already succeeded.** For release 0.53.6, also apply the [monthly competition update](MONTHLY_COMPETITIONS.md) to enable Tournaments and Titans.
+If starting a different project, run `supabase/accounts.sql` and then `supabase/championships.sql` in Supabase SQL Editor. **Do not run them again if they already succeeded.** For competition changes, also apply the [competition update](MONTHLY_COMPETITIONS.md) to enable alternating-week Tournaments, multiplayer Special Events, random matchmaking and account-scoped opening notices.
 
 ## 2. Deploy one Supabase function
 

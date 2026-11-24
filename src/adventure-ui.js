@@ -1,16 +1,16 @@
-import {weeklyDetails,weeklyWindow} from './weekly.js?v=0.53.6';
-import {milestoneIllustration} from './campaign-milestones.js?v=0.53.6';
-import {campaignArc} from './campaign-story.js?v=0.53.6';
-import {EVENT_ATTEMPTS,eventWindow} from './modes.js?v=0.53.6';
-import {campaignAtmosphere} from './campaign-atmosphere.js?v=0.53.6';
-import {lootTicketEntry} from './loot-ticket-ui.js?v=0.53.6';
-import {dungeonRealm} from './dungeon-realm.js?v=0.53.6';
-import {energyCostMark} from './energy-ui.js?v=0.53.6';
-import {materialDrops,materialArt,materialById} from './ascension.js?v=0.53.6';
-import {encounterTactics} from './tactics-ui.js?v=0.53.6';
-import {DIFFICULTIES,DUNGEONS,campaignStages,getEncounter,entryError} from './encounters.js?v=0.53.6';
-import {glyph} from './card-ui.js?v=0.53.6';
-import {victoryRewards} from './progression.js?v=0.53.6';
+import {weeklyDetails,weeklyWindow} from './weekly.js?v=0.53.7';
+import {milestoneIllustration} from './campaign-milestones.js?v=0.53.7';
+import {campaignArc} from './campaign-story.js?v=0.53.7';
+import {EVENT_ATTEMPTS,eventWindow} from './modes.js?v=0.53.7';
+import {campaignAtmosphere} from './campaign-atmosphere.js?v=0.53.7';
+import {lootTicketEntry} from './loot-ticket-ui.js?v=0.53.7';
+import {dungeonRealm} from './dungeon-realm.js?v=0.53.7';
+import {energyCostMark} from './energy-ui.js?v=0.53.7';
+import {materialDrops,materialArt,materialById} from './ascension.js?v=0.53.7';
+import {encounterTactics} from './tactics-ui.js?v=0.53.7';
+import {DIFFICULTIES,DUNGEONS,campaignStages,getEncounter,entryError} from './encounters.js?v=0.53.7';
+import {glyph} from './card-ui.js?v=0.53.7';
+import {victoryRewards} from './progression.js?v=0.53.7';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function tabs(mode,current,profile){return `<div class="realm-tabs" role="group" aria-label="${mode} difficulty">${DIFFICULTIES.map(d=>`<button data-action="${mode}-difficulty" data-difficulty="${d.id}" class="${current===d.id?'active':''}" aria-pressed="${current===d.id}" style="--realm-color:${d.color}"><span>${d.label}</span><small>${mode==='campaign'?`${profile.campaignProgress?.[d.id]||0} / 25`:DUNGEONS.filter(x=>profile.dungeonClears?.[`dungeon-${x.id}-${d.id}`]).length+' / 7'}</small></button>`).join('')}</div>`;}

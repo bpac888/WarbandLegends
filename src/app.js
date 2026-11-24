@@ -1,65 +1,67 @@
-import {tournamentCalendar,tournamentTeamError,validTournamentMonth} from './tournaments.js?v=0.53.6';
-import {tournamentDefensePicker} from './tournament-ui.js?v=0.53.6';
-import {recordChampionshipProgress} from './championship-progress.js?v=0.53.6';
-import {championshipPage,championshipTeamPreview,championshipCrest} from './championship-ui.js?v=0.53.6';
-import {emptyChampionships} from './championships.js?v=0.53.6';
-import {AccountClient,accountForm} from './accounts.js?v=0.53.6';
-import {campaignEndingHTML,mountCampaignEnding} from './campaign-ending.js?v=0.53.6';
-import {mountCampaignDialogue} from './campaign-dialogue.js?v=0.53.6';
-import {mountBattleLoading} from './loading-art.js?v=0.53.6';
-import {weeklyStatus} from './weekly-combat.js?v=0.53.6';
-import {campaignArc} from './campaign-story.js?v=0.53.6';
-import {detailMotionHTML,mountDetailMotion,playCinematic,stopCinematic,introOnce,playIntro,CHARACTER_CLIPS,motionAllowed} from './cinematics.js?v=0.53.6';
-import {scenarioStatus} from './chapter.js?v=0.53.6';
-import {chapterId,chapterKey,isChapterBoss,claimChapter,storyHTML,chapterGiftHTML,journalHTML,openingStoryHTML,aftermathHTML,narrativeKey} from './campaign-journal.js?v=0.53.6';
-import {claimWeekly,weeklyWindow,weeklyDetails} from './weekly.js?v=0.53.6';
-import {teamName,teamPower,estimateNote,renameTeam,toggleHeroPreference} from './team-preferences.js?v=0.53.6';
-import {swipeTarget} from './board-gestures.js?v=0.53.6';
-import {createCombatPractice,practiceBoard,practicePhaseDone,practicePrompt,practiceHints,PRACTICE_PHASES} from './combat-practice.js?v=0.53.6';
-import {recordTutorial,tutorialState,tutorialFinished,championshipLessonPending} from './tutorial.js?v=0.53.6';
-import {specialSummary} from './special-summary.js?v=0.53.6';
-import {nextFirstStep,firstStepsHTML} from './first-steps.js?v=0.53.6';
-import {useExperienceTome} from './experience-tomes.js?v=0.53.6';
-import {premiumItem,activateBooster} from './premium-items.js?v=0.53.6';
-import {premiumItemConfirmation} from './premium-items-ui.js?v=0.53.6';
-import {ascensionTier} from './ascension.js?v=0.53.6';
-import {battleTiming} from './battle-pacing.js?v=0.53.6';
-import {collectionFiltersHTML} from './collection-filter-ui.js?v=0.53.6';
-import {lootTicketQuote,useLootTicket} from './loot-tickets.js?v=0.53.6';
-import {lootTicketConfirmation,lootTicketResult} from './loot-ticket-ui.js?v=0.53.6';
-import {courtyardHTML} from './courtyard-ui.js?v=0.53.6';
-import {mountCourtyard} from './courtyard-view.js?v=0.53.6';
-import {profileEditorHTML,mountProfileEditor} from './profile-editor.js?v=0.53.6';
-import {saveTeam,sameTeam} from './teams.js?v=0.53.6';
-import {mountArenaScene} from './arena-scene.js?v=0.53.6';
-import './menu-atmosphere.js?v=0.53.6';
-import {factionTeamHTML,factionUnitHTML} from './faction-ui.js?v=0.53.6';
-import {refreshEnergy,energyStatus} from './keeper.js?v=0.53.6';
-import {applyAutoAction} from './auto-battle.js?v=0.53.6';
-import {ownedHeroes,battleRoster,heroForId,baseHeroId} from './hero-copies.js?v=0.53.6';
-import {feedingQuote,consumeHeroes,availableDonors,feedingConfirmation} from './feeding.js?v=0.53.6';
-import {guideHTML,guideTopics,effectCard,effectSummary} from './guide-ui.js?v=0.53.6';
-import {claimDaily,claimPath,teamSlot} from './keeper.js?v=0.53.6';
-import {dailyPage} from './keeper-ui.js?v=0.53.6';
-import {buyWithGems} from './economy.js?v=0.53.6';
-import {gemConfirmation} from './gem-ui.js?v=0.53.6';
-import {tierLevel,awakeningRank,materialPurchase,materialById,materialArt} from './ascension.js?v=0.53.6';
-import {advancementConfirmation,materialConfirmation} from './ascension-ui.js?v=0.53.6';
-import {encounterTactics,chargeComparisonHTML} from './tactics-ui.js?v=0.53.6';
-import {reserveEntry,exchange} from './mode-progression.js?v=0.53.6';
-import {ritualHTML,summonResults,RITUAL_TIMING} from './summoning-ui.js?v=0.53.6';
-import {getEncounter,entryError} from './encounters.js?v=0.53.6';
-import {heroDevelopment,developedChampion,ascendChampion,awakenChampion} from './development.js?v=0.53.6';
-import {developmentPanel,levelMark,rankTrack} from './development-ui.js?v=0.53.6';
-import {glyph,rarityMark,roleMark,speedMark,statMarks} from './card-ui.js?v=0.53.6';
-import {animateDefeats,animateLaneShots,animateSpecial,animateBattleFeedback,battlePressure,clearBattleEffects,planSpecialEffects,animateMatchGlow,animateRunePower,animateNumbers,animateBoardMotion} from './battle-fx.js?v=0.53.6';
-import {DEFAULT_FILTERS,filterChampions,factionLabel} from './collection.js?v=0.53.6';
-import * as Shell from './shell.js?v=0.53.6';
-import {defaultProfile,normalizeProfile,summon,claimQuest,canUse,setOpenRoster,victoryRewards,summonBatch} from './progression.js?v=0.53.6';
-import {EFFECTS} from './effects.js?v=0.53.6';
-import {effectIcon} from './icons.js?v=0.53.6';
-import {COLS,ROWS,COLORS,ELEMENTS,STAGES,createBattle,swap as engineSwap,activate as engineActivate,cast as engineCast,validMoves,skillDescription,effectName,living,readyLevel,manaLevels,manaLabel,chargeText} from './engine.js?v=0.53.6';
-import {PROFILE_KEY,BATTLE_KEY,loadProfile,clearBattleSave,save,recordVictory} from './storage.js?v=0.53.6';
+import {specialEventPopup} from './special-event-ui.js?v=0.53.7';
+import {SPECIAL_EVENTS,eventWindow} from './modes.js?v=0.53.7';
+import {tournamentCalendar,tournamentTeamError,validTournamentMonth} from './tournaments.js?v=0.53.7';
+import {tournamentDefensePicker} from './tournament-ui.js?v=0.53.7';
+import {recordChampionshipProgress} from './championship-progress.js?v=0.53.7';
+import {championshipPage,championshipTeamPreview,championshipCrest} from './championship-ui.js?v=0.53.7';
+import {emptyChampionships} from './championships.js?v=0.53.7';
+import {AccountClient,accountForm} from './accounts.js?v=0.53.7';
+import {campaignEndingHTML,mountCampaignEnding} from './campaign-ending.js?v=0.53.7';
+import {mountCampaignDialogue} from './campaign-dialogue.js?v=0.53.7';
+import {mountBattleLoading} from './loading-art.js?v=0.53.7';
+import {weeklyStatus} from './weekly-combat.js?v=0.53.7';
+import {campaignArc} from './campaign-story.js?v=0.53.7';
+import {detailMotionHTML,mountDetailMotion,playCinematic,stopCinematic,introOnce,playIntro,CHARACTER_CLIPS,motionAllowed} from './cinematics.js?v=0.53.7';
+import {scenarioStatus} from './chapter.js?v=0.53.7';
+import {chapterId,chapterKey,isChapterBoss,claimChapter,storyHTML,chapterGiftHTML,journalHTML,openingStoryHTML,aftermathHTML,narrativeKey} from './campaign-journal.js?v=0.53.7';
+import {claimWeekly,weeklyWindow,weeklyDetails} from './weekly.js?v=0.53.7';
+import {teamName,teamPower,estimateNote,renameTeam,toggleHeroPreference} from './team-preferences.js?v=0.53.7';
+import {swipeTarget} from './board-gestures.js?v=0.53.7';
+import {createCombatPractice,practiceBoard,practicePhaseDone,practicePrompt,practiceHints,PRACTICE_PHASES} from './combat-practice.js?v=0.53.7';
+import {recordTutorial,tutorialState,tutorialFinished,championshipLessonPending} from './tutorial.js?v=0.53.7';
+import {specialSummary} from './special-summary.js?v=0.53.7';
+import {nextFirstStep,firstStepsHTML} from './first-steps.js?v=0.53.7';
+import {useExperienceTome} from './experience-tomes.js?v=0.53.7';
+import {premiumItem,activateBooster} from './premium-items.js?v=0.53.7';
+import {premiumItemConfirmation} from './premium-items-ui.js?v=0.53.7';
+import {ascensionTier} from './ascension.js?v=0.53.7';
+import {battleTiming} from './battle-pacing.js?v=0.53.7';
+import {collectionFiltersHTML} from './collection-filter-ui.js?v=0.53.7';
+import {lootTicketQuote,useLootTicket} from './loot-tickets.js?v=0.53.7';
+import {lootTicketConfirmation,lootTicketResult} from './loot-ticket-ui.js?v=0.53.7';
+import {courtyardHTML} from './courtyard-ui.js?v=0.53.7';
+import {mountCourtyard} from './courtyard-view.js?v=0.53.7';
+import {profileEditorHTML,mountProfileEditor} from './profile-editor.js?v=0.53.7';
+import {saveTeam,sameTeam} from './teams.js?v=0.53.7';
+import {mountArenaScene} from './arena-scene.js?v=0.53.7';
+import './menu-atmosphere.js?v=0.53.7';
+import {factionTeamHTML,factionUnitHTML} from './faction-ui.js?v=0.53.7';
+import {refreshEnergy,energyStatus} from './keeper.js?v=0.53.7';
+import {applyAutoAction} from './auto-battle.js?v=0.53.7';
+import {ownedHeroes,battleRoster,heroForId,baseHeroId} from './hero-copies.js?v=0.53.7';
+import {feedingQuote,consumeHeroes,availableDonors,feedingConfirmation} from './feeding.js?v=0.53.7';
+import {guideHTML,guideTopics,effectCard,effectSummary} from './guide-ui.js?v=0.53.7';
+import {claimDaily,claimPath,teamSlot} from './keeper.js?v=0.53.7';
+import {dailyPage} from './keeper-ui.js?v=0.53.7';
+import {buyWithGems} from './economy.js?v=0.53.7';
+import {gemConfirmation} from './gem-ui.js?v=0.53.7';
+import {tierLevel,awakeningRank,materialPurchase,materialById,materialArt} from './ascension.js?v=0.53.7';
+import {advancementConfirmation,materialConfirmation} from './ascension-ui.js?v=0.53.7';
+import {encounterTactics,chargeComparisonHTML} from './tactics-ui.js?v=0.53.7';
+import {reserveEntry,exchange} from './mode-progression.js?v=0.53.7';
+import {ritualHTML,summonResults,RITUAL_TIMING} from './summoning-ui.js?v=0.53.7';
+import {getEncounter,entryError} from './encounters.js?v=0.53.7';
+import {heroDevelopment,developedChampion,ascendChampion,awakenChampion} from './development.js?v=0.53.7';
+import {developmentPanel,levelMark,rankTrack} from './development-ui.js?v=0.53.7';
+import {glyph,rarityMark,roleMark,speedMark,statMarks} from './card-ui.js?v=0.53.7';
+import {animateDefeats,animateLaneShots,animateSpecial,animateBattleFeedback,battlePressure,clearBattleEffects,planSpecialEffects,animateMatchGlow,animateRunePower,animateNumbers,animateBoardMotion} from './battle-fx.js?v=0.53.7';
+import {DEFAULT_FILTERS,filterChampions,factionLabel} from './collection.js?v=0.53.7';
+import * as Shell from './shell.js?v=0.53.7';
+import {defaultProfile,normalizeProfile,summon,claimQuest,canUse,setOpenRoster,victoryRewards,summonBatch} from './progression.js?v=0.53.7';
+import {EFFECTS} from './effects.js?v=0.53.7';
+import {effectIcon} from './icons.js?v=0.53.7';
+import {COLS,ROWS,COLORS,ELEMENTS,STAGES,createBattle,swap as engineSwap,activate as engineActivate,cast as engineCast,validMoves,skillDescription,effectName,living,readyLevel,manaLevels,manaLabel,chargeText} from './engine.js?v=0.53.7';
+import {PROFILE_KEY,BATTLE_KEY,loadProfile,clearBattleSave,save,recordVictory} from './storage.js?v=0.53.7';
 const app=document.querySelector('#app'),modal=document.querySelector('#modal'),modalContent=document.querySelector('#modal-content'),notice=document.querySelector('#notice');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={red:'<path d="M32 8c4 13 16 15 16 29a16 16 0 0 1-32 0c0-9 6-16 12-22-1 10 2 12 5 13 4-7 2-13-1-20Z"/>',green:'<path d="M50 12c1 27-10 40-28 32C5 27 25 12 50 12Z"/><path d="M17 51 42 22M28 39l-2-10m8 4 8 1" fill="none" stroke="var(--rune-dark)" stroke-width="3"/>',blue:'<path d="M32 9v46M12 20l40 24M12 44l40-24M24 14l8 7 8-7M24 50l8-7 8 7M13 29l10-2-1-10M51 35l-10 2 1 10M13 35l10 2-1 10M51 29l-10-2 1-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',yellow:'<path d="m32 5 7 18 20 9-20 9-7 18-7-18L5 32l20-9Z"/><circle cx="32" cy="32" r="8" fill="var(--rune-dark)"/>',purple:'<path d="M43 9a24 24 0 1 0 11 35A22 22 0 0 1 43 9Z"/><path d="m44 22 3-6 3 6 6 3-6 3-3 6-3-6-6-3Z"/>'};
@@ -80,7 +82,7 @@ function scheduleAuto(){
  autoTimer=setTimeout(()=>{autoTimer=null;if(!autoEnabled||busy||modal.open||document.hidden||screen!=='battle'||battle?.phase!=='playing')return;
   autoThinking=true;const id=++autoJob;
   try{
-   autoWorker??=new Worker(new URL('./auto-worker.js?v=0.53.6',import.meta.url),{type:'module'});
+   autoWorker??=new Worker(new URL('./auto-worker.js?v=0.53.7',import.meta.url),{type:'module'});
    autoWorker.onerror=()=>{stopAuto();if(screen==='battle')renderBattle();toast('Auto paused. You can continue manually.');};
    autoWorker.onmessage=({data})=>{
     if(data.id!==autoJob||!autoEnabled||busy||modal.open||screen!=='battle'||battle?.phase!=='playing')return;
@@ -99,6 +101,7 @@ function scheduleAuto(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAuto();else scheduleAuto();});
 modal.addEventListener('close',scheduleAuto);
+modal.addEventListener('close',()=>setTimeout(showNextEventNotice,0));
 let campaignDifficulty='normal',dungeonDifficulty='normal',selectedEvent=null,selectedArena=0;
 let courtyardView=null;
 let roster=[],effects={},byId=new Map(),profile,battle=null,screen='splash',busy=false,selectedRune=null,pendingCaster=null,pendingLevel=1,selectedEnemy=null,animationToken=0,noticeTimer,storage,storageWarned=false;
@@ -110,8 +113,8 @@ const persist=(key,value)=>{if(key===PROFILE_KEY&&roster.length)byId=new Map(bat
 let accountReady=false,accountOpening=false,accountSubmitting=false,accountDestination='home';
 function showAccount(mode='choose'){openModal(mode==='choose'?'Register or Login':mode==='register'?'Register':'Login',accountForm(mode),'account');modalContent.querySelector('input')?.focus();}
 function installAccountProfile(saved){
- resetCompetitionState();
- profile={...setOpenRoster(normalizeProfile(saved||defaultProfile(),roster),false),cinematicsEnabled:true};battle=null;displayedBattle=null;clearBattleSave(storage);if(profile.eventEntry)profile={...profile,eventEntry:null};persist(PROFILE_KEY,profile);accountReady=true;
+ resetCompetitionState();resetEventNotices();
+ profile={...setOpenRoster(normalizeProfile(saved||defaultProfile(),roster),false),cinematicsEnabled:true};battle=null;displayedBattle=null;clearBattleSave(storage);if(profile.eventEntry)profile={...profile,eventEntry:null};persist(PROFILE_KEY,profile);accountReady=true;setTimeout(fetchEventNotices,0);
 }
 async function enterAccount(destination='home'){
  accountDestination=destination;
@@ -122,7 +125,7 @@ async function enterAccount(destination='home'){
 }
 async function logOut(){
  if(accountSubmitting)return;accountSubmitting=true;
- try{await account.logout();accountReady=false;stopAuto();battle=null;displayedBattle=null;profile=defaultProfile();resetCompetitionState();closeModal();go('splash');toast('Logged out. Your progress is saved to your account.');}
+ try{await account.logout();accountReady=false;resetEventNotices();stopAuto();battle=null;displayedBattle=null;profile=defaultProfile();resetCompetitionState();closeModal();go('splash');toast('Logged out. Your progress is saved to your account.');}
  catch(error){toast(error.message);}
  finally{accountSubmitting=false;}
 }
@@ -138,17 +141,18 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)account.flu
 setInterval(()=>{if(account.pending&&!account.conflict)account.flush().catch(()=>{});},15000);
 
 let championshipData=null,championshipTab='battle',championshipLoading=false,championshipError='',championshipLoadId=0,championshipBusy=false,championshipDefenseChoice=null,championshipMatch=null;
-let championshipRewardsOpen=false,tournamentRewardsOpen=false,titanRewardsOpen=false;
-let titanData=null,titanLoading=false,titanError='',titanLoadId=0;
+let championshipRewardsOpen=false,tournamentRewardsOpen=false;
+let specialEventData=null,specialEventLoading=false,specialEventError='',specialEventLoadId=0,specialEventTab='battle',specialEventRewardsOpen=false;
+
 let tournamentData=null,tournamentLoading=false,tournamentError='',tournamentLoadId=0,tournamentPhaseSeen=null;
-function resetCompetitionState(){championshipLoadId++;tournamentLoadId++;titanLoadId++;titanData=null;titanLoading=false;titanError='';championshipData=null;tournamentData=null;championshipLoading=false;tournamentLoading=false;tournamentError='';championshipError='';championshipDefenseChoice=null;}
+function resetCompetitionState(){championshipLoadId++;tournamentLoadId++;specialEventLoadId++;specialEventData=null;specialEventLoading=false;specialEventError='';championshipData=null;tournamentData=null;championshipLoading=false;tournamentLoading=false;tournamentError='';championshipError='';championshipDefenseChoice=null;}
 function syncChampionshipMilestones(data){const next=recordChampionshipProgress(profile,data,account.user?.id);if(next!==profile){profile=next;persist(PROFILE_KEY,profile);}}
 const pendingChampionshipKey=()=>`warband.championships.pending.${account.user?.id||'guest'}`;
 function renderChampionships(){
  const introduce=championshipLessonPending(profile);if(introduce){championshipTab='battle';profile=recordTutorial(profile,'championships');persist(PROFILE_KEY,profile);}
  screen='championships';championshipData??=emptyChampionships();
- shellFrame('championships',championshipPage(profile,roster,championshipData,{tab:championshipTab,loading:championshipLoading,error:championshipError,tournamentData,tournamentLoading,tournamentError,titanData,titanLoading,titanError}));
- const rewards=app.querySelector('.championship-ranking-rewards');if(rewards)rewards.open=championshipTab==='titans'?titanRewardsOpen:championshipTab==='tournaments'?tournamentRewardsOpen:championshipRewardsOpen;
+ shellFrame('championships',championshipPage(profile,roster,championshipData,{tab:championshipTab,loading:championshipLoading,error:championshipError,tournamentData,tournamentLoading,tournamentError}));
+ const rewards=app.querySelector('.championship-ranking-rewards');if(rewards)rewards.open=championshipTab==='tournaments'?tournamentRewardsOpen:championshipRewardsOpen;
  try{if(accountReady&&browserStorage.getItem(pendingChampionshipKey()))app.querySelector('.championship-tabs').insertAdjacentHTML('beforebegin','<div class="championship-error" role="status">A battle result is waiting to sync. <button class="text-button" data-action="championship-retry">Retry saved result</button></div>');}catch{}
  updateChampionshipClock();
  if(introduce)openModal('PvP Battles','<div class="championship-lesson-intro"><img src="./assets/items/championship-trophy.webp" alt="" width="88" height="88"><p class="championship-lesson-title">The Championships</p><p>Battle other players’ teams.<br><strong>Climb the rankings.</strong></p><button class="button gold" data-action="championship-lesson-continue">Explore Championships</button></div>','tutorial-championships');
@@ -163,19 +167,26 @@ async function loadChampionships(){
  catch(error){if(load!==championshipLoadId)return;championshipError=error.message;championshipData=emptyChampionships();}
  finally{if(load===championshipLoadId){championshipLoading=false;if(screen==='championships')renderChampionships();refreshDefenseButtons();}}
 }
-async function loadTitan(){
- const load=++titanLoadId;titanLoading=true;titanError='';if(screen==='championships'&&championshipTab==='titans')renderChampionships();
- try{await account.flush();const data=await account.api('titan-dashboard');if(load!==titanLoadId)return;titanData={...data,available:true};}catch(error){if(load!==titanLoadId)return;titanError=error.message;if(!titanData)titanData={available:false};}finally{if(load===titanLoadId){titanLoading=false;if(screen==='championships'&&championshipTab==='titans')renderChampionships();}}
+function renderSpecialEventPopup(){
+ const ev=SPECIAL_EVENTS.find(e=>e.id===selectedEvent);if(!ev)return;openModal(esc(ev.name),specialEventPopup(selectedEvent,specialEventData,{tab:specialEventTab,loading:specialEventLoading,error:specialEventError,rewardsOpen:specialEventRewardsOpen}),'special-event');
+ try{if(browserStorage.getItem(pendingChampionshipKey()))modalContent.querySelector('.special-event-popup').insertAdjacentHTML('afterbegin','<p role="status">A battle result is waiting. <button class="text-button" data-action="special-event-retry">Retry</button></p>');}catch{}
 }
-setInterval(()=>{if(screen==='championships'&&championshipTab==='titans'&&!document.hidden&&!modal.open&&!titanLoading)loadTitan();},30000);
-async function fightTitan(){
- if(championshipBusy||!titanData?.available||titanData.phase!=='active')return;championshipBusy=true;
- try{await account.flush();const match=await account.api('titan-start',{userId:account.user.id});championshipMatch={id:match.id,opponent:'Titan',kind:'titan',month:match.state.titan.month,actions:[],submitted:false};battle=match.state;championshipTab='titans';stopAuto();battleSpeed=1;selectedEnemy=battle.enemies[0].uid;go('battle');mountBattleLoading(app.querySelector('.battle-shell'));}catch(error){toast(error.message);}finally{championshipBusy=false;}
+async function loadSpecialEvent(eventId=selectedEvent){
+ if(!SPECIAL_EVENTS.some(e=>e.id===eventId))return;const changed=selectedEvent!==eventId;selectedEvent=eventId;if(changed)specialEventData=null;const load=++specialEventLoadId;specialEventLoading=true;specialEventError='';renderSpecialEventPopup();
+ try{await account.flush();const data=await account.api('special-event-dashboard',{eventId});if(load!==specialEventLoadId)return;specialEventData={...data,available:true};}catch(error){if(load!==specialEventLoadId)return;specialEventError=error.message;if(!specialEventData)specialEventData={available:false};}finally{if(load===specialEventLoadId){specialEventLoading=false;if(modal.open&&modal.dataset.view==='special-event')renderSpecialEventPopup();}}
 }
-async function claimTitanReward(month){if(championshipBusy)return;championshipBusy=true;accountSubmitting=true;try{await account.flush();await account.api('titan-claim',{userId:account.user.id,month,revision:account.revision});installAccountProfile(await account.restore());await loadTitan();toast('Titan reward collected.');}catch(error){toast(error.message);}finally{championshipBusy=false;accountSubmitting=false;}}
-function showTitanResult(){
- const match=championshipMatch;if(!match)return;const content=message=>`<div class="titan-attack-result"><p>${esc(message)}</p><button class="button gold" data-action="nav" data-page="championships">Return to Titans</button></div>`;openModal('Titan Attack Complete',content('Verifying your damage…'),'titan-result');if(match.submitted)return;match.submitted=true;
- const payload={userId:account.user.id,id:match.id,kind:'titan',month:match.month,actions:match.actions};storeChampionshipResult(payload);submitChampionshipResult(payload).then(result=>{if(modal.open&&modal.dataset.view==='titan-result')openModal('Titan Attack Complete',content(result.outcome==='expired'?'This attack expired. No damage was recorded.':Number(result.damage).toLocaleString()+' damage contributed.'),'titan-result');}).catch(error=>{if(modal.open&&modal.dataset.view==='titan-result')openModal('Damage Waiting to Sync',content(error.message+' Retry from Titans.'),'titan-result');});
+setInterval(()=>{if(modal.open&&modal.dataset.view==='special-event'&&!document.hidden&&!specialEventLoading)loadSpecialEvent();},30000);
+async function fightSpecialEvent(){
+ if(championshipBusy||!specialEventData?.available||specialEventData.phase!=='active')return;championshipBusy=true;
+ try{await account.flush();const match=await account.api('special-event-start',{userId:account.user.id,eventId:selectedEvent});championshipMatch={id:match.id,opponent:selectedEvent,kind:'special-event',eventId:selectedEvent,key:match.state.specialEvent.key,actions:[],submitted:false};battle=match.state;stopAuto();battleSpeed=1;selectedEnemy=battle.enemies[0].uid;go('battle');mountBattleLoading(app.querySelector('.battle-shell'));}catch(error){toast(error.message);}finally{championshipBusy=false;}
+}
+async function collectSpecialEvent(key,ranking=false){
+ if(championshipBusy)return;championshipBusy=true;accountSubmitting=true;const eventId=selectedEvent,tab=specialEventTab;
+ try{await account.flush();await account.api(ranking?'special-event-claim':'special-event-collect',{userId:account.user.id,key,revision:account.revision});installAccountProfile(await account.restore());selectedEvent=eventId;specialEventTab=tab;await loadSpecialEvent();toast('Event rewards collected.');}catch(error){toast(error.message);}finally{championshipBusy=false;accountSubmitting=false;}
+}
+function showSpecialEventResult(){
+ const match=championshipMatch;if(!match)return;const content=message=>`<div class="raid-attack-result"><p>${esc(message)}</p><button class="button gold" data-action="special-event-return">Return to Special Event</button></div>`;openModal('Event Attack Complete',content('Verifying your damage…'),'special-event-result');if(match.submitted)return;match.submitted=true;
+ const payload={userId:account.user.id,id:match.id,kind:'special-event',eventId:match.eventId,key:match.key,actions:match.actions};storeChampionshipResult(payload);submitChampionshipResult(payload).then(result=>{if(modal.open&&modal.dataset.view==='special-event-result')openModal('Event Attack Complete',content(result.outcome==='expired'?'This attack expired. No damage was recorded.':Number(result.damage).toLocaleString()+' damage contributed • '+result.tokens+' event currency earned'),'special-event-result');}).catch(error=>{if(modal.open&&modal.dataset.view==='special-event-result')openModal('Damage Waiting to Sync',content(error.message+' Retry from the event popup.'),'special-event-result');});
 }
 async function loadTournament(month=tournamentData?.month){
  const load=++tournamentLoadId;tournamentLoading=true;tournamentError='';if(month)tournamentData={...tournamentCalendar(new Date(),month),...(tournamentData?.month===month?tournamentData:{})};if(screen==='championships'&&championshipTab==='tournaments')renderChampionships();
@@ -189,9 +200,9 @@ async function registerTournament(slot){
  if(championshipBusy||!tournamentData?.available)return;const month=tournamentData.month,error=tournamentTeamError(profile.teamSlots[slot],profile,roster,month);if(error){toast(error);return;}championshipBusy=true;
  try{await account.flush();const data=await account.api('tournament-signup',{userId:account.user.id,month,slot});tournamentData={...data,available:true};closeModal();renderChampionships();toast('Tournament defense registered. You can change it until signups close.');}catch(error){toast(error.message);}finally{championshipBusy=false;}
 }
-async function fightTournament(opponent){
+async function fightTournament(){
  if(championshipBusy||!tournamentData?.available||tournamentData.phase!=='active')return;const month=tournamentData.month,error=tournamentTeamError(profile.team,profile,roster,month);if(error){toast(error);return;}championshipBusy=true;
- try{await account.flush();const match=await account.api('tournament-start',{userId:account.user.id,month,opponent});championshipMatch={id:match.id,opponent:match.opponent,month,actions:[],submitted:false};battle=match.state;championshipTab='tournaments';stopAuto();battleSpeed=1;selectedEnemy=battle.enemies[2]?.uid;go('battle');mountBattleLoading(app.querySelector('.battle-shell'));}catch(error){toast(error.message);}finally{championshipBusy=false;}
+ try{await account.flush();const match=await account.api('tournament-start',{userId:account.user.id,month});championshipMatch={id:match.id,opponent:match.opponent,month,actions:[],submitted:false};battle=match.state;championshipTab='tournaments';stopAuto();battleSpeed=1;selectedEnemy=battle.enemies[2]?.uid;go('battle');mountBattleLoading(app.querySelector('.battle-shell'));}catch(error){toast(error.message);}finally{championshipBusy=false;}
 }
 async function claimTournamentReward(month){const viewMonth=tournamentData?.month;if(championshipBusy)return;championshipBusy=true;accountSubmitting=true;try{await account.flush();await account.api('tournament-claim',{userId:account.user.id,month,revision:account.revision});installAccountProfile(await account.restore());await loadTournament(viewMonth);toast('Tournament reward collected.');}catch(error){toast(error.message);}finally{championshipBusy=false;accountSubmitting=false;}}
 function manageChampionshipTeams(){closeModal();collectionFilters.tab='teams';go('roster');}
@@ -208,21 +219,21 @@ async function saveChampionshipDefense(){
  try{await account.flush();const data=await account.api('championship-team',{userId:choice.userId,kind:'defense',slot:choice.slot,ids:choice.ids});championshipData={...data,available:true,published:data.teams?.defense_ids?.length===5};syncChampionshipMilestones(data);championshipDefenseChoice=null;closeModal();if(screen==='roster')renderCollectionPage();toast('Active defense team updated.');}
  catch(error){toast(error.message);}finally{championshipBusy=false;refreshDefenseButtons();}
 }
-async function fightChampionship(opponent){
+async function fightChampionship(){
  if(championshipBusy||!championshipData?.available)return;if(!championshipData.teams?.defense_ids?.length){toast('Select your active defense team from Teams first.');manageChampionshipTeams();return;}championshipBusy=true;
  try{await account.flush();
  // Keep older deployed handlers aligned with the active team; no attack selector is exposed.
  if(!sameTeam(championshipData.teams.attack_ids,profile.team)){const data=await account.api('championship-team',{userId:account.user.id,kind:'attack',ids:[...profile.team]});championshipData={...data,available:true,published:true};syncChampionshipMilestones(data);}
- const match=await account.api('championship-start',{userId:account.user.id,opponent});
+ const match=await account.api('championship-start',{userId:account.user.id});
  championshipMatch={id:match.id,opponent:match.opponent,actions:[],submitted:false};battle=match.state;stopAuto();battleSpeed=1;selectedEnemy=battle.enemies[2]?.uid;go('battle');mountBattleLoading(app.querySelector('.battle-shell'));}
  catch(error){toast(error.message);}finally{championshipBusy=false;}
 }
 function storeChampionshipResult(payload){try{browserStorage.setItem(pendingChampionshipKey(),JSON.stringify(payload));}catch{}}
 async function submitChampionshipResult(payload){
- const result=await account.api(payload.kind==='titan'?'titan-finish':payload.month?'tournament-finish':'championship-finish',payload);try{browserStorage.removeItem(pendingChampionshipKey());}catch{}if(payload.kind==='titan'){titanData={...result.dashboard,available:true};championshipTab='titans';}else if(payload.month){tournamentData={...result.dashboard,available:true};championshipTab='tournaments';}else{championshipData={...result.dashboard,available:true,published:!!result.dashboard.teams};syncChampionshipMilestones(result.dashboard);}return result;
+ const result=await account.api(payload.kind==='special-event'?'special-event-finish':payload.month?'tournament-finish':'championship-finish',payload);try{browserStorage.removeItem(pendingChampionshipKey());}catch{}if(payload.kind==='special-event'){specialEventData={...result.dashboard,available:true};selectedEvent=payload.eventId||result.dashboard.event.event_id;}else if(payload.month){tournamentData={...result.dashboard,available:true};championshipTab='tournaments';}else{championshipData={...result.dashboard,available:true,published:!!result.dashboard.teams};syncChampionshipMilestones(result.dashboard);}return result;
 }
 function showChampionshipResult(){
- if(championshipMatch?.kind==='titan'){showTitanResult();return;}
+ if(championshipMatch?.kind==='special-event'){showSpecialEventResult();return;}
  const match=championshipMatch;if(!match)return;const victory=battle.phase==='victory';
  const content=message=>`<div class="championship-result-summary">${championshipCrest((match.month?tournamentData:championshipData)?.standing?.tier||0)}<p>${esc(match.opponent)}</p><p>${esc(message)}</p><div class="modal-actions"><button class="button gold" data-action="nav" data-page="championships">${match.month?'Return to Tournaments':'Return to The Championships'}</button></div></div>`;
  openModal(victory?'Victory':'The defense holds',content('Verifying your battle result…'),'championship-result');
@@ -264,7 +275,7 @@ function renderBattle(state=battle,frame={}){
   document.querySelector('#effects-layer').style.setProperty('--fx-rate',timing.rate);
   if(previous)animateDefeats(previous,state,frame,app,{speed:battleSpeed,reduced:reducedAnimation()});
   app.innerHTML=`<main style="--fx-rate:${timing.rate}" class="battle-shell ${combatPractice?'practice-battle':''} ${autoEnabled?'auto-running':''}"><div class="battle-pressure-vignette ${pressure.critical?'pressure-critical':''}" style="--battle-pressure:${pressure.intensity}" aria-hidden="true"></div><section class="battle-center encounter-battle" data-mode="${stage.mode}" data-difficulty="${stage.difficulty}" style="--encounter-art:url('${new URL(stage.art,document.baseURI).href}')" data-scene="${stage.id}" aria-label="Puzzle battle"><div class="battle-sky"><div class="battle-sky-shade"></div><div class="enemy-line" data-scenario-phase="${state.scenario?.triggered?'triggered':state.scenario?'waiting':'none'}">${state.enemies.map((u,i)=>`<article class="enemy-unit ${u.color} ${u.hp<=0?'fallen':''} ${frame.actor===u.uid?'attacking':''} ${i===1&&state.scenario?.triggered&&u.hp>0?'guardian-phase-active '+(state.scenario.id==='iron-overpressure'?'overpressure-active':'last-light-active'):''} ${selectedEnemy===u.uid?'targeted':''}" style="grid-column:${['arena','championships'].includes(stage.mode)?'auto':`${u.lanes[0]+1} / span ${u.lanes.length}`}" data-unit="${u.uid}"><button class="enemy-target" data-action="enemy" data-uid="${u.uid}" aria-label="Target ${esc(u.name)}, ${u.hp} health, attacks in ${u.countdown} move${u.countdown===1?'':'s'}" ${u.hp<=0?'disabled':''}><span class="enemy-countdown">⚔ <b>${combatPractice?'—':u.countdown}</b></span><img src="${u.portrait}" alt="${esc(u.name)}" width="480" height="640" ${u.portraitFocus?`style="object-position:${u.portraitFocus}"`:""}><span class="enemy-ground"></span><span class="enemy-name">${esc(u.name)}</span><span class="enemy-hp hp-bar"><i style="width:${percent(u.hp,u.maxHp)}%"></i><span class="enemy-hp-label">${combatPractice?'Practice target':Math.ceil(u.hp)+' / '+u.maxHp}${u.shield?' + '+u.shield+' ◈':''}</span></span><span class="enemy-mana" aria-label="Special charge ${chargeText(u.mana)} of ${u.manaMax}"><i style="width:${percent(u.mana,u.manaMax)}%"></i></span><span class="enemy-element ${u.dualColors?'dual-element':''}">${u.dualColors?u.dualColors.map(color=>rune(color)).join(''):rune(u.color)}</span></button><div class="statuses">${statusIcons(u)}</div></article>`).join('')}</div><div class="attack-lanes" aria-label="Seven attack lanes">${Array.from({length:7},(_,column)=>{const target=state.enemies.find(e=>e.hp>0&&e.lanes.includes(column));return `<span class="lane-track ${target?'':'lane-empty'} ${frame.shots?.some(s=>s.index%7===column)?'lane-active':''}" data-lane="${column}" data-lane-target="${target?.uid||''}" role="img" aria-label="Lane ${column+1}: ${target?esc(target.name):'empty, double mana'}" title="${target?esc(target.name):'Empty lane · double mana'}"><i></i><b>${target?'⌃':'◇'}</b></span>`;}).join('')}</div></div>
-  ${state.titan?`<div class="titan-battle-score">Damage <b>${Math.max(0,state.titan.initialHp-state.enemies[0].hp).toLocaleString()}</b> • ${state.moves} / 30 moves</div>`:''}<div class="board-surround"><div class="board ${busy?'resolving':''}" role="grid" aria-label="Seven column, five row runeboard" aria-rowcount="5" aria-colcount="7" data-testid="board">${state.board.map((t,i)=>`<button class="tile ${t.color} ${t.special?'special '+t.special:''} ${selectedRune===i?'selected':''} ${combatPractice&&practiceHints(PRACTICE_PHASES[combatPractice.phase],state).includes(i)?'practice-hint':''} ${cleared.has(i)?'matched':''} ${frame.kind==='fall'?'falling':''}" role="gridcell" aria-rowindex="${Math.floor(i/7)+1}" aria-colindex="${i%7+1}" data-action="tile" data-index="${i}" data-tile-id="${t.id}" aria-selected="${selectedRune===i}" aria-label="${ELEMENTS[t.color].name}${t.special?' '+(t.special==='prism'?'Prismatic Rune':'Blast Rune'):' rune'}, row ${Math.floor(i/7)+1}, column ${i%7+1}" ${busy?'disabled':''} style="--tile-order:${Math.floor(i/7)}"><img class="rune-art" src="./assets/runes/${t.color}${t.special?'-'+t.special:''}.svg" alt="" width="256" height="256" draggable="false"></button>`).join('')}</div></div>
+  ${state.titan?`<div class="raid-battle-score">Damage <b>${Math.max(0,state.titan.initialHp-state.enemies[0].hp).toLocaleString()}</b> • ${state.moves} / 30 moves</div>`:''}<div class="board-surround"><div class="board ${busy?'resolving':''}" role="grid" aria-label="Seven column, five row runeboard" aria-rowcount="5" aria-colcount="7" data-testid="board">${state.board.map((t,i)=>`<button class="tile ${t.color} ${t.special?'special '+t.special:''} ${selectedRune===i?'selected':''} ${combatPractice&&practiceHints(PRACTICE_PHASES[combatPractice.phase],state).includes(i)?'practice-hint':''} ${cleared.has(i)?'matched':''} ${frame.kind==='fall'?'falling':''}" role="gridcell" aria-rowindex="${Math.floor(i/7)+1}" aria-colindex="${i%7+1}" data-action="tile" data-index="${i}" data-tile-id="${t.id}" aria-selected="${selectedRune===i}" aria-label="${ELEMENTS[t.color].name}${t.special?' '+(t.special==='prism'?'Prismatic Rune':'Blast Rune'):' rune'}, row ${Math.floor(i/7)+1}, column ${i%7+1}" ${busy?'disabled':''} style="--tile-order:${Math.floor(i/7)}"><img class="rune-art" src="./assets/runes/${t.color}${t.special?'-'+t.special:''}.svg" alt="" width="256" height="256" draggable="false"></button>`).join('')}</div></div>
   ${(weeklyStatus(state)||scenarioStatus(state))?`<div class="battle-mechanic-notice" role="status"><b>${esc((weeklyStatus(state)||scenarioStatus(state)).name)}</b> ${esc((weeklyStatus(state)||scenarioStatus(state)).text)}</div>`:''}<div class="battle-feedback" role="status" aria-live="polite">${!autoEnabled&&actor?`${castingSpec.target==='self'?'Tap '+esc(actor.name)+' again':castingSpec.target==='ally'?'Choose an ally':'Choose an enemy'} <button data-action="cancel-cast">Cancel</button>`:combatPractice?combatPractice.phase===PRACTICE_PHASES.length?`Practice complete <button data-action="practice-reward">Collect Quest Reward</button>`:esc(practicePrompt(PRACTICE_PHASES[combatPractice.phase],state.heroes.find(h=>h.uid===combatPractice.actor)?.name||'the ready champion')):''}</div>
   <div class="hero-line">${state.heroes.map(u=>`<article class="hero-unit ${u.color} ${u.hp<=0?'fallen':''} ${readyLevel(u)?'charged':''} ${pendingCaster===u.uid?'casting':''} ${frame.actor===u.uid?'attacking':''}" data-unit="${u.uid}"><button class="hero-main" data-action="hero" data-uid="${u.uid}" aria-label="${esc(u.name)}, ${u.hp} health, ${chargeText(u.mana)} of ${u.manaMax} tile charge, ${manaLabel(u)}${readyLevel(u)?', Special ready'+(u.special.charging?', charge '+readyLevel(u):''):''}" ${u.hp<=0?'disabled':''}><img src="${u.portrait}" alt="${esc(u.name)}" width="480" height="640" ${u.portraitFocus?`style="object-position:${u.portraitFocus}"`:""}><div class="hero-shade"></div>${rankTrack(u,profile)}${readyLevel(u)?`<span class="special-state">${glyph('speed')}${u.special.charging?'READY · '+readyLevel(u):'READY'}</span>`:''}<span class="hero-name">${esc(u.name)}</span><span class="hp-bar"><i style="width:${percent(u.hp,u.maxHp)}%"></i><span class="hero-health">${Math.ceil(u.hp)}${u.shield?' + '+u.shield+' ◈':''}</span></span>${manaBar(u)}<span class="hero-mana-speed">${speedMark(u)}</span><span class="hero-element">${rune(u.color)}</span></button><div class="statuses">${statusIcons(u)}</div></article>`).join('')}</div>
   </section>
@@ -291,7 +302,7 @@ async function play(result){
   if(battle?.championship&&result.championshipAction)championshipMatch?.actions.push(result.championshipAction);
   if(combatPractice&&combatPractice.phase<PRACTICE_PHASES.length&&!practicePhaseDone(result,PRACTICE_PHASES[combatPractice.phase],previousBattle)){toast(practicePrompt(PRACTICE_PHASES[combatPractice.phase],battle.heroes.find(h=>h.uid===combatPractice.actor)?.name||'the ready champion'));return;}
   const focusAfter=document.activeElement?.dataset.index;
-  battle=result.state;if(battle.championship&&championshipMatch&&battle.phase!=='playing')storeChampionshipResult({userId:account.user.id,id:championshipMatch.id,actions:championshipMatch.actions,...(championshipMatch.month?{month:championshipMatch.month}:{}),...(championshipMatch.kind?{kind:championshipMatch.kind}:{})});settleVictory();persist(PROFILE_KEY,profile);
+  battle=result.state;if(battle.championship&&championshipMatch&&battle.phase!=='playing')storeChampionshipResult({userId:account.user.id,id:championshipMatch.id,actions:championshipMatch.actions,...(championshipMatch.month?{month:championshipMatch.month}:{}),...(championshipMatch.kind?{kind:championshipMatch.kind,eventId:championshipMatch.eventId,key:championshipMatch.key}:{})});settleVictory();persist(PROFILE_KEY,profile);
   busy=true;pendingCaster=null;selectedRune=null;const token=++animationToken,presentationEpoch=battlePresentationEpoch;
   for(const frame of result.frames){if(token!==animationToken)return;if(presentationEpoch!==battlePresentationEpoch)break;const timing=battleTiming(frame.kind,{speed:battleSpeed,reduced:reducedAnimation(),special:!!(displayedBattle&&planSpecialEffects(displayedBattle,frame.state,frame)?.special)});renderBattle(frame.state,frame);await new Promise(resolve=>setTimeout(resolve,timing.duration));}
   if(token!==animationToken)return;busy=false;renderBattle();if(focusAfter!==undefined)app.querySelector(`[data-index="${focusAfter}"]`)?.focus({preventScroll:true});if(combatPractice&&combatPractice.phase<PRACTICE_PHASES.length&&practicePhaseDone(result,PRACTICE_PHASES[combatPractice.phase],previousBattle)){combatPractice.phase++;if(combatPractice.phase===PRACTICE_PHASES.length){for(const event of ['special','match4','match5'])profile=recordTutorial(profile,event);persist(PROFILE_KEY,profile);combatPractice={phase:PRACTICE_PHASES.length,actor:combatPractice.actor};renderBattle();openModal('Practice complete!',`<p>Your first quest reward is ready.</p><div class="modal-actions"><button class="button gold" data-action="practice-reward">Collect Practice Reward</button></div>`,'practice-complete');return;}const nextPhase=PRACTICE_PHASES[combatPractice.phase];if(nextPhase==='special'){const hero=battle.heroes.find(h=>h.uid===combatPractice.actor);hero.mana=hero.manaMax;}else if(nextPhase==='match4'||nextPhase==='match5')battle=practiceBoard(battle,nextPhase==='match4'?4:5);renderBattle();}else if(battle.phase!=='playing'){stopAuto();renderBattle();showResult();}
@@ -306,6 +317,7 @@ function previewEncounter(stageId,{story=true}={}){
  openModal(title,`<div class="battle-team-preview">${loan?'<div class="entry-team-heading"><strong>Loaned Warband · Lv. 40</strong></div>':`<details class="entry-current-team"><summary class="entry-team-heading"><strong>${esc(teamName(profile,profile.activeTeamSlot))}<span class="entry-team-chevron" aria-hidden="true">⌄</span></strong><span title="${estimateNote}" aria-label="Estimated team power ${teamPower(profile,profile.team,roster).toLocaleString()}">Power ${teamPower(profile,profile.team,roster).toLocaleString()}</span></summary><div class="entry-team-portraits">${profile.team.map(id=>{const c=byId.get(id);return `<img class="tier-${c.rarity}" src="${c.portrait}" alt="${esc(c.name)}" title="${esc(c.name)}" width="96" height="144">`;}).join('')}</div>${factionTeamHTML(profile.team.map(id=>byId.get(id)),{flat:true})}</details>`}${loan?'<div class="weekly-loan-team">'+loan.map(id=>'<img src="'+byId.get(id).portrait+'" alt="'+esc(byId.get(id).name)+'" title="'+esc(byId.get(id).name)+'">').join('')+'</div>':''}</div>`+Shell.encounterPreview(profile,e.id),campaign?'campaign-stage':dungeon?'dungeon-stage':e.mode==='arena'?'arena-stage':e.mode==='event'?'event-stage':'encounter');
 }
 function start(stageId){
+  const legacyEvent=getEncounter(stageId);if(legacyEvent?.mode==='event'){loadSpecialEvent(legacyEvent.eventId);return;}
   syncEnergy();
   const error=entryError(profile,stageId);if(error){toast(error);return;}
 
@@ -350,26 +362,31 @@ function renderRoster(selectionOnly=false){
 function tapTile(index){if(busy||screen!=='battle'||pendingCaster)return;if(selectedRune===index){if(battle.board[index].special)play(activate(battle,index));else{selectedRune=null;renderBattle();}return;}if(selectedRune!==null){const a=selectedRune;selectedRune=null;play(swap(battle,a,index));if(!busy)renderBattle();}else{selectedRune=index;renderBattle();}}
 function openPlayerProfile(){openModal('Your Profile',profileEditorHTML(profile),'profile-editor');mountProfileEditor(modalContent,{avatar:profile.avatar,onAvatar:avatar=>{profile={...profile,avatar};persist(PROFILE_KEY,profile);courtyardView?.updateProfile(profile);},onName:name=>{profile={...profile,name};persist(PROFILE_KEY,profile);courtyardView?.updateProfile(profile);}});}
 function closeModal(){stopEndingMontage();stopStoryDialogue();if(modal.dataset.view==='battle-exit'){drag=null;edgeTap=null;suppressClickUntil=0;clearBattleEffects();displayedBattle=null;if(screen==='battle'&&battle)renderBattle();}if(modal.dataset.view==='chapter-story')stopCinematic();if(modal.open)modal.close();modal.dataset.view='';scheduleAuto();}
-document.addEventListener('toggle',event=>{const details=event.target;if(!details.matches?.('.championship-ranking-rewards'))return;if(details.closest('.titan-page'))titanRewardsOpen=details.open;else if(details.closest('.tournament-page'))tournamentRewardsOpen=details.open;else championshipRewardsOpen=details.open;},true);
+document.addEventListener('toggle',event=>{const details=event.target;if(details.matches?.('.special-event-rewards')){specialEventRewardsOpen=details.open;return;}if(!details.matches?.('.championship-ranking-rewards'))return;if(details.closest('.tournament-page'))tournamentRewardsOpen=details.open;else championshipRewardsOpen=details.open;},true);
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-action]');if(!button||button.disabled||accountSubmitting)return;const {action,id,uid,stage,color,index}=button.dataset;
   if(button.tagName==='A')event.preventDefault();
   if(['tile','hero','enemy'].includes(action)&&autoEnabled){stopAuto();if(screen==='battle'&&!busy)renderBattle();}
-  if(action==='championship-tab'){championshipTab=button.dataset.tab;renderChampionships();if(championshipTab==='tournaments')loadTournament();if(championshipTab==='titans')loadTitan();return;}
-  if(action==='titan-refresh'){loadTitan();return;}
-  if(action==='titan-fight'){fightTitan();return;}
-  if(action==='titan-claim'){claimTitanReward(button.dataset.month);return;}
+  if(action==='championship-tab'){championshipTab=button.dataset.tab;renderChampionships();if(championshipTab==='tournaments')loadTournament();return;}
+  if(action==='special-event-tab'){specialEventTab=button.dataset.tab;renderSpecialEventPopup();return;}
+  if(action==='special-event-refresh'){loadSpecialEvent();return;}
+  if(action==='special-event-fight'){fightSpecialEvent();return;}
+  if(action==='special-event-collect'){collectSpecialEvent(button.dataset.key);return;}
+  if(action==='special-event-claim'){collectSpecialEvent(button.dataset.key,true);return;}
+  if(action==='special-event-return'){go('events');loadSpecialEvent(selectedEvent);return;}
+  if(action==='special-event-retry'){retrySpecialEventResult();return;}
+  if(action==='event-notice-open'){const ev=button.dataset.event,start=button.dataset.start;closeModal();if(ev){go('events');specialEventTab='battle';loadSpecialEvent(ev);}else{championshipTab='tournaments';go('championships');loadTournament(start);}return;}
   if(action==='tournament-month'){if(validTournamentMonth(button.dataset.month))loadTournament(button.dataset.month);return;}
   if(action==='tournament-refresh'){loadTournament();return;}
   if(action==='tournament-signup'){chooseTournamentDefense();return;}
   if(action==='tournament-register'){registerTournament(Number(button.dataset.slot));return;}
-  if(action==='tournament-fight'){fightTournament(button.dataset.opponent);return;}
+  if(action==='tournament-fight'){fightTournament();return;}
   if(action==='tournament-claim'){claimTournamentReward(button.dataset.month);return;}
   if(action==='championship-refresh'){loadChampionships();return;}
   if(action==='championship-manage-teams'){manageChampionshipTeams();return;}
   if(action==='team-defense'){confirmChampionshipDefense(Number(button.dataset.slot));return;}
   if(action==='championship-confirm-defense'){saveChampionshipDefense();return;}
-  if(action==='championship-fight'){fightChampionship(button.dataset.opponent);return;}
+  if(action==='championship-fight'){fightChampionship();return;}
   if(action==='championship-claim'){claimChampionshipReward(button.dataset.week);return;}
   if(action==='championship-retry'){retryChampionshipResult();return;}
   if(action==='account-mode'){if(!accountSubmitting)showAccount(button.dataset.mode);return;}
@@ -385,7 +402,7 @@ document.addEventListener('click',event=>{
   if(['ascend-preview','awaken-preview'].includes(action)){const c=byId.get(id);if(!c)return;const kind=action.split('-')[0];openModal(kind==='ascend'?'Ascend your champion':'Awaken your champion',advancementConfirmation(c,profile,kind),'advancement');return;}
   if(['ascend-confirm','awaken-confirm'].includes(action)){const c=byId.get(id);if(!c)return;const r=(action==='ascend-confirm'?ascendChampion:awakenChampion)(profile,c,Number(button.dataset.tier));if(r.error){closeModal();renderChampionPage(id);toast(r.error);return;}profile=r.profile;persist(PROFILE_KEY,profile);closeModal();renderChampionPage(id);document.querySelector(action==='ascend-confirm'?'#hero-ascension':'#hero-awakening')?.scrollIntoView({block:'center',behavior:'instant'});toast(action==='ascend-confirm'?'Ascended! Level '+r.cap+' is now unlocked.':'Limit Break '+r.rank+' reached! Five more levels unlocked.');return;}
   if(action==='open-codex'){collectionFilters.tab='all';go('roster');return;}
-  if(action==='event-select'){selectedEvent=button.dataset.event;const e=getEncounter('event-'+selectedEvent);if(e)openModal(esc(e.name),Shell.encounterPreview(profile,e.id),'event-stage');return;}
+  if(action==='event-select'){specialEventTab='battle';specialEventRewardsOpen=false;loadSpecialEvent(button.dataset.event);return;}
   if(action==='loot-preview'){syncEnergy();const q=lootTicketQuote(profile,stage,roster);if(q.error){toast(q.error);return;}openModal('Use a Loot Ticket?',lootTicketConfirmation(q),'loot-confirm');return;}
   if(action==='loot-confirm'&&modal.dataset.view==='loot-confirm'){const result=useLootTicket(profile,stage,roster,{expectedUses:Number(button.dataset.uses),activeBattle:battle?.phase==='playing'});if(result.error){closeModal();toast(result.error);return;}profile=result.profile;persist(PROFILE_KEY,profile);closeModal();renderShell('campaign');openModal('Stage cleared',lootTicketResult(result),'loot-result');return;}
   if(action==='exchange-preview'){openModal('Exchange your spoils',Shell.exchangeConfirmation(profile,id),'exchange');return;}
@@ -500,7 +517,7 @@ app.addEventListener('keydown',event=>{const tile=event.target.closest('[data-in
 let collectionFilters={...DEFAULT_FILTERS},summoning=false,summonToken=0,portalReveal=null;
 function abandonBattle(){
   if(battle?.championship&&championshipMatch&&!championshipMatch.submitted&&battle.phase==='playing'){
-   const payload={userId:account.user.id,id:championshipMatch.id,surrender:true,actions:championshipMatch.actions,...(championshipMatch.month?{month:championshipMatch.month}:{}),...(championshipMatch.kind?{kind:championshipMatch.kind}:{})};storeChampionshipResult(payload);submitChampionshipResult(payload).catch(()=>{});
+   const payload={userId:account.user.id,id:championshipMatch.id,surrender:true,actions:championshipMatch.actions,...(championshipMatch.month?{month:championshipMatch.month}:{}),...(championshipMatch.kind?{kind:championshipMatch.kind,eventId:championshipMatch.eventId,key:championshipMatch.key}:{})};storeChampionshipResult(payload);submitChampionshipResult(payload).catch(()=>{});
   }
   championshipMatch=null;
   drag=null;edgeTap=null;suppressClickUntil=0;
@@ -515,7 +532,7 @@ function abandonBattle(){
 window.addEventListener('pagehide',()=>{abandonBattle();account.flush().catch(()=>{});courtyardView?.destroy();courtyardView=null;});
 window.addEventListener('pageshow',event=>{if(event.persisted)renderRoute();});
 function go(path){if(path!=='splash'&&!accountReady){enterAccount(path);return;}const hash='#/'+path;if(location.hash!==hash)history.pushState(null,'',hash);renderRoute();}
-function requestBattleExit(destination){if(battle?.championship)destination='championships';battlePresentationEpoch++;clearBattleEffects();displayedBattle=null;drag=null;edgeTap=null;pendingCaster=null;selectedRune=null;if(screen==='battle'&&battle)renderBattle();openModal('Exit battle?','<p>This battle will be abandoned.</p><div class="modal-actions"><button class="button outline" data-action="close">Stay in battle</button><button class="button gold" data-action="home" data-leave-battle="true" data-page="'+esc(destination)+'">Exit battle</button></div>','battle-exit');}
+function requestBattleExit(destination){if(battle?.championship)destination=battle.specialEvent?'events':'championships';battlePresentationEpoch++;clearBattleEffects();displayedBattle=null;drag=null;edgeTap=null;pendingCaster=null;selectedRune=null;if(screen==='battle'&&battle)renderBattle();openModal('Exit battle?','<p>This battle will be abandoned.</p><div class="modal-actions"><button class="button outline" data-action="close">Stay in battle</button><button class="button gold" data-action="home" data-leave-battle="true" data-page="'+esc(destination)+'">Exit battle</button></div>','battle-exit');}
 function handleHashNavigation(){
  const destination=location.hash.replace(/^#\/?/,'')||'splash';
  if(screen==='battle'&&destination==='battle'&&modal.open&&modal.dataset.view==='battle-exit')return;
@@ -538,7 +555,7 @@ function renderRoute(){
   pauseAuto();animationToken++;busy=false;pendingCaster=null;selectedRune=null;closeModal();clearBattleEffects();
   if(page!=='summon'){summonToken++;summoning=false;portalReveal=null;}
   if(page==='splash'){screen='splash';app.innerHTML=Shell.splash({cinematics:motionAllowed(profile,reducedAnimation())});introOnce(profile,reducedAnimation());}
-  else if(page==='championships'){renderChampionships();loadChampionships();if(championshipTab==='tournaments')loadTournament();if(championshipTab==='titans')loadTitan();}
+  else if(page==='championships'){renderChampionships();loadChampionships();if(championshipTab==='tournaments')loadTournament();}
   else if(page==='home')renderHome();
   else if(page==='battle'){if(!battle){go('campaign');return;}screen='battle';renderBattle();if(battle.phase!=='playing')showResult();}
   else if(page==='weekly'){go('daily');return;}
@@ -548,7 +565,7 @@ function renderRoute(){
   else if(page==='champion'){let id;try{id=decodeURIComponent(parts[1]||'');}catch{id='';}renderChampionPage(id,parts[2]==='codex');}
   else if(['world','campaign','summon','quests','inventory','daily',...Object.keys(Shell.MODES)].includes(page))renderShell(page);
   else{go('home');return;}
-  window.scrollTo({top:0,behavior:'instant'});if(page!=='battle'&&page!=='splash')announceTutorialCompletion();
+  window.scrollTo({top:0,behavior:'instant'});if(page!=='battle'&&page!=='splash'){announceTutorialCompletion();setTimeout(showNextEventNotice,0);}
 }
 function announceTutorialCompletion(){if(!tutorialFinished(profile)||tutorialState(profile).celebrated||modal.open)return;profile={...profile,onboardingComplete:true,tutorial:{...tutorialState(profile),celebrated:true}};persist(PROFILE_KEY,profile);openModal('You’re ready to start your adventure!',`<img class="tutorial-complete-trophy" src="./assets/items/tutorial-complete-trophy.webp" alt="Tutorial complete trophy" width="180" height="180"><p>Your warband is ready.</p><p>Your adventure begins in the campaign.</p><div class="modal-actions"><button class="button outline" data-action="close">Keep Exploring</button><button class="button gold" data-action="nav" data-page="campaign">Start My Adventure</button></div>`,'tutorial-complete');}
 function openGuide(topic,effectKind='buff'){const next=recordTutorial(profile,'guide');if(next!==profile){profile=next;persist(PROFILE_KEY,profile);const card=app.querySelector('.first-steps');if(card)card.outerHTML=firstStepsHTML(profile,screen);}openModal('The Guide',guideHTML(topic,byId.get(app.querySelector('.champion-page')?.dataset.championId),effectKind,profile,account.user),'page-guide');}
@@ -580,7 +597,7 @@ document.addEventListener('change',async event=>{
 
 });
 async function boot(){try{
-  const responses=await Promise.all([fetch('./data/champions.json?v=0.53.6'),fetch('./data/effects.json?v=0.53.6')]);if(responses.some(r=>!r.ok))throw Error('Roster files could not be loaded.');[roster,effects]=await Promise.all(responses.map(r=>r.json()));byId=new Map(roster.map(c=>[c.id,c]));profile=defaultProfile();renderRoute();
+  const responses=await Promise.all([fetch('./data/champions.json?v=0.53.7'),fetch('./data/effects.json?v=0.53.7')]);if(responses.some(r=>!r.ok))throw Error('Roster files could not be loaded.');[roster,effects]=await Promise.all(responses.map(r=>r.json()));byId=new Map(roster.map(c=>[c.id,c]));profile=defaultProfile();renderRoute();
 }catch(error){app.innerHTML=`<main class="loading"><h1>The Runes Could Not Awaken.</h1><p>${esc(error.message)}</p><p>Run this game through its local server or static hosting, rather than opening index.html as a file.</p><button class="button gold" onclick="location.reload()">Try again</button></main>`;}}
 boot();
 
@@ -590,3 +607,22 @@ function syncEnergy(){
 }
 setInterval(syncEnergy,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncEnergy();});
+
+let eventNoticeQueue=[],eventNoticeEpoch=0,eventNoticeBusy=false,eventNoticeSignature='';
+function resetEventNotices(){eventNoticeEpoch++;eventNoticeQueue=[];eventNoticeBusy=false;eventNoticeSignature='';}
+function currentNoticeSignature(){const t=tournamentCalendar(new Date()),e=SPECIAL_EVENTS.map(e=>eventWindow(e.id)).find(w=>w.active);return t.month+':'+t.phase+'|'+(e?.key||'none');}
+async function fetchEventNotices(){
+ if(!accountReady||!account.user||eventNoticeBusy)return;const epoch=eventNoticeEpoch,user=account.user.id;eventNoticeBusy=true;
+ try{const notices=await account.api('special-event-notices');if(epoch!==eventNoticeEpoch||user!==account.user?.id)return;eventNoticeQueue=Array.isArray(notices)?notices:[];eventNoticeSignature=currentNoticeSignature();}catch{}finally{if(epoch===eventNoticeEpoch){eventNoticeBusy=false;showNextEventNotice();}}
+}
+async function showNextEventNotice(){
+ if(!accountReady||eventNoticeBusy||!eventNoticeQueue.length||modal.open||['splash','battle'].includes(screen))return;
+ const entry=eventNoticeQueue[0],epoch=eventNoticeEpoch,user=account.user.id;eventNoticeBusy=true;
+ try{const claimed=entry.claimed||await account.api('special-event-notice-ack',{userId:user,key:entry.key});if(epoch!==eventNoticeEpoch||user!==account.user?.id)return;if(!claimed){eventNoticeQueue.shift();setTimeout(showNextEventNotice,0);return;}entry.claimed=true;if(modal.open||['splash','battle'].includes(screen))return;eventNoticeQueue.shift();
+ const ev=SPECIAL_EVENTS.find(e=>e.id===entry.eventId),tournament=!ev,title=ev?.name||tournamentCalendar(new Date(),entry.start).rule.name;
+ openModal(tournament?'New Tournament':'Special Event Open',`<img class="event-notice-art" src="./${ev?'assets/events/realms-wide.webp':'assets/championships/citadel-welcome.webp'}" alt=""><p class="event-notice-heading">${esc(title)}</p><p>${ev?'Attack the shared boss. Climb the damage rankings.':entry.phase==='signup'?'Signups are open. Choose your defense team.':'The tournament has begun. Battle for your place.'}</p><div class="modal-actions"><button class="button outline" data-action="close">Later</button><button class="button gold" data-action="event-notice-open" ${ev?'data-event="'+ev.id+'"':'data-start="'+esc(entry.start)+'"'}>${ev?'View Event':'View Tournament'}</button></div>`,'event-notice');
+ }catch{}finally{if(epoch===eventNoticeEpoch)eventNoticeBusy=false;}
+}
+async function retrySpecialEventResult(){if(championshipBusy)return;championshipBusy=true;try{const payload=JSON.parse(browserStorage.getItem(pendingChampionshipKey()));if(!payload||payload.kind!=='special-event')throw Error('No event result is waiting.');await submitChampionshipResult(payload);loadSpecialEvent(selectedEvent);toast('Event damage synced.');}catch(error){toast(error.message);}finally{championshipBusy=false;}}
+setInterval(()=>{if(accountReady&&!document.hidden&&currentNoticeSignature()!==eventNoticeSignature)fetchEventNotices();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&accountReady)fetchEventNotices();});

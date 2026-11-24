@@ -1,5 +1,5 @@
 -- Prepare AFTER accounts.sql and championships.sql. Safe to reapply.
--- Automatic Pacific-time schedule: registration Jan 30, 2027; battles Feb 1.
+-- Seven days of battles, then seven days off. First signup Jan 30, 2027; battles Feb 1.
 begin;
 create table if not exists public.tournament_seasons(month date primary key,closes_at timestamptz not null,finalized_at timestamptz);
 create table if not exists public.tournament_teams(month date not null references public.tournament_seasons(month),user_id uuid not null references auth.users(id) on delete cascade,display_name text not null check(length(display_name) between 1 and 24),defense_ids jsonb not null check(jsonb_array_length(defense_ids)=5),defense_snapshot jsonb not null,updated_at timestamptz not null default now(),locked_at timestamptz,primary key(month,user_id));
@@ -12,12 +12,15 @@ alter table public.tournament_seasons enable row level security;alter table publ
 revoke all on public.tournament_seasons,public.tournament_teams,public.tournament_standings,public.tournament_matches,public.tournament_awards from public,anon,authenticated;
 grant all on public.tournament_seasons,public.tournament_teams,public.tournament_standings,public.tournament_matches,public.tournament_awards to service_role;
 create or replace function public.tournament_now() returns timestamptz language sql volatile set search_path='' as $$select clock_timestamp()$$;
-create or replace function public.tournament_month() returns date language sql stable set search_path='' as $$select greatest('2027-02-01'::date,date_trunc('month',public.tournament_now() at time zone 'America/Los_Angeles')::date)$$;
+-- The historical column/RPC parameter name "month" is retained for safe upgrades.
+create or replace function public.tournament_month() returns date language plpgsql stable set search_path='' as $$
+declare days integer:=greatest(0,(public.tournament_now() at time zone 'America/Los_Angeles')::date-'2027-02-01'::date);
+begin return '2027-02-01'::date+(days/14+case when days%14>=7 then 1 else 0 end)*14;end;$$;
 create or replace function public.tournament_context(m date default null) returns jsonb language plpgsql stable set search_path='' as $$
 declare d date:=coalesce(m,public.tournament_month());n date;opens timestamptz;starts timestamptz;ends timestamptz;t timestamptz:=public.tournament_now();idx integer;
 begin
- if d<'2027-02-01'::date or extract(day from d)<>1 then raise exception 'Unknown tournament month';end if;
- n:=(d+interval '1 month')::date;starts:=d::timestamp at time zone 'America/Los_Angeles';ends:=n::timestamp at time zone 'America/Los_Angeles';opens:=(d-2)::timestamp at time zone 'America/Los_Angeles';idx:=((extract(year from d)::integer-2027)*12+extract(month from d)::integer-2)%11;
+ if d<'2027-02-01'::date or (d-'2027-02-01'::date)%14<>0 then raise exception 'Unknown tournament';end if;
+ n:=d+14;starts:=d::timestamp at time zone 'America/Los_Angeles';ends:=(d+7)::timestamp at time zone 'America/Los_Angeles';opens:=(d-2)::timestamp at time zone 'America/Los_Angeles';idx:=((d-'2027-02-01'::date)/14)%11;
  return jsonb_build_object('month',d,'nextMonth',n,'ruleIndex',idx,'signupOpensAt',opens,'startsAt',starts,'closesAt',ends,'phase',case when t<opens then 'upcoming' when t<starts then 'signup' when t<ends then 'active' else 'closed' end);
 end;$$;
 create or replace function public.tournament_event(m date,p uuid,event text) returns void language plpgsql set search_path='' as $$
@@ -36,7 +39,7 @@ create or replace function public.tournament_maintain() returns void language pl
 declare w date:=public.tournament_month();m record;s record;t timestamptz:=public.tournament_now();
 begin
  perform pg_advisory_xact_lock(732092);t:=public.tournament_now();
- insert into public.tournament_seasons(month,closes_at) values(w,((w+interval '1 month')::timestamp at time zone 'America/Los_Angeles')),((w+interval '1 month')::date,((w+interval '2 months')::timestamp at time zone 'America/Los_Angeles')) on conflict do nothing;
+ insert into public.tournament_seasons(month,closes_at) values(w,((w+7)::timestamp at time zone 'America/Los_Angeles')),(w+14,((w+21)::timestamp at time zone 'America/Los_Angeles')) on conflict do nothing;
  update public.tournament_teams set locked_at=month::timestamp at time zone 'America/Los_Angeles' where locked_at is null and month::timestamp at time zone 'America/Los_Angeles'<=t;
  for m in select * from public.tournament_matches where status='open' and expires_at<=t for update loop
   if exists(select 1 from public.tournament_seasons where month=m.month and finalized_at is null) then perform public.tournament_event(m.month,m.attacker_id,'attack-loss');end if;
@@ -52,7 +55,7 @@ end;$$;
 create or replace function public.tournament_dashboard(player uuid,requested_month date default null) returns jsonb language plpgsql set search_path='' as $$
 declare m date:=coalesce(requested_month,public.tournament_month());ctx jsonb;entry jsonb;standing jsonb;rankings jsonb;opponents jsonb;awards jsonb;place bigint;next_ctx jsonb;
 begin
- perform public.tournament_maintain();ctx:=public.tournament_context(m);next_ctx:=public.tournament_context((m+interval '1 month')::date);
+ perform public.tournament_maintain();ctx:=public.tournament_context(m);next_ctx:=public.tournament_context(m+14);
  select to_jsonb(t)-'user_id' into entry from public.tournament_teams t where month=m and user_id=player;
  select to_jsonb(s)-'user_id'-'month' into standing from public.tournament_standings s where month=m and user_id=player;
  with ranked as(select user_id,display_name,tier,score,attack_wins,row_number() over(order by score desc,attack_wins desc,last_win_at asc,user_id) rank from public.tournament_standings where month=m and attack_wins>0) select coalesce(jsonb_agg(to_jsonb(r) order by rank),'[]'::jsonb) into rankings from ranked r where rank<=50;
@@ -113,4 +116,6 @@ $$;
 
 revoke all on function public.tournament_now(),public.tournament_month(),public.tournament_context(date),public.tournament_event(date,uuid,text),public.tournament_maintain(),public.tournament_dashboard(uuid,date),public.tournament_signup(date,uuid,text,jsonb,jsonb),public.tournament_start(date,uuid,uuid,uuid,jsonb,timestamptz),public.tournament_complete(uuid,uuid,boolean,boolean),public.tournament_claim(uuid,date,bigint) from public,anon,authenticated;
 grant execute on function public.tournament_now(),public.tournament_month(),public.tournament_context(date),public.tournament_event(date,uuid,text),public.tournament_maintain(),public.tournament_dashboard(uuid,date),public.tournament_signup(date,uuid,text,jsonb,jsonb),public.tournament_start(date,uuid,uuid,uuid,jsonb,timestamptz),public.tournament_complete(uuid,uuid,boolean,boolean),public.tournament_claim(uuid,date,bigint) to service_role;
+-- Correct previously prepared season deadlines without deleting saves or awards.
+update public.tournament_seasons set closes_at=(month+7)::timestamp at time zone 'America/Los_Angeles' where month>='2027-02-01'::date and (month-'2027-02-01'::date)%14=0 and finalized_at is null;
 commit;

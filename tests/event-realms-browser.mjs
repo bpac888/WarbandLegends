@@ -50,11 +50,10 @@ try{
   const text=await page.locator('.page-events').innerText();assert.ok(!/When the World|Three monthly|Between Windows|Edit Warband|Returns on days|Visit Shop/i.test(text));
   for(const id of ['crimson_eclipse','frostwake_siege','veil_of_umbra']){
    const target=page.locator('[data-event="'+id+'"]');assert.ok(await target.isEnabled());await target.click();
-   const modal=page.locator('#modal[data-view="event-stage"]');await modal.waitFor();
-   assert.equal(await modal.locator('.encounter-preview img').count(),1);assert.equal(await modal.locator('.event-attempts').innerText(),(id==='crimson_eclipse'?'13':'20')+'/20 attempts remaining');
-   assert.ok(await modal.getByRole('button',{name:'Begin battle',exact:true}).isDisabled());assert.match(await modal.locator('.event-entry-note').innerText(),/Open days/);
-   assert.equal(await modal.locator('.encounter-stats,.modal-header .eyebrow').count(),0);assert.ok(!(await modal.innerText()).includes('Victory grants'));
-   assert.equal(await modal.locator('.modal-header').evaluate(e=>parseFloat(getComputedStyle(e).borderBottomWidth)),0);
+   const modal=page.locator('#modal[data-view="special-event"]');await modal.waitFor();
+   assert.equal(await modal.locator('.special-event-boss img').count(),1);assert.equal(await modal.locator('[data-action="special-event-tab"]').count(),2);
+   assert.equal(await modal.locator('[data-action="special-event-fight"]').count(),0,'closed events cannot start attacks');
+   await modal.locator('[data-tab="rankings"]').click();assert.equal(await modal.locator('.special-event-rewards').evaluate(e=>e.open),false);
    assert.ok(await modal.evaluate(e=>e.scrollWidth<=e.clientWidth));
    await page.locator('[data-action="close"]').first().click();
   }
@@ -63,16 +62,10 @@ try{
  for(const width of [390,1440])for(const [day,id] of [[5,'crimson_eclipse'],[12,'frostwake_siege'],[20,'veil_of_umbra']]){
   await page.setViewportSize({width,height:950});await page.evaluate(d=>localStorage.setItem('event-test-date',d),`2026-10-${String(day).padStart(2,'0')}T19:00:00Z`);
   await go('events');const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),PROFILE_KEY);await page.locator('[data-event="'+id+'"]').click();
-  const modal=page.locator('#modal[data-view="event-stage"]');await modal.waitFor();assert.ok(await modal.getByRole('button',{name:'Begin battle',exact:true}).isEnabled());
-  assert.equal(await modal.locator('.event-attempts').innerText(),(id==='crimson_eclipse'?'13':'20')+'/20 attempts remaining');
+  const modal=page.locator('#modal[data-view="special-event"]');await modal.waitFor();await modal.locator('[data-action="special-event-fight"]').waitFor();assert.ok(await modal.locator('[data-action="special-event-fight"]').isDisabled(),'an unavailable server never falls back to a local event battle');
   assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),PROFILE_KEY),before,'preview spends no attempts');
-  assert.equal(await modal.locator('.encounter-stats,.modal-header .eyebrow,.recommended-level').count(),0);assert.ok(!(await modal.innerText()).includes('Victory grants'));
-  assert.ok(await modal.locator('#modal-title').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)<=23));
+  assert.ok(await modal.locator('#modal-title').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=25));
   if(id==='crimson_eclipse')await modal.screenshot({path:root+`artifacts/event-confirm-clean-${width}.png`});await page.getByRole('button',{name:'Close dialog',exact:true}).click();
  }
- // Starting the direct confirmation spends exactly one attempt; empty windows stay locked.
- await page.evaluate(()=>localStorage.setItem('event-test-date','2026-10-05T19:00:00Z'));await go('events');await page.locator('[data-event="crimson_eclipse"]').click();await page.getByRole('button',{name:'Begin battle',exact:true}).click();await page.locator('.board').waitFor();assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).eventAttempts['crimson_eclipse:2026-10'],PROFILE_KEY),8);
- await go('events');await page.locator('[data-event="crimson_eclipse"]').click();assert.equal(await page.locator('.event-attempts').innerText(),'12/20 attempts remaining');await page.getByRole('button',{name:'Close dialog',exact:true}).click();
- await page.evaluate(k=>{const p=JSON.parse(localStorage.getItem(k));p.eventAttempts['crimson_eclipse:2026-10']=20;localStorage.setItem(k,JSON.stringify(p));},PROFILE_KEY);await page.reload();await go('events');await page.locator('[data-event="crimson_eclipse"]').click();assert.equal(await page.locator('.event-attempts').innerText(),'0/20 attempts remaining');assert.ok(await page.getByRole('button',{name:'Begin battle',exact:true}).isDisabled());
- assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,viewports:[320,390,760,1440],checks:['three bright accessible regions, including closed windows','one direct compact description dialog, real attempt count and no removed reward/stats copy','active and closed windows, cancel and exactly-one attempt spent on entry','no removed copy, overflow, missing assets or browser errors']},null,2));
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,viewports:[320,390,760,1440],checks:['three bright accessible regions, including closed windows','Battle and Rankings popup with collapsed rewards','active and closed windows, preview spends no attempts, server unavailable blocks attacks','no removed copy, overflow, missing assets or browser errors']},null,2));
 }finally{await browser.close();}

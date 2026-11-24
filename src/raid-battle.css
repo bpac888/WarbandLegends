@@ -1,0 +1,14 @@
+.raid-battle-score{padding:7px 4px;text-align:center;font-size:17px;color:#ffe2a1;background:#1c2636}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-line{min-height:244px;padding-top:6px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-unit{max-width:100%;width:100%}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-target>img{width:160px;height:180px;object-fit:cover;object-position:50% 15%;margin:auto}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-name{font-size:18px;margin:0}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-hp{max-width:280px;width:95%;height:8px;overflow:visible;margin-bottom:24px}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-hp-label{font-size:14px;line-height:1.3;color:#fff0d5}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-element{left:calc(50% - 75px);width:26px;height:26px}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-element.dual-element{width:48px;border-radius:8px;background:linear-gradient(90deg,#82621e,#512b71)}
+.battle-shell .encounter-battle[data-mode="special-event"] .enemy-element.dual-element svg{width:20px;height:20px;display:inline-block}
+.raid-attack-result{text-align:center}.raid-attack-result p{font-size:26px;font-weight:700;color:#7e3038;line-height:1.3}
+#modal[data-view="special-event-result"] .button{font-size:18px;min-height:48px}
+
+@media(max-width:700px){.battle-shell .encounter-battle[data-mode="special-event"] .enemy-line{min-height:224px}.battle-shell .encounter-battle[data-mode="special-event"] .enemy-target>img{height:164px;width:146px}.raid-battle-score{font-size:16px}}

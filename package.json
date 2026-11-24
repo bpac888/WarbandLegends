@@ -1,6 +1,6 @@
 {
   "name": "legends-runes",
-  "version": "0.53.6",
+  "version": "0.53.7",
   "private": true,
   "type": "module",
   "description": "Match-3 RPG with collectible champions, cloud progress and asynchronous Championships.",
@@ -99,9 +99,9 @@
     "test:supabase": "node tests/supabase-browser.mjs",
     "test:tournaments": "node tests/tournaments-browser.mjs",
     "test:tournaments:database": "node tests/tournaments-database.mjs",
-    "test:titans": "node tests/titans-browser.mjs",
-    "test:titans:database": "node tests/titans-database.mjs",
-    "build:monthly-sql": "node tools/build-monthly-sql.mjs"
+    "build:monthly-sql": "node tools/build-monthly-sql.mjs",
+    "test:special-events": "node tests/special-events-browser.mjs",
+    "test:special-events:database": "node tests/special-events-database.mjs"
   },
   "engines": {
     "node": ">=22"
