@@ -1,6 +1,6 @@
-import {effectIcon} from './icons.js?v=0.53.10';
-import {battleTiming} from './battle-pacing.js?v=0.53.10';
-import {manaLevels} from './engine.js?v=0.53.10';
+import {effectIcon} from './icons.js?v=0.53.11';
+import {battleTiming} from './battle-pacing.js?v=0.53.11';
+import {manaLevels} from './engine.js?v=0.53.11';
 // Presentation only. Neither the effect planner nor its renderer changes battle state.
 export function planSpecialEffects(previous,current,frame){
  const units=[...current.heroes,...current.enemies],oldUnits=[...previous.heroes,...previous.enemies],actor=units.find(u=>u.uid===frame.actor),beforeActor=oldUnits.find(u=>u.uid===frame.actor);

@@ -1,7 +1,7 @@
-import {defaultProfile,normalizeProfile,awardVictory} from './progression.js?v=0.53.10';
-export {defaultProfile,STARTER_TEAM} from './progression.js?v=0.53.10';
-import {validateSave,STAGES,createBattle} from './engine.js?v=0.53.10';
-import {encounterAppearance} from './encounters.js?v=0.53.10';
+import {defaultProfile,normalizeProfile,awardVictory} from './progression.js?v=0.53.11';
+export {defaultProfile,STARTER_TEAM} from './progression.js?v=0.53.11';
+import {validateSave,STAGES,createBattle} from './engine.js?v=0.53.11';
+import {encounterAppearance} from './encounters.js?v=0.53.11';
 export const PROFILE_KEY='legends.runes.profile.v3', BATTLE_KEY='legends.runes.battle.v5';
 export const PREVIOUS_BATTLE_KEY='legends.runes.battle.v2';
 export const LEGACY_BATTLE_KEY='legends.runes.battle.v1';

@@ -1,4 +1,4 @@
-import {BUFFS,DEBUFFS,EFFECTS,effectName} from './effects.js?v=0.53.10';
+import {BUFFS,DEBUFFS,EFFECTS,effectName} from './effects.js?v=0.53.11';
 
 // The resolver and ability views consume the same order. Never sort only the UI.
 export function specialPlan(spec){
@@ -19,7 +19,7 @@ export function scopeLabel(scope,spec){return scope==='enemy'?enemyTargetLabel(s
 export function describeSpecial(spec,extras={}){
  return specialPlan(spec).map((step,index)=>{
   if(step.kind==='heal')return {kind:step.kind,order:index+1,name:'Restore health',scope:scopeLabel(step.scope,spec),description:`Restore ${Math.round(step.amount*100)}% of each recipient’s max HP, up to their normal maximum.`,duration:0};
-  if(step.kind==='damage')return {kind:step.kind,order:index+1,name:'Direct damage',scope:spec.aoe?'All living enemies':enemyTargetLabel(spec),description:`Deal ${Math.round(step.amount*100)}% ATK damage${step.pierce?', ignoring 25% of effective DEF':''}. Element, defense and active effects modify the final damage.`,duration:0};
+  if(step.kind==='damage')return {kind:step.kind,order:index+1,name:'Direct damage',scope:spec.aoe?'All living enemies':enemyTargetLabel(spec),description:`Deal ${Math.round(step.amount*100)}% ATK damage${step.pierce?', ignoring 25% of effective DEF':''}.`,duration:0};
   const e=step.effect,rule=EFFECTS[e.id]||extras[e.id]||{};
   return {kind:step.kind,order:index+1,id:e.id,name:effectName(e.id),scope:scopeLabel(e.scope,spec),description:rule.desc||'',duration:e.turns,timed:!!rule.timed,periodic:['heal','poison','burn','frostbite','bleed'].includes(e.id)};
  });

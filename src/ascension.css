@@ -5,3 +5,20 @@
 @media(max-width:480px){.material-grid{grid-template-columns:1fr 1fr;gap:9px}.material-offer{padding:14px 9px}.material-offer h3{font-size:16px}.material-offer img{width:86px;height:86px}.material-offer .button{font-size:12px;padding:11px 5px}.material-offer p{font-size:12px}.material-tile{flex-direction:column;text-align:center;padding:12px 7px}.material-tile img{width:64px;height:64px}.material-tile b{font-size:13px}.requirements,#modal .requirements{grid-template-columns:1fr 1fr}.ascension-road{gap:6px}.ascension-road li{min-width:60px}.ascension-road b{font-size:17px}.ascension-panel .button{max-width:100%;white-space:normal}.ritual-gold{font-size:14px}}
 
 .material-loot{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}.material-loot>span{display:inline-flex;align-items:center;gap:2px;padding:3px 7px 3px 2px;background:#102c33;border:1px solid #4d6d66;border-radius:9px;color:#ead6ae;font-size:13px}.material-loot img{width:30px;height:30px}.encounter-preview .material-loot img{width:34px;height:34px;border-radius:0;object-fit:contain}.awakening-panel .card-stats{display:flex;flex-wrap:wrap;gap:16px;font-size:18px}.awakening-panel .card-stats>span{display:inline-flex;align-items:center;gap:5px}
+
+.advancement-content .material-grid.requirements {
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+ gap: 6px;
+ margin: 8px 0 5px;
+}
+.advancement-content .requirements .material-tile {
+ flex-direction: row;
+ gap: 6px;
+ padding: 5px 6px;
+ text-align: left;
+ border-radius: 8px;
+}
+.advancement-content .requirements .material-tile img { width: 34px; height: 34px; }
+.advancement-content .requirements .material-tile div { gap: 1px; line-height: 1.2; }
+.advancement-content .requirements .material-tile :is(b,strong) { font-size: 14px; }
+.advancement-content p.ritual-gold { margin: 4px 0 8px; }

@@ -1,7 +1,7 @@
-import {createBattle} from './engine.js?v=0.53.10';
-import {championshipSnapshot,replayChampionship} from './championship-battle.js?v=0.53.10';
-import {heroForId} from './hero-copies.js?v=0.53.10';
-import {EVENT_BOSSES,SPECIAL_EVENT_STAGES,validSpecialEventKey} from './special-events.js?v=0.53.10';
+import {createBattle} from './engine.js?v=0.53.11';
+import {championshipSnapshot,replayChampionship} from './championship-battle.js?v=0.53.11';
+import {heroForId} from './hero-copies.js?v=0.53.11';
+import {EVENT_BOSSES,SPECIAL_EVENT_STAGES,validSpecialEventKey} from './special-events.js?v=0.53.11';
 export function createSpecialEventBattle(roster,profile,event,seed,id){
  const index=EVENT_BOSSES.findIndex(b=>b.eventId===event.event_id);if(index<0||!validSpecialEventKey(event.event_key)||!event.event_key.startsWith(event.event_id+':')||!Number.isSafeInteger(event.hp)||event.hp<=0||event.hp>event.max_hp)throw Error('This Special Event is unavailable.');
  const snap=championshipSnapshot(profile,profile.team,roster),copies=profile.team.filter(id=>!roster.some(c=>c.id===id)).map(id=>heroForId(roster,id));

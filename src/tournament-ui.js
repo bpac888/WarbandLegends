@@ -1,8 +1,8 @@
-import {tournamentCalendar,tournamentRule,tournamentTeamError,FIRST_TOURNAMENT_MONTH,addTournamentDays} from './tournaments.js?v=0.53.10';
-import {heroForId} from './hero-copies.js?v=0.53.10';
-import {heroDevelopment} from './development.js?v=0.53.10';
-import {teamName} from './team-preferences.js?v=0.53.10';
-import {CHAMPIONSHIP_TIERS} from './championship-catalog.js?v=0.53.10';
+import {tournamentCalendar,tournamentRule,tournamentTeamError,FIRST_TOURNAMENT_MONTH,addTournamentDays} from './tournaments.js?v=0.53.11';
+import {heroForId} from './hero-copies.js?v=0.53.11';
+import {heroDevelopment} from './development.js?v=0.53.11';
+import {teamName} from './team-preferences.js?v=0.53.11';
+import {CHAMPIONSHIP_TIERS} from './championship-catalog.js?v=0.53.11';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=value=>new Date(value).toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric'});
 const monthName=m=>date(m+'T12:00:00Z')+' – '+date(addTournamentDays(m,6)+'T12:00:00Z');
