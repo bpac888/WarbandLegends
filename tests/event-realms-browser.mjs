@@ -20,6 +20,7 @@ try{
  for(const width of [320,390,760,1440]){
   await page.setViewportSize({width,height:width>700?1000:844});await go('events');
   assert.equal(await page.locator('.event-landmark').count(),3);assert.equal(await page.locator('.event-map-heading').count(),0);assert.ok((await page.locator('.event-map').boundingBox()).width>width*.94||width>1400);
+  if(width<=700)assert.ok(await page.locator(".event-map").evaluate(map=>map.getBoundingClientRect().bottom>=innerHeight-4),"the map reaches the bottom of the phone viewport");
   const art=page.locator('.event-map>picture>img');await art.evaluate(i=>i.decode());
   assert.ok(await art.evaluate(i=>getComputedStyle(i).filter==='none'&&getComputedStyle(i).opacity==='1'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

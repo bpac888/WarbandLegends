@@ -388,3 +388,33 @@ body.menu-theme .game-page.page-roster .team-slot-actions .team-defense-button[a
  .tournament-rankings :is(th,td){padding:10px 4px;font-size:16px;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
  .tournament-rankings th:nth-child(1){width:9%}.tournament-rankings th:nth-child(2){width:28%}.tournament-rankings th:nth-child(3){width:25%}.tournament-rankings th:nth-child(4){width:23%}.tournament-rankings th:nth-child(5){width:15%}
 }
+
+/* Violet and silver identify Tournaments within the weekly Championships. */
+body.menu-theme .page-championships .championship-tabs > [data-tab="tournaments"] {
+ background: #eee5ff;
+ color: #48276e;
+ border-radius: 8px 8px 0 0;
+ border-bottom: 3px solid #9b79c4;
+ padding-inline: clamp(6px, 2vw, 16px);
+}
+body.menu-theme .page-championships .championship-tabs > [data-tab="tournaments"].active {
+ background: #523076;
+ color: #fff;
+ border-bottom-color: #b988ec;
+}
+body.menu-theme .page-championships .championship-view-tournaments .championship-content {
+ background: linear-gradient(160deg, #ece0fa, #f6f0fc);
+ border: 1px solid #c5afe0;
+ border-radius: 12px;
+ padding-bottom: 12px;
+}
+body.menu-theme .page-championships .tournament-heading {
+ background: linear-gradient(120deg, #ddc8f6, #f0e7fb);
+ border-color: #ad8bcc;
+}
+body.menu-theme .page-championships .tournament-heading strong,
+body.menu-theme .page-championships .tournament-scheduled > strong { color: #522d76; }
+body.menu-theme .page-championships .tournament-scheduled {
+ background: #f7f0ff;
+ border-color: #c5afe0;
+}

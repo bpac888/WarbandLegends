@@ -1,7 +1,7 @@
-import {pacificMidnight} from './competition-calendar.js?v=0.53.9';
-export {pacificMidnight} from './competition-calendar.js?v=0.53.9';
-import {heroForId} from './hero-copies.js?v=0.53.9';
-import {championshipTeamError} from './championship-battle.js?v=0.53.9';
+import {pacificMidnight} from './competition-calendar.js?v=0.53.10';
+export {pacificMidnight} from './competition-calendar.js?v=0.53.10';
+import {heroForId} from './hero-copies.js?v=0.53.10';
+import {championshipTeamError} from './championship-battle.js?v=0.53.10';
 export const FIRST_TOURNAMENT_MONTH='2027-02-01';
 export const TOURNAMENT_RULES=[
  {id:'rares',name:'Only Rares',rarities:['rare']},

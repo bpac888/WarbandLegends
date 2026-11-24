@@ -1,6 +1,6 @@
-import {SPECIAL_EVENTS,EVENT_ATTEMPTS} from './modes.js?v=0.53.9';
-import {EVENT_BOSSES,SPECIAL_EVENT_REWARDS,specialEventSchedule} from './special-events.js?v=0.53.9';
-import {TOKEN_ART} from './currency-art.js?v=0.53.9';
+import {SPECIAL_EVENTS,EVENT_ATTEMPTS} from './modes.js?v=0.53.10';
+import {EVENT_BOSSES,SPECIAL_EVENT_REWARDS,specialEventSchedule} from './special-events.js?v=0.53.10';
+import {TOKEN_ART} from './currency-art.js?v=0.53.10';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n||0).toLocaleString(),date=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Los_Angeles'});
 export function specialEventPopup(eventId,data,{tab='battle',loading=false,error='',rewardsOpen=false}={}){
  const ev=SPECIAL_EVENTS.find(e=>e.id===eventId),boss=EVENT_BOSSES.find(b=>b.eventId===eventId);if(!ev)return '';const schedule=specialEventSchedule(eventId),event=data?.event,phase=data?.phase||(schedule.active?'active':new Date()<new Date(schedule.startsAt)?'upcoming':'ended'),left=Math.max(0,EVENT_ATTEMPTS-(data?.attacksUsed||0)),awards=(data?.awards||[]).filter(a=>a.event_key.startsWith(eventId+':'));
