@@ -1,5 +1,5 @@
-import {beforeInkoLegendary} from './inko-legendary-revision.js?v=0.53.8';
-import {beforeCharacterNameRevision} from './character-name-revision.js?v=0.53.8';
+import {beforeInkoLegendary} from './inko-legendary-revision.js?v=0.53.9';
+import {beforeCharacterNameRevision} from './character-name-revision.js?v=0.53.9';
 // Owner-approved 2026-11-11 balance batch. Full snapshots make historical checks strict.
 export const UPGRADE_BALANCE_REVISION=[
   {

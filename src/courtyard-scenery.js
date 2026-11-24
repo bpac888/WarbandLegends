@@ -1,6 +1,6 @@
 // The background, paving and sky share world-space projection and lighting.
-import {COURTYARD_REPAIRS} from './courtyard-repairs.js?v=0.53.8';
-import {CHAMPIONSHIPS_PATH,pointOnPath} from './courtyard.js?v=0.53.8';
+import {COURTYARD_REPAIRS} from './courtyard-repairs.js?v=0.53.9';
+import {CHAMPIONSHIPS_PATH,pointOnPath} from './courtyard.js?v=0.53.9';
 const road=pointOnPath(CHAMPIONSHIPS_PATH.u,1);
 export const SCENERY_RADIUS=17.55;
 export const SCENERY_BOTTOM=-1.5335,SCENERY_HEIGHT=16.667;
@@ -36,6 +36,7 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
  const uniforms={skyMap:{value:sky},paving:{value:stone},atmosphereTime:{value:0},village:{value:await load(new URL('../assets/courtyard/garden-perimeter.webp',import.meta.url).href)}};
  for(const [i,repair]of repairs.entries())uniforms['repairMap'+i]={value:await load(new URL(repair.art,document.baseURI).href)};
  const layouts=[];
+ uniforms.rearGarden={value:await load(new URL('../assets/courtyard/tavern-rear-garden.webp',import.meta.url).href)};
  uniforms.marketTexel={value:new THREE.Vector2(1/2172,1/724)};
  for(let i=0;i<COURTYARD_SCENERY.length;i++){
   const texture=await load(new URL(COURTYARD_SCENERY[i].art,document.baseURI).href);uniforms['painting'+i]={value:texture};
@@ -45,6 +46,7 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
  const paintingShader=`
  uniform vec2 marketTexel;
  uniform sampler2D village;
+ uniform sampler2D rearGarden;
  uniform sampler2D paving;
  ${COURTYARD_SCENERY.map((_,i)=>`uniform sampler2D painting${i};`).join('\n')}
  ${repairs.map((_,i)=>`uniform sampler2D repairMap${i};`).join('\n')}
@@ -126,6 +128,16 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
   vec3 color=mix(floorColor,garden,smoothstep(-.5,1.2,y));
   if(y>6.0){vec3 sky=courtyardSky(vec3(sin(angle)*17.55,y,-cos(angle)*17.55)-cameraPosition);float skyBlend=max(smoothstep(10.3,11.0,y),smoothstep(6.0,10.5,y)*skyMask(garden));color=mix(color,sky,skyBlend);}
   ${COURTYARD_SCENERY.map((p,i)=>`color=paintView(color,painting${i},angle,y,${(p.u*tau).toFixed(8)},${((p.leftWidth||p.halfWidth)*tau).toFixed(8)},${((p.rightWidth||p.halfWidth)*tau).toFixed(8)},${layouts[i].bottom.toFixed(7)},${layouts[i].height.toFixed(7)},${p.id==='market-adventure'?'.65':'0.0'},${p.id==='championships'?'true':'false'},${p.id==='roster'?'true':'false'});`).join('\n')}
+  // Across the outer walking area the flat Tavern reveals the ends of both paintings.
+  // Continue those edges in world space, including their projection onto the paving.
+  float turn=fract(angle/TAU+1.0);
+  float side=smoothstep(.364,.375,turn)*(1.0-smoothstep(.591,.605,turn));
+  float reveal=smoothstep(2.5,7.0,distance(cameraPosition.xz,vec2(0.0,1.2)));
+  float weight=side*reveal*smoothstep(-.10,.66,y)*(1.0-smoothstep(13.6,15.6,y));
+  if(weight>0.0){
+   vec2 uv=vec2((turn-.350)/.270,(y+.5)/16.1);
+   color=mix(color,texture2D(rearGarden,uv).rgb,weight);
+  }
   return repairedJoins(color,angle,y);
  }
  `;

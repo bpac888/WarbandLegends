@@ -1,5 +1,5 @@
-import {swap,activate,cast,validMoves,living,manaLevels,readyLevel} from './engine.js?v=0.53.8';
-import {EFFECTS} from './effects.js?v=0.53.8';
+import {swap,activate,cast,validMoves,living,manaLevels,readyLevel} from './engine.js?v=0.53.9';
+import {EFFECTS} from './effects.js?v=0.53.9';
 
 const quiet={frames:false};
 export function applyAutoAction(state,action,options=quiet){

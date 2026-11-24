@@ -1,5 +1,5 @@
-import {premiumItem,premiumItemCount,takePremiumItem} from './premium-items.js?v=0.53.8';
-import {heroDevelopment,xpForLevel,addHeroXp} from './development.js?v=0.53.8';
+import {premiumItem,premiumItemCount,takePremiumItem} from './premium-items.js?v=0.53.9';
+import {heroDevelopment,xpForLevel,addHeroXp} from './development.js?v=0.53.9';
 
 export function experienceTomeQuote(profile,id,champion){
  const item=premiumItem(id);

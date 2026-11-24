@@ -1,9 +1,9 @@
-import {nextFirstStep} from './first-steps.js?v=0.53.8';
-import {tutorialQuestAvailable} from './tutorial.js?v=0.53.8';
-import {GEM_INTERVAL} from './economy.js?v=0.53.8';
-import {GEM_ART} from './currency-art.js?v=0.53.8';
-import {QUESTS,questProgress} from './quests.js?v=0.53.8';
-import {questRewardMarks} from './gem-ui.js?v=0.53.8';
+import {nextFirstStep} from './first-steps.js?v=0.53.9';
+import {tutorialQuestAvailable} from './tutorial.js?v=0.53.9';
+import {GEM_INTERVAL} from './economy.js?v=0.53.9';
+import {GEM_ART} from './currency-art.js?v=0.53.9';
+import {QUESTS,questProgress} from './quests.js?v=0.53.9';
+import {questRewardMarks} from './gem-ui.js?v=0.53.9';
 export const QUEST_ART='./assets/quests/categories.webp';
 export function questArtIndex(quest){return quest.metric==='summons'?5:quest.metric==='ascensions'?7:quest.metric==='awakenings'?8:({campaign:0,dungeons:1,arena:2,events:3,collection:4,growth:6}[quest.category]??6);}
 const trophy=()=>'<span class="quest-thumbnail quest-championship-thumbnail" aria-hidden="true"><img src="./assets/items/championship-trophy.webp" alt="" width="68" height="68"></span>';
