@@ -1,7 +1,7 @@
-import {createBattle} from './engine.js?v=0.53.7';
-import {championshipSnapshot,replayChampionship} from './championship-battle.js?v=0.53.7';
-import {heroForId} from './hero-copies.js?v=0.53.7';
-import {TITANS,TITAN_STAGES} from './titan-catalog.js?v=0.53.7';
+import {createBattle} from './engine.js?v=0.53.8';
+import {championshipSnapshot,replayChampionship} from './championship-battle.js?v=0.53.8';
+import {heroForId} from './hero-copies.js?v=0.53.8';
+import {TITANS,TITAN_STAGES} from './titan-catalog.js?v=0.53.8';
 export function createTitanBattle(roster,profile,event,seed,id){
  if(!Number.isInteger(event.titan_index)||!TITANS[event.titan_index]||!Number.isSafeInteger(event.hp)||event.hp<=0||event.hp>event.max_hp)throw Error('This Titan is not available.');
  const snap=championshipSnapshot(profile,profile.team,roster),copies=profile.team.filter(id=>!roster.some(c=>c.id===id)).map(id=>heroForId(roster,id)),state=createBattle([...roster,...copies],profile.team,TITAN_STAGES[event.titan_index].id,seed,{...snap,progression:true,matchId:id,titanMonth:event.month,titanHp:event.hp,titanMaxHp:event.max_hp});state.id=id;return state;

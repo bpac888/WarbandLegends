@@ -1,14 +1,16 @@
 // The courtyard is presentation state only: moving never spends Energy or changes a save.
 export const COURTYARD_START=Object.freeze({x:0,z:1.2,yaw:0,pitch:0});
-export const EYE_HEIGHT=1.65,STEP_LENGTH=1.45,COURTYARD_RADIUS=7.1;
+export const EYE_HEIGHT=1.65,STEP_LENGTH=1.45,COURTYARD_RADIUS=12.4;
 export const DOOR_POSTER=Object.freeze({x:.42,y:2.15,z:9.02,width:92,height:168,unitsPerPixel:.008});
 const tau=Math.PI*2;
 export const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const pointOnPath=(u,r=9)=>({x:Math.sin(u*tau)*r,z:-Math.cos(u*tau)*r});
+export const CHAMPIONSHIPS_PATH=Object.freeze({id:'championships',name:'Championships',u:.342,art:'./assets/courtyard/championships-garden.webp'});
 export const COURTYARD_PLACES=Object.freeze([
  {id:'world',name:'Adventure',...pointOnPath(0),y:1.7,range:5,art:'./assets/courtyard/adventure-skyline.webp',color:0xe4c48a,u:0},
  {id:'summon',name:'The Altar',...pointOnPath(.16),y:1.7,range:4.8,art:'./assets/courtyard/altar-skyline.webp',color:0xbb8aef,u:.16},
- {id:'roster',name:'Codex',...pointOnPath(.28),y:1.7,range:4.8,art:'./assets/courtyard/muster-skyline.webp',color:0x93c8a8,u:.28},
+ {id:'roster',name:'Codex',...pointOnPath(.259),y:1.7,range:4.8,art:'./assets/courtyard/muster-skyline.webp',color:0x93c8a8,u:.259},
+ {...CHAMPIONSHIPS_PATH,...pointOnPath(CHAMPIONSHIPS_PATH.u,15),y:1.4,range:4.8},
  {id:'shop',name:'Shop',...pointOnPath(.72),y:1.7,range:4.8,art:'./assets/courtyard/market-skyline.webp',color:0xedba72,u:.72},
  {id:'profile',name:'Wanted Poster',x:DOOR_POSTER.x,z:DOOR_POSTER.z,y:DOOR_POSTER.y,range:4.3},
  {id:'tavern',name:'Enter Tavern',x:0,z:8.65,y:.65,range:4.7},
@@ -16,7 +18,8 @@ export const COURTYARD_PLACES=Object.freeze([
 ]);
 export const distanceTo=(state,place)=>Math.hypot(state.x-place.x,state.z-place.z);
 export function constrainPosition(x,z){const r=Math.hypot(x,z);if(r>COURTYARD_RADIUS){x*=COURTYARD_RADIUS/r;z*=COURTYARD_RADIUS/r;}return {x,z:Math.min(z,6.1)};}
-export function stepCourtyard(state,direction,amount=STEP_LENGTH){const vectors={forward:[0,-1],back:[0,1],left:[-1,0],right:[1,0]},v=vectors[direction];if(!v)return {...state};const [dx,dz]=v,c=Math.cos(state.yaw),s=Math.sin(state.yaw);return {...state,...constrainPosition(state.x+(dx*c+dz*s)*amount,state.z+(-dx*s+dz*c)*amount)};}
+export function stepCourtyard(state,direction,amount=STEP_LENGTH){const vectors={forward:[0,-1],back:[0,1],left:[-1,0],right:[1,0]},v=vectors[direction];if(!v)return {...state};return walkCourtyard(state,v[0]*amount,v[1]*amount);}
+export function walkCourtyard(state,dx,dz){const c=Math.cos(state.yaw),s=Math.sin(state.yaw);return {...state,...constrainPosition(state.x+(dx*c+dz*s),state.z+(-dx*s+dz*c))};}
 export function approachPlace(state,place){const dx=place.x-state.x,dz=place.z-state.z,d=Math.hypot(dx,dz),walk=Math.max(0,d-place.range+.45);return {...state,...constrainPosition(state.x+dx/(d||1)*walk,state.z+dz/(d||1)*walk),yaw:Math.atan2(-dx,-dz),pitch:place.id==='daily'?-.22:place.id==='profile'?.18:0};}
 export function projectCourtyardPoint(point,state,width,height,fov=70){
  const dx=point.x-state.x,dy=(point.y??1.65)-EYE_HEIGHT,dz=point.z-state.z,c=Math.cos(state.yaw),s=Math.sin(state.yaw),cp=Math.cos(state.pitch),sp=Math.sin(state.pitch);

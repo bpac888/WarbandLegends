@@ -1,13 +1,16 @@
 // The background, paving and sky share world-space projection and lighting.
-import {COURTYARD_REPAIRS} from './courtyard-repairs.js?v=0.53.7';
+import {COURTYARD_REPAIRS} from './courtyard-repairs.js?v=0.53.8';
+import {CHAMPIONSHIPS_PATH,pointOnPath} from './courtyard.js?v=0.53.8';
+const road=pointOnPath(CHAMPIONSHIPS_PATH.u,1);
 export const SCENERY_RADIUS=17.55;
 export const SCENERY_BOTTOM=-1.5335,SCENERY_HEIGHT=16.667;
 export const COURTYARD_SCENERY=Object.freeze([
  {id:'summon',u:.16,halfWidth:.10,art:'./assets/courtyard/altar-skyline.webp'},
- {id:'roster',u:.28,halfWidth:.10,rightWidth:.16,art:'./assets/courtyard/muster-skyline.webp'},
+ {id:'roster',u:.259,halfWidth:.079,rightWidth:.066,height:12.6,bottom:-1.1,art:'./assets/courtyard/muster-skyline.webp'},
  // Extend the market's outer wall behind the Tavern. Its painted building must
  // be fully visible before it emerges beside the foreground facade.
  {id:'market-adventure',u:.86,halfWidth:.25,leftWidth:.32,height:16.667,art:'./assets/courtyard/market-adventure-panorama.webp'},
+ {...CHAMPIONSHIPS_PATH,halfWidth:.046,height:13.5,bottom:-1.3},
 ]);
 const tau=Math.PI*2;
 export function sceneryPoint(u,y=1.65){return {x:Math.sin(u*tau)*SCENERY_RADIUS,y,z:-Math.cos(u*tau)*SCENERY_RADIUS};}
@@ -37,7 +40,7 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
  for(let i=0;i<COURTYARD_SCENERY.length;i++){
   const texture=await load(new URL(COURTYARD_SCENERY[i].art,document.baseURI).href);uniforms['painting'+i]={value:texture};
   if(COURTYARD_SCENERY[i].id==='market-adventure'&&texture.image?.width)uniforms.marketTexel.value.set(1/texture.image.width,1/texture.image.height);
-  const aspect=texture.image?.width&&texture.image?.height?texture.image.width/texture.image.height:1.5,height=COURTYARD_SCENERY[i].height||25/aspect;layouts.push({height,bottom:6.8-height/2});
+  const aspect=texture.image?.width&&texture.image?.height?texture.image.width/texture.image.height:1.5,height=COURTYARD_SCENERY[i].height||25/aspect;layouts.push({height,bottom:COURTYARD_SCENERY[i].bottom??(6.8-height/2)});
  }
  const paintingShader=`
  uniform vec2 marketTexel;
@@ -64,6 +67,14 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
   vec3 stone=texture2D(paving,p/4.5).rgb;
   stone*=mix(.93,1.055,softNoise(p*.16));
   float canopy=smoothstep(.52,.78,softNoise(p*.68+vec2(sin(atmosphereTime*.16)*.07,0.0)));
+  vec2 direction=vec2(${road.x.toFixed(8)},${road.z.toFixed(8)});
+  float along=dot(p,direction), crossRoad=abs(dot(p,vec2(-direction.y,direction.x)));
+  float edge=crossRoad+softNoise(p*2.0)*.12;
+  float start=smoothstep(2.0,5.0,along);
+  float lane=(1.0-smoothstep(1.42,1.55,edge))*start;
+  float curb=(1.0-smoothstep(.04,.13,abs(edge-1.50)))*start;
+  stone=mix(stone,texture2D(paving,vec2(crossRoad,along)/2.8).rgb*vec3(1.16,1.04,.84),lane);
+  stone=mix(stone,stone*vec3(.68,.62,.52),curb);
   return stone*(1.0-canopy*smoothstep(2.0,8.0,abs(p.x))*.16);
  }
  float skyMask(vec3 ink){
@@ -71,11 +82,13 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
   float high=min(ink.r,min(ink.g,ink.b)),chroma=max(ink.r,max(ink.g,ink.b))-high;
   return max(blue,smoothstep(.5,.85,high)*(1.0-smoothstep(.08,.3,chroma)));
  }
- vec3 paintView(vec3 below,sampler2D painting,float angle,float y,float center,float leftWidth,float rightWidth,float bottom,float height,float marketDetail){
+ vec3 paintView(vec3 below,sampler2D painting,float angle,float y,float center,float leftWidth,float rightWidth,float bottom,float height,float marketDetail,bool garden,bool codex){
   float delta=angle-center;
   if(delta>3.14159265359)delta-=TAU;
   if(delta< -3.14159265359)delta+=TAU;
   vec2 uv=vec2(delta/((delta<0.0?leftWidth:rightWidth)*2.0)+0.5,(y-bottom)/height);
+  // Carry the lower Codex skyline up to the shared sky dome above the oak.
+  if(codex)uv.y=min(uv.y,.99999);
   if(uv.x<=0.0||uv.x>=1.0||uv.y<=0.0||uv.y>=1.0)return below;
   float feather=smoothstep(0.0,0.09,uv.x)*smoothstep(0.0,0.09,1.0-uv.x);
   vec3 ink=texture2D(painting,uv).rgb;
@@ -98,6 +111,11 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
   float contour=(softNoise(vec2(angle*60.0,y*.8))-.5)*.35;
   float solidEdge=smoothstep(.12,.88,feather+contour);
   feather=mix(feather,solidEdge,foliage);
+  // Where the garden sky meets the Codex oak, keep its leaf silhouette.
+  if(garden){
+   float canopy=(1.0-skyMask(below))*skyMask(ink)*smoothstep(4.0,7.0,y);
+   feather*=1.0-canopy*(1.0-smoothstep(.02,.30,uv.x));
+  }
   feather*=smoothstep(-.5,1.2,y)*smoothstep(0.0,.025,uv.y);
   return mix(below,ink,feather);
  }
@@ -107,7 +125,7 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
   vec3 garden=texture2D(village,villageUV).rgb;
   vec3 color=mix(floorColor,garden,smoothstep(-.5,1.2,y));
   if(y>6.0){vec3 sky=courtyardSky(vec3(sin(angle)*17.55,y,-cos(angle)*17.55)-cameraPosition);float skyBlend=max(smoothstep(10.3,11.0,y),smoothstep(6.0,10.5,y)*skyMask(garden));color=mix(color,sky,skyBlend);}
-  ${COURTYARD_SCENERY.map((p,i)=>`color=paintView(color,painting${i},angle,y,${(p.u*tau).toFixed(8)},${((p.leftWidth||p.halfWidth)*tau).toFixed(8)},${((p.rightWidth||p.halfWidth)*tau).toFixed(8)},${layouts[i].bottom.toFixed(7)},${layouts[i].height.toFixed(7)},${p.id==='market-adventure'?'.65':'0.0'});`).join('\n')}
+  ${COURTYARD_SCENERY.map((p,i)=>`color=paintView(color,painting${i},angle,y,${(p.u*tau).toFixed(8)},${((p.leftWidth||p.halfWidth)*tau).toFixed(8)},${((p.rightWidth||p.halfWidth)*tau).toFixed(8)},${layouts[i].bottom.toFixed(7)},${layouts[i].height.toFixed(7)},${p.id==='market-adventure'?'.65':'0.0'},${p.id==='championships'?'true':'false'},${p.id==='roster'?'true':'false'});`).join('\n')}
   return repairedJoins(color,angle,y);
  }
  `;

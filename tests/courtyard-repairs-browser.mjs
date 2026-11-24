@@ -51,23 +51,23 @@ try{
  });
  assert.equal(comparison.outsideChanged,0,'original pixels outside the localized masks are unchanged');
  assert.ok(comparison.outside>comparison.total*.9);
- assert.ok(comparison.changed.every(n=>n>1000),'both repairs are rendered');
+ assert.ok(comparison.changed.every(n=>n>1000),'all repairs are rendered');
  await page.goto('http://legends.local/#/home');await page.locator('.has-world').waitFor({timeout:30000});
  const saved=await page.evaluate(k=>localStorage.getItem(k),PROFILE_KEY);
  async function reset(){await page.locator('[data-courtyard-reset]').click();await page.waitForFunction(()=>{const p=document.querySelector('.courtyard-scene').dataset;return Math.abs(+p.x)<.01&&Math.abs(+p.z-1.2)<.01&&Math.abs(+p.yaw)<.01;});}
  async function look(degrees){
   const target=-degrees*Math.PI/180,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-  for(let i=0;i<9;i++){const yaw=+(await page.locator('.courtyard-scene').getAttribute('data-yaw')),delta=wrap(target-yaw);if(Math.abs(delta)<Math.PI/8+.005)break;await page.getByRole('button',{name:delta>0?'Look left':'Look right',exact:true}).click();await page.waitForTimeout(50);}
+  for(let i=0;i<9;i++){const yaw=+(await page.locator('.courtyard-scene').getAttribute('data-yaw')),delta=wrap(target-yaw);if(Math.abs(delta)<Math.PI/8+.005)break;await page.locator('.courtyard-scene').press(delta>0?'ArrowLeft':'ArrowRight');await page.waitForTimeout(50);}
   const yaw=+(await page.locator('.courtyard-scene').getAttribute('data-yaw')),delta=wrap(target-yaw),b=await page.locator('.courtyard-scene').boundingBox(),x=b.x+b.width/2,y=b.y+50;
   await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+delta/.0055,y,{steps:6});await page.mouse.up();
   await page.waitForFunction(target=>{const yaw=+document.querySelector('.courtyard-scene').dataset.yaw;return Math.abs(Math.atan2(Math.sin(yaw-target),Math.cos(yaw-target)))<.015;},target);
  }
  for(const [width,height]of [[390,844],[1440,1000]]){
   await page.setViewportSize({width,height});await page.waitForTimeout(80);
-  for(const [id,heading]of [['castle-altar',32],['altar-codex',70]]){
+  for(const [id,heading]of [['castle-altar',32],['altar-codex',70],['codex-championships',107]]){
    await reset();await look(heading);await page.screenshot({path:root+`artifacts/courtyard-repair-${id}-${width}.png`});
    for(const direction of ['left','right','forward']){
-    await reset();await look(heading);for(let n=0;n<2;n++){await page.locator(`[data-courtyard-move="${direction}"]`).click();await page.waitForTimeout(50);}
+    await reset();await look(heading);for(let n=0;n<2;n++){await page.locator('.courtyard-scene').press(({left:'a',right:'d',forward:'w',back:'s'})[direction]);await page.waitForTimeout(50);}
     await page.screenshot({path:root+`artifacts/courtyard-repair-${id}-${width}-${direction}.png`});
    }
   }
@@ -77,5 +77,5 @@ try{
  await altar.click();await page.locator('.altar-actions').waitFor();
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),PROFILE_KEY),saved);
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({passed:true,comparison,checks:['original pixels outside both repair masks are byte-for-byte unchanged','both restorations render without shader or asset errors','phone and desktop views inspected from center and after walking left, right and forward','Altar navigation and save data unchanged']},null,2));
+ console.log(JSON.stringify({passed:true,comparison,checks:['original pixels outside the repair masks are byte-for-byte unchanged','all restorations render without shader or asset errors','phone and desktop views inspected from center and after walking left, right and forward','Altar navigation and save data unchanged']},null,2));
 }finally{await browser.close();}
