@@ -1,8 +1,8 @@
 // The background, paving and sky share world-space projection and lighting.
-import {COURTYARD_REPAIRS} from './courtyard-repairs.js?v=0.53.12';
-import {CHAMPIONSHIPS_PATH,pointOnPath} from './courtyard.js?v=0.53.12';
+import {COURTYARD_REPAIRS} from './courtyard-repairs.js?v=0.53.13';
+import {CHAMPIONSHIPS_PATH,COURTYARD_RADIUS,pointOnPath} from './courtyard.js?v=0.53.13';
 const road=pointOnPath(CHAMPIONSHIPS_PATH.u,1);
-export const SCENERY_RADIUS=17.55;
+export const SCENERY_RADIUS=22;
 export const SCENERY_BOTTOM=-1.5335,SCENERY_HEIGHT=16.667;
 export const COURTYARD_SCENERY=Object.freeze([
  {id:'summon',u:.16,halfWidth:.10,art:'./assets/courtyard/altar-skyline.webp'},
@@ -18,6 +18,7 @@ export function sceneryWeight(u,layer){const d=Math.atan2(Math.sin((u-layer.u)*t
 
 // Complete crowns stay opaque. The upper transition follows sky colors rather
 // than fading a horizontal band through both sky and foliage.
+const sceneryRadius=SCENERY_RADIUS.toFixed(2);
 const atmosphere=`
  uniform float atmosphereTime;
  uniform sampler2D skyMap;
@@ -105,7 +106,7 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
   }
   float skyEdge=mix(smoothstep(0.0,.065,1.0-uv.y),smoothstep(0.0,.18,1.0-uv.y),skyMask(ink));
   // Sky replaces sky directly, so underlying trees cannot bleed through a crown.
-  vec3 clearSky=courtyardSky(vec3(sin(angle)*17.55,y,-cos(angle)*17.55)-cameraPosition);
+  vec3 clearSky=courtyardSky(vec3(sin(angle)*${sceneryRadius},y,-cos(angle)*${sceneryRadius})-cameraPosition);
   ink=mix(clearSky,ink,skyEdge);
   // A narrow, foliage-shaped seam keeps solid branches solid. Broad crossfades
   // made two unrelated trees visible at once, creating translucent half-trees.
@@ -126,12 +127,12 @@ export async function createCourtyardScenery(THREE,load,stone=null,repairs=COURT
   if(y<=-.5)return floorColor;
   vec3 garden=texture2D(village,villageUV).rgb;
   vec3 color=mix(floorColor,garden,smoothstep(-.5,1.2,y));
-  if(y>6.0){vec3 sky=courtyardSky(vec3(sin(angle)*17.55,y,-cos(angle)*17.55)-cameraPosition);float skyBlend=max(smoothstep(10.3,11.0,y),smoothstep(6.0,10.5,y)*skyMask(garden));color=mix(color,sky,skyBlend);}
+  if(y>6.0){vec3 sky=courtyardSky(vec3(sin(angle)*${sceneryRadius},y,-cos(angle)*${sceneryRadius})-cameraPosition);float skyBlend=max(smoothstep(10.3,11.0,y),smoothstep(6.0,10.5,y)*skyMask(garden));color=mix(color,sky,skyBlend);}
   ${COURTYARD_SCENERY.map((p,i)=>`color=paintView(color,painting${i},angle,y,${(p.u*tau).toFixed(8)},${((p.leftWidth||p.halfWidth)*tau).toFixed(8)},${((p.rightWidth||p.halfWidth)*tau).toFixed(8)},${layouts[i].bottom.toFixed(7)},${layouts[i].height.toFixed(7)},${p.id==='market-adventure'?'.65':'0.0'},${p.id==='championships'?'true':'false'},${p.id==='roster'?'true':'false'});`).join('\n')}
   // Across the outer walking area the flat Tavern reveals the ends of both paintings.
   // Continue those edges in world space, including their projection onto the paving.
   float turn=fract(angle/TAU+1.0);
-  float side=smoothstep(.364,.375,turn)*(1.0-smoothstep(.591,.605,turn));
+  float side=smoothstep(.364,.375,turn)*(1.0-smoothstep(.598,.611,turn));
   float reveal=smoothstep(2.5,7.0,distance(cameraPosition.xz,vec2(0.0,1.2)));
   float weight=side*reveal*smoothstep(-.10,.66,y)*(1.0-smoothstep(13.6,15.6,y));
   if(weight>0.0){
@@ -173,7 +174,7 @@ export function createCourtyardGround(THREE,scenery,stone){
  void main(){
   vec2 p=worldPoint.xz;
   vec3 stone=pavingColor(p);
-  float blend=smoothstep(7.3,17.4,length(p)+(softNoise(p*.8)-.5)*.7);
+  float blend=smoothstep(${(COURTYARD_RADIUS-1).toFixed(2)},${(SCENERY_RADIUS-.15).toFixed(2)},length(p)+(softNoise(p*.8)-.5)*.7);
   if(blend>0.0){
    vec3 ray=worldPoint-cameraPosition;
    float a=dot(ray.xz,ray.xz),b=dot(cameraPosition.xz,ray.xz),c=dot(cameraPosition.xz,cameraPosition.xz)-${(SCENERY_RADIUS**2).toFixed(8)};

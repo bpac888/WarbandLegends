@@ -1,12 +1,15 @@
-import {COURTYARD_NPCS} from './courtyard-npcs.js?v=0.53.12';
-import {createCourtyardBird,animateCourtyardBird} from './courtyard-birds.js?v=0.53.12';
+import {COURTYARD_RADIUS} from './courtyard.js?v=0.53.13';
+import {COURTYARD_NPCS} from './courtyard-npcs.js?v=0.53.13';
+import {createCourtyardBird,animateCourtyardBird} from './courtyard-birds.js?v=0.53.13';
+const WALKER_SPEED=.6, WALKER_LIMIT=COURTYARD_RADIUS-.55, WALKER_DURATION=2*WALKER_LIMIT/WALKER_SPEED;
+
 // Billboards face the viewer's position, while the art faces its projected travel.
 // Turning the camera alone must never reverse a pedestrian's apparent stride.
 export function walkerFacing(position,viewer,direction,previous=1){
  const yaw=Math.atan2(viewer.x-position.x,viewer.z-position.z),travel=Math.cos(yaw)*direction;
  return {yaw,flip:Math.abs(travel)>.12?Math.sign(travel):previous};
 }
-export function walkerPosition(seconds,reverse=false){const phase=((seconds%40)+40)%40/40;return {x:(-12+phase*24)*(reverse?-1:1),frame:Math.floor(phase*40*4.4)%4};}
+export function walkerPosition(seconds,reverse=false){const elapsed=((seconds%WALKER_DURATION)+WALKER_DURATION)%WALKER_DURATION;return {x:(elapsed*WALKER_SPEED-WALKER_LIMIT)*(reverse?-1:1),frame:Math.floor(elapsed*4.4)%4};}
 export function advanceWalker(seconds,delta,reverse,z,viewer){
  const position=walkerPosition(seconds,reverse),direction=reverse?-1:1,dx=viewer.x-position.x;
  // Yield to someone in the lane rather than sliding sideways around the camera.
@@ -27,7 +30,7 @@ export async function courtyardLife(THREE,scene,load){
   const height=1.85,material=new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.06,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}),person=new THREE.Mesh(new THREE.PlaneGeometry(height*texture.image.width/frames/texture.image.height,height),material);
   person.position.set(npc.x,height/2-.025,npc.z);person.name=npc.id;scene.add(person);
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.54),new THREE.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false,toneMapped:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.012;shadow.name='pedestrian-contact-shadow';scene.add(shadow);
-  people.push({npc,person,shadow,texture,z:npc.z,seconds:(npc.x+12)/.6,walks,height});
+  people.push({npc,person,shadow,texture,z:npc.z,seconds:(npc.x+WALKER_LIMIT)/WALKER_SPEED,walks,height});
  }
  return {positions:()=>people.map(({npc,person,height})=>({...npc,x:person.position.x,y:height*.68,opacity:person.material.opacity})),animate(s,time,reduced){
   const delta=previousTime===null?0:time-previousTime;previousTime=time;
@@ -38,7 +41,7 @@ export async function courtyardLife(THREE,scene,load){
    const pose=p.walks?walkerPosition(p.seconds):{x:p.npc.x,frame:0};p.person.position.x=pose.x;
    const facing=walkerFacing(p.person.position,s,1,p.person.scale.x);p.person.rotation.y=facing.yaw;if(p.walks)p.person.scale.x=facing.flip;
    p.texture.offset.x=(reduced?0:pose.frame)*.25;
-   const fade=p.walks?Math.max(0,Math.min(1,(12-Math.abs(pose.x))/2)):1;p.person.material.opacity=fade;
+   const fade=p.walks?Math.max(0,Math.min(1,(WALKER_LIMIT-Math.abs(pose.x))/2)):1;p.person.material.opacity=fade;
    p.shadow.position.set(pose.x+.12,.012,p.z+.07);p.shadow.material.opacity=fade;
   }
  },dispose(){leafTexture.dispose();shadowTexture.dispose();}};

@@ -24,7 +24,7 @@ test('walking stops beside a player in the lane without lateral skating or advan
  }
 });
 test('ground projections align with the scenery from the center and every walkable side',()=>{
- for(const [x,z]of [[0,1.2],[6,-2],[-6,-2],[0,6.1],[0,-7]])for(let angle=0;angle<Math.PI*2;angle+=.17){
+ for(const [x,z]of [[0,1.2],[6,-2],[-6,-2],[0,6.1],[0,-16],[15,4],[-15,4]])for(let angle=0;angle<Math.PI*2;angle+=.17){
   const camera={x,y:1.65,z},target={x:Math.sin(angle)*SCENERY_RADIUS,y:0,z:-Math.cos(angle)*SCENERY_RADIUS};
   const hit=projectGroundToScenery(target,camera);assert.ok(Math.abs(hit.y)<1e-9);assert.ok(Math.hypot(hit.x-target.x,hit.z-target.z)<1e-9);
   const ground={x:Math.sin(angle)*10,y:0,z:-Math.cos(angle)*10},extension=projectGroundToScenery(ground,camera);

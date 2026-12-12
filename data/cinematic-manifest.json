@@ -630,6 +630,231 @@
           "duration": "5.041667"
         }
       }
+    },
+    {
+      "id": "mythical-pale-matriarch",
+      "characterId": "pale_matriarch",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-pale-matriarch.mp4",
+      "bytes": 313545,
+      "sha256": "137243be01cc94f2fe9381bb8b997f078654682bcc734fd750f9f81aed58eb89",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-frost-sage",
+      "characterId": "frost_sage",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-frost-sage.mp4",
+      "bytes": 511223,
+      "sha256": "9f9a2eeac9d4d62cbff850b4b342c42b0b674387017008e32427cecc1328afce",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-dragon-empress",
+      "characterId": "dragon_empress",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-dragon-empress.mp4",
+      "bytes": 486642,
+      "sha256": "7aa7545d4c5b96f0f269e022f8dc2e41ffc4a09222fb5f0e6ca4c30ead49e837",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-oakenhart-first-warden",
+      "characterId": "oakenhart_first_warden",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-oakenhart-first-warden.mp4",
+      "bytes": 568283,
+      "sha256": "9cdb7c3b0a111b4dc13bee202da90b0ea6af4df0cedd9b684e1d26150d83104e",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-aurelia-last-foundry",
+      "characterId": "aurelia_last_foundry",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-aurelia-last-foundry.mp4",
+      "bytes": 350706,
+      "sha256": "a46ef166fb75fa4f22464a8a94e4817004285f32f0ee8195f44ca80b12dc19c5",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-vorrek-walking-siege",
+      "characterId": "vorrek_walking_siege",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-vorrek-walking-siege.mp4",
+      "bytes": 464658,
+      "sha256": "56076e9f470a2e8164fb32756472587f356822c339b6eefae2e46b217eb0c6fb",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-nayara-deep-well",
+      "characterId": "nayara_deep_well",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-nayara-deep-well.mp4",
+      "bytes": 494663,
+      "sha256": "b78f953320e8b0e34e71e1f7ec32ee06972da18b8b51715b3c7ea31f3d25e73c",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-aerie-hybrid",
+      "characterId": "aerie_hybrid",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-aerie-hybrid.mp4",
+      "bytes": 340739,
+      "sha256": "c5c6d06b6e72250c196589bb3bcfe9a7218a35e87bb13a10b79716f429e9a693",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
+    },
+    {
+      "id": "mythical-magic-eldravon",
+      "characterId": "magic_eldravon",
+      "usage": "detail",
+      "source": "Animated from the original champion portrait",
+      "path": "assets/cinematics/mythical-magic-eldravon.mp4",
+      "bytes": 546644,
+      "sha256": "aec40453b9e9f1972af2007e4bdd756dc260d0183a8e97ff503a72f407a8b636",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 432,
+            "height": 576,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "duration": "3.500000"
+        }
+      }
     }
   ],
   "notes": [

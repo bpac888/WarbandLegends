@@ -1,6 +1,6 @@
-import {glyph} from './card-ui.js?v=0.53.12';
-import {heroDevelopment} from './development.js?v=0.53.12';
-import {MAX_SKILL_POINTS,skillTreeFor,learnedSkills,skillBudget} from './skill-trees.js?v=0.53.12';
+import {glyph} from './card-ui.js?v=0.53.13';
+import {heroDevelopment} from './development.js?v=0.53.13';
+import {MAX_SKILL_POINTS,skillTreeFor,learnedSkills,skillBudget} from './skill-trees.js?v=0.53.13';
 
 const labels={atk:'ATK',def:'DEF',hp:'HP'};
 export function skillTreePanel(champion,profile){

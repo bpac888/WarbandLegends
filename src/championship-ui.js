@@ -1,7 +1,7 @@
-import {tournamentPage} from './tournament-ui.js?v=0.53.12';
-import {heroDevelopment} from './development.js?v=0.53.12';
-import {championshipEsc as esc,CHAMPIONSHIP_TIERS,CHAMPIONSHIP_REWARDS} from './championships.js?v=0.53.12';
-import {heroForId} from './hero-copies.js?v=0.53.12';
+import {tournamentPage} from './tournament-ui.js?v=0.53.13';
+import {heroDevelopment} from './development.js?v=0.53.13';
+import {championshipEsc as esc,CHAMPIONSHIP_TIERS,CHAMPIONSHIP_REWARDS} from './championships.js?v=0.53.13';
+import {heroForId} from './hero-copies.js?v=0.53.13';
 let crestId=0;
 export function championshipCrest(tier=0){
  const index=CHAMPIONSHIP_TIERS[tier]?tier:0,name=CHAMPIONSHIP_TIERS[index].id,id='champ-metal-'+(++crestId),[light,metal,dark,gem]=[['#fff0c6','#cb8850','#6a3825','#e4a05f'],['#f7ffff','#b0c5d5','#485b7d','#7cc5ef'],['#fff9cb','#e8ba44','#89501a','#e65536'],['#f1ffff','#a3e4ee','#496baa','#8b6ff1']][index];

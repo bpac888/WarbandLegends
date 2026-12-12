@@ -1,70 +1,69 @@
-import {courtyardDialogue} from './courtyard-npcs.js?v=0.53.12';
-import {mythicalPortraitMotion} from './mythical-portraits.js?v=0.53.12';
-import {changeSkills} from './skill-trees.js?v=0.53.12';
-import {specialEventPopup} from './special-event-ui.js?v=0.53.12';
-import {SPECIAL_EVENTS,eventWindow} from './modes.js?v=0.53.12';
-import {tournamentCalendar,tournamentTeamError,validTournamentMonth} from './tournaments.js?v=0.53.12';
-import {tournamentDefensePicker} from './tournament-ui.js?v=0.53.12';
-import {recordChampionshipProgress} from './championship-progress.js?v=0.53.12';
-import {championshipPage,championshipTeamPreview,championshipCrest} from './championship-ui.js?v=0.53.12';
-import {emptyChampionships} from './championships.js?v=0.53.12';
-import {AccountClient,accountForm} from './accounts.js?v=0.53.12';
-import {campaignEndingHTML,mountCampaignEnding} from './campaign-ending.js?v=0.53.12';
-import {mountCampaignDialogue} from './campaign-dialogue.js?v=0.53.12';
-import {mountBattleLoading} from './loading-art.js?v=0.53.12';
-import {weeklyStatus} from './weekly-combat.js?v=0.53.12';
-import {campaignArc} from './campaign-story.js?v=0.53.12';
-import {detailMotionHTML,mountDetailMotion,playCinematic,stopCinematic,introOnce,playIntro,CHARACTER_CLIPS,motionAllowed} from './cinematics.js?v=0.53.12';
-import {scenarioStatus} from './chapter.js?v=0.53.12';
-import {chapterId,chapterKey,isChapterBoss,claimChapter,storyHTML,chapterGiftHTML,journalHTML,openingStoryHTML,aftermathHTML,narrativeKey} from './campaign-journal.js?v=0.53.12';
-import {claimWeekly,weeklyWindow,weeklyDetails} from './weekly.js?v=0.53.12';
-import {teamName,teamPower,estimateNote,renameTeam,toggleHeroPreference} from './team-preferences.js?v=0.53.12';
-import {swipeTarget} from './board-gestures.js?v=0.53.12';
-import {createCombatPractice,practiceBoard,practicePhaseDone,practicePrompt,practiceHints,PRACTICE_PHASES} from './combat-practice.js?v=0.53.12';
-import {recordTutorial,tutorialState,tutorialFinished,championshipLessonPending} from './tutorial.js?v=0.53.12';
-import {specialSummary} from './special-summary.js?v=0.53.12';
-import {nextFirstStep,firstStepsHTML} from './first-steps.js?v=0.53.12';
-import {useExperienceTome} from './experience-tomes.js?v=0.53.12';
-import {premiumItem,activateBooster} from './premium-items.js?v=0.53.12';
-import {premiumItemConfirmation} from './premium-items-ui.js?v=0.53.12';
-import {ascensionTier} from './ascension.js?v=0.53.12';
-import {battleTiming} from './battle-pacing.js?v=0.53.12';
-import {collectionFiltersHTML} from './collection-filter-ui.js?v=0.53.12';
-import {lootTicketQuote,useLootTicket} from './loot-tickets.js?v=0.53.12';
-import {lootTicketConfirmation,lootTicketResult} from './loot-ticket-ui.js?v=0.53.12';
-import {courtyardHTML} from './courtyard-ui.js?v=0.53.12';
-import {mountCourtyard} from './courtyard-view.js?v=0.53.12';
-import {profileEditorHTML,mountProfileEditor} from './profile-editor.js?v=0.53.12';
-import {saveTeam,sameTeam} from './teams.js?v=0.53.12';
-import {mountArenaScene} from './arena-scene.js?v=0.53.12';
-import './menu-atmosphere.js?v=0.53.12';
-import {factionTeamHTML,factionUnitHTML} from './faction-ui.js?v=0.53.12';
-import {refreshEnergy,energyStatus} from './keeper.js?v=0.53.12';
-import {applyAutoAction} from './auto-battle.js?v=0.53.12';
-import {ownedHeroes,battleRoster,heroForId,baseHeroId} from './hero-copies.js?v=0.53.12';
-import {feedingQuote,consumeHeroes,availableDonors,feedingConfirmation} from './feeding.js?v=0.53.12';
-import {guideHTML,guideTopics,effectCard,effectSummary} from './guide-ui.js?v=0.53.12';
-import {claimDaily,claimPath,teamSlot} from './keeper.js?v=0.53.12';
-import {dailyPage} from './keeper-ui.js?v=0.53.12';
-import {buyWithGems} from './economy.js?v=0.53.12';
-import {gemConfirmation} from './gem-ui.js?v=0.53.12';
-import {tierLevel,awakeningRank,materialPurchase,materialById,materialArt} from './ascension.js?v=0.53.12';
-import {advancementConfirmation,materialConfirmation} from './ascension-ui.js?v=0.53.12';
-import {encounterTactics,chargeComparisonHTML} from './tactics-ui.js?v=0.53.12';
-import {reserveEntry,exchange} from './mode-progression.js?v=0.53.12';
-import {ritualHTML,summonResults,RITUAL_TIMING} from './summoning-ui.js?v=0.53.12';
-import {getEncounter,entryError} from './encounters.js?v=0.53.12';
-import {heroDevelopment,developedChampion,ascendChampion,awakenChampion} from './development.js?v=0.53.12';
-import {developmentPanel,levelMark,rankTrack} from './development-ui.js?v=0.53.12';
-import {glyph,rarityMark,roleMark,speedMark,statMarks} from './card-ui.js?v=0.53.12';
-import {animateDefeats,animateLaneShots,animateSpecial,animateBattleFeedback,battlePressure,clearBattleEffects,planSpecialEffects,animateMatchGlow,animateRunePower,animateNumbers,animateBoardMotion} from './battle-fx.js?v=0.53.12';
-import {DEFAULT_FILTERS,filterChampions,factionLabel} from './collection.js?v=0.53.12';
-import * as Shell from './shell.js?v=0.53.12';
-import {defaultProfile,normalizeProfile,summon,claimQuest,canUse,setOpenRoster,victoryRewards,summonBatch} from './progression.js?v=0.53.12';
-import {EFFECTS} from './effects.js?v=0.53.12';
-import {effectIcon} from './icons.js?v=0.53.12';
-import {COLS,ROWS,COLORS,ELEMENTS,STAGES,createBattle,swap as engineSwap,activate as engineActivate,cast as engineCast,validMoves,skillDescription,effectName,living,readyLevel,manaLevels,manaLabel,chargeText} from './engine.js?v=0.53.12';
-import {PROFILE_KEY,BATTLE_KEY,loadProfile,clearBattleSave,save,recordVictory} from './storage.js?v=0.53.12';
+import {courtyardDialogue} from './courtyard-npcs.js?v=0.53.13';
+import {changeSkills} from './skill-trees.js?v=0.53.13';
+import {specialEventPopup} from './special-event-ui.js?v=0.53.13';
+import {SPECIAL_EVENTS,eventWindow} from './modes.js?v=0.53.13';
+import {tournamentCalendar,tournamentTeamError,validTournamentMonth} from './tournaments.js?v=0.53.13';
+import {tournamentDefensePicker} from './tournament-ui.js?v=0.53.13';
+import {recordChampionshipProgress} from './championship-progress.js?v=0.53.13';
+import {championshipPage,championshipTeamPreview,championshipCrest} from './championship-ui.js?v=0.53.13';
+import {emptyChampionships} from './championships.js?v=0.53.13';
+import {AccountClient,accountForm} from './accounts.js?v=0.53.13';
+import {campaignEndingHTML,mountCampaignEnding} from './campaign-ending.js?v=0.53.13';
+import {mountCampaignDialogue} from './campaign-dialogue.js?v=0.53.13';
+import {mountBattleLoading} from './loading-art.js?v=0.53.13';
+import {weeklyStatus} from './weekly-combat.js?v=0.53.13';
+import {campaignArc} from './campaign-story.js?v=0.53.13';
+import {detailMotionHTML,mountDetailMotion,playCinematic,stopCinematic,introOnce,playIntro,CHARACTER_CLIPS,motionAllowed} from './cinematics.js?v=0.53.13';
+import {scenarioStatus} from './chapter.js?v=0.53.13';
+import {chapterId,chapterKey,isChapterBoss,claimChapter,storyHTML,chapterGiftHTML,journalHTML,openingStoryHTML,aftermathHTML,narrativeKey} from './campaign-journal.js?v=0.53.13';
+import {claimWeekly,weeklyWindow,weeklyDetails} from './weekly.js?v=0.53.13';
+import {teamName,teamPower,estimateNote,renameTeam,toggleHeroPreference} from './team-preferences.js?v=0.53.13';
+import {swipeTarget} from './board-gestures.js?v=0.53.13';
+import {createCombatPractice,practiceBoard,practicePhaseDone,practicePrompt,practiceHints,PRACTICE_PHASES} from './combat-practice.js?v=0.53.13';
+import {recordTutorial,tutorialState,tutorialFinished,championshipLessonPending} from './tutorial.js?v=0.53.13';
+import {specialSummary} from './special-summary.js?v=0.53.13';
+import {nextFirstStep,firstStepsHTML} from './first-steps.js?v=0.53.13';
+import {useExperienceTome} from './experience-tomes.js?v=0.53.13';
+import {premiumItem,activateBooster} from './premium-items.js?v=0.53.13';
+import {premiumItemConfirmation} from './premium-items-ui.js?v=0.53.13';
+import {ascensionTier} from './ascension.js?v=0.53.13';
+import {battleTiming} from './battle-pacing.js?v=0.53.13';
+import {collectionFiltersHTML} from './collection-filter-ui.js?v=0.53.13';
+import {lootTicketQuote,useLootTicket} from './loot-tickets.js?v=0.53.13';
+import {lootTicketConfirmation,lootTicketResult} from './loot-ticket-ui.js?v=0.53.13';
+import {courtyardHTML} from './courtyard-ui.js?v=0.53.13';
+import {mountCourtyard} from './courtyard-view.js?v=0.53.13';
+import {profileEditorHTML,mountProfileEditor} from './profile-editor.js?v=0.53.13';
+import {saveTeam,sameTeam} from './teams.js?v=0.53.13';
+import {mountArenaScene} from './arena-scene.js?v=0.53.13';
+import './menu-atmosphere.js?v=0.53.13';
+import {factionTeamHTML,factionUnitHTML} from './faction-ui.js?v=0.53.13';
+import {refreshEnergy,energyStatus} from './keeper.js?v=0.53.13';
+import {applyAutoAction} from './auto-battle.js?v=0.53.13';
+import {ownedHeroes,battleRoster,heroForId,baseHeroId} from './hero-copies.js?v=0.53.13';
+import {feedingQuote,consumeHeroes,availableDonors,feedingConfirmation} from './feeding.js?v=0.53.13';
+import {guideHTML,guideTopics,effectCard,effectSummary} from './guide-ui.js?v=0.53.13';
+import {claimDaily,claimPath,teamSlot} from './keeper.js?v=0.53.13';
+import {dailyPage} from './keeper-ui.js?v=0.53.13';
+import {buyWithGems} from './economy.js?v=0.53.13';
+import {gemConfirmation} from './gem-ui.js?v=0.53.13';
+import {tierLevel,awakeningRank,materialPurchase,materialById,materialArt} from './ascension.js?v=0.53.13';
+import {advancementConfirmation,materialConfirmation} from './ascension-ui.js?v=0.53.13';
+import {encounterTactics,chargeComparisonHTML} from './tactics-ui.js?v=0.53.13';
+import {reserveEntry,exchange} from './mode-progression.js?v=0.53.13';
+import {ritualHTML,summonResults,RITUAL_TIMING} from './summoning-ui.js?v=0.53.13';
+import {getEncounter,entryError} from './encounters.js?v=0.53.13';
+import {heroDevelopment,developedChampion,ascendChampion,awakenChampion} from './development.js?v=0.53.13';
+import {developmentPanel,levelMark,rankTrack} from './development-ui.js?v=0.53.13';
+import {glyph,rarityMark,roleMark,speedMark,statMarks} from './card-ui.js?v=0.53.13';
+import {animateDefeats,animateLaneShots,animateSpecial,animateBattleFeedback,battlePressure,clearBattleEffects,planSpecialEffects,animateMatchGlow,animateRunePower,animateNumbers,animateBoardMotion} from './battle-fx.js?v=0.53.13';
+import {DEFAULT_FILTERS,filterChampions,factionLabel} from './collection.js?v=0.53.13';
+import * as Shell from './shell.js?v=0.53.13';
+import {defaultProfile,normalizeProfile,summon,claimQuest,canUse,setOpenRoster,victoryRewards,summonBatch} from './progression.js?v=0.53.13';
+import {EFFECTS} from './effects.js?v=0.53.13';
+import {effectIcon} from './icons.js?v=0.53.13';
+import {COLS,ROWS,COLORS,ELEMENTS,STAGES,createBattle,swap as engineSwap,activate as engineActivate,cast as engineCast,validMoves,skillDescription,effectName,living,readyLevel,manaLevels,manaLabel,chargeText} from './engine.js?v=0.53.13';
+import {PROFILE_KEY,BATTLE_KEY,loadProfile,clearBattleSave,save,recordVictory} from './storage.js?v=0.53.13';
 const app=document.querySelector('#app'),modal=document.querySelector('#modal'),modalContent=document.querySelector('#modal-content'),notice=document.querySelector('#notice');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={red:'<path d="M32 8c4 13 16 15 16 29a16 16 0 0 1-32 0c0-9 6-16 12-22-1 10 2 12 5 13 4-7 2-13-1-20Z"/>',green:'<path d="M50 12c1 27-10 40-28 32C5 27 25 12 50 12Z"/><path d="M17 51 42 22M28 39l-2-10m8 4 8 1" fill="none" stroke="var(--rune-dark)" stroke-width="3"/>',blue:'<path d="M32 9v46M12 20l40 24M12 44l40-24M24 14l8 7 8-7M24 50l8-7 8 7M13 29l10-2-1-10M51 35l-10 2 1 10M13 35l10 2-1 10M51 29l-10-2 1-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',yellow:'<path d="m32 5 7 18 20 9-20 9-7 18-7-18L5 32l20-9Z"/><circle cx="32" cy="32" r="8" fill="var(--rune-dark)"/>',purple:'<path d="M43 9a24 24 0 1 0 11 35A22 22 0 0 1 43 9Z"/><path d="m44 22 3-6 3 6 6 3-6 3-3 6-3-6-6-3Z"/>'};
@@ -85,7 +84,7 @@ function scheduleAuto(){
  autoTimer=setTimeout(()=>{autoTimer=null;if(!autoEnabled||busy||modal.open||document.hidden||screen!=='battle'||battle?.phase!=='playing')return;
   autoThinking=true;const id=++autoJob;
   try{
-   autoWorker??=new Worker(new URL('./auto-worker.js?v=0.53.12',import.meta.url),{type:'module'});
+   autoWorker??=new Worker(new URL('./auto-worker.js?v=0.53.13',import.meta.url),{type:'module'});
    autoWorker.onerror=()=>{stopAuto();if(screen==='battle')renderBattle();toast('Auto paused. You can continue manually.');};
    autoWorker.onmessage=({data})=>{
     if(data.id!==autoJob||!autoEnabled||busy||modal.open||screen!=='battle'||battle?.phase!=='playing')return;
@@ -602,7 +601,7 @@ function renderShell(page,center=true){screen=page;const next=recordTutorial(pro
 function feedingTarget(){return filterChampions(ownedHeroes(profile,roster),profile,{...DEFAULT_FILTERS}).find(c=>!heroDevelopment(profile,c).atCap);}
 function renderCollectionPage(){if(collectionFilters.tab==='owned'&&nextFirstStep(profile)?.id==='feed-collection'){profile=recordTutorial(profile,'feedingCollection');persist(PROFILE_KEY,profile);collectionFilters={...DEFAULT_FILTERS};}const filtersOpen=!!app.querySelector('.collection-filters[open]');screen='roster';shellFrame('roster',Shell.collection(profile,roster,collectionFilters,collectionFilters.tab==='teams'?warbandPanel():'',{defenseIds:championshipData?.teams?.defense_ids,defenseReady:!!championshipData?.available&&!championshipLoading&&!championshipBusy&&!profile.openRoster}));if(collectionFilters.tab!=='teams'){renderLibrary();if(filtersOpen)app.querySelector('.collection-filters').open=true;}}
 function renderLibrary(){const results=Shell.collectionResults(profile,roster,collectionFilters);document.querySelector('#library-grid').innerHTML=results.html;if(collectionFilters.tab==='owned'&&nextFirstStep(profile)?.id==='feed-select'){const target=feedingTarget(),card=[...app.querySelectorAll('.library-card')].find(c=>c.dataset.id===target?.id);if(card){card.classList.add('tutorial-champion');card.setAttribute('aria-description','Choose this champion for training');}}document.querySelector('#library-count').textContent=`${results.count} of ${collectionFilters.tab==='all'?roster.length:Object.keys(profile.collection).length} Champions · ${collectionFilters.tab==='all'?'Codex':'Collection'}`;}
-function renderChampionPage(id,preview=false){if(!preview&&profile.collection[id]&&['feed-collection','feed-select'].includes(nextFirstStep(profile)?.id)){profile=recordTutorial(recordTutorial(profile,'feedingCollection'),'feedingChampion');persist(PROFILE_KEY,profile);}const expanded=app.querySelector('.champion-page')?.dataset.championId===id?[...app.querySelectorAll('.advancement-menu[open]')].map(n=>n.id):[];const source=byId.get(id);if(!source){go('roster');toast('This champion could not be found.');return;}const unit=developedChampion(source,profile,{preview}),owned=!preview&&!!profile.collection[id];screen='champion';shellFrame('champion',`<button class="text-button" data-action="nav" data-page="roster">← Collection</button><section class="champion-page ${unit.color} tier-${unit.rarity}" data-champion-id="${esc(id)}"><div class="champion-showcase"><img src="${unit.portrait}" alt="${esc(unit.name)}">${detailMotionHTML(id)||(motionAllowed(profile,reducedAnimation())?mythicalPortraitMotion(unit):'')}${levelMark(source,profile,{preview,showTier:false})}${rankTrack(source,profile,{preview})}</div><div class="champion-biography"><span class="eyebrow">${unit.rarity} · ${faction(unit.faction)} · ${role(unit.role)}</span><h1>${esc(unit.name)}</h1>${owned?`<div class="hero-preferences"><button class="button outline" data-action="hero-preference" data-preference="favorites" data-id="${esc(id)}" aria-pressed="${(profile.favorites||[]).includes(id)}">${(profile.favorites||[]).includes(id)?'★ Favorite':'☆ Favorite'}</button><button class="button outline" data-action="hero-preference" data-preference="lockedHeroes" data-id="${esc(id)}" aria-pressed="${(profile.lockedHeroes||[]).includes(id)}">${(profile.lockedHeroes||[]).includes(id)?'Locked from feeding':'Lock from feeding'}</button></div>`:''}<div class="detail-element ${unit.color}"><img class="detail-affinity" src="./assets/runes/${unit.color}.svg" alt=""><span>${unit.color} <span class="detail-separator" aria-hidden="true">·</span> ${manaLabel(unit)}</span></div><details class="champion-story"><summary>Story</summary><p class="champion-lore">${esc(unit.lore)}</p></details><section class="champion-special" id="hero-special"><div class="section-heading special-name-row"><h2>${esc(unit.special.name)}</h2>${!unit.special.charging?`<span class="special-tile-cost">${manaLevels(unit)[0].tiles} tiles</span>`:''}</div>${specialLevelsHTML(unit,false,true)}</section></div></section>${developmentPanel(source,preview?{...profile,collection:{}}:profile)}${unit.passive?`<section class="passive-info" id="hero-passive"><span class="eyebrow">Passive</span><h2>${esc(unit.passive.name)}</h2><p>${esc(unit.passive.desc)}</p></section>`:''}`);mountDetailMotion(app,profile,reducedAnimation());for(const section of expanded){const menu=document.getElementById(section);if(menu)menu.open=true;}}
+function renderChampionPage(id,preview=false){if(!preview&&profile.collection[id]&&['feed-collection','feed-select'].includes(nextFirstStep(profile)?.id)){profile=recordTutorial(recordTutorial(profile,'feedingCollection'),'feedingChampion');persist(PROFILE_KEY,profile);}const expanded=app.querySelector('.champion-page')?.dataset.championId===id?[...app.querySelectorAll('.advancement-menu[open]')].map(n=>n.id):[];const source=byId.get(id);if(!source){go('roster');toast('This champion could not be found.');return;}const unit=developedChampion(source,profile,{preview}),owned=!preview&&!!profile.collection[id];screen='champion';shellFrame('champion',`<button class="text-button" data-action="nav" data-page="roster">← Collection</button><section class="champion-page ${unit.color} tier-${unit.rarity}" data-champion-id="${esc(id)}"><div class="champion-showcase"><img src="${unit.portrait}" alt="${esc(unit.name)}">${detailMotionHTML(id)}${levelMark(source,profile,{preview,showTier:false})}${rankTrack(source,profile,{preview})}</div><div class="champion-biography"><span class="eyebrow">${unit.rarity} · ${faction(unit.faction)} · ${role(unit.role)}</span><h1>${esc(unit.name)}</h1>${owned?`<div class="hero-preferences"><button class="button outline" data-action="hero-preference" data-preference="favorites" data-id="${esc(id)}" aria-pressed="${(profile.favorites||[]).includes(id)}">${(profile.favorites||[]).includes(id)?'★ Favorite':'☆ Favorite'}</button><button class="button outline" data-action="hero-preference" data-preference="lockedHeroes" data-id="${esc(id)}" aria-pressed="${(profile.lockedHeroes||[]).includes(id)}">${(profile.lockedHeroes||[]).includes(id)?'Locked from feeding':'Lock from feeding'}</button></div>`:''}<div class="detail-element ${unit.color}"><img class="detail-affinity" src="./assets/runes/${unit.color}.svg" alt=""><span>${unit.color} <span class="detail-separator" aria-hidden="true">·</span> ${manaLabel(unit)}</span></div><details class="champion-story"><summary>Story</summary><p class="champion-lore">${esc(unit.lore)}</p></details><section class="champion-special" id="hero-special"><div class="section-heading special-name-row"><h2>${esc(unit.special.name)}</h2>${!unit.special.charging?`<span class="special-tile-cost">${manaLevels(unit)[0].tiles} tiles</span>`:''}</div>${specialLevelsHTML(unit,false,true)}</section></div></section>${developmentPanel(source,preview?{...profile,collection:{}}:profile)}${unit.passive?`<section class="passive-info" id="hero-passive"><span class="eyebrow">Passive</span><h2>${esc(unit.passive.name)}</h2><p>${esc(unit.passive.desc)}</p></section>`:''}`);mountDetailMotion(app,profile,reducedAnimation());for(const section of expanded){const menu=document.getElementById(section);if(menu)menu.open=true;}}
 function randomUnit(){return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;}
 let ritualResult=null;
 async function finishRitual(skip=false){if(!ritualResult||screen!=='summon')return;const result=ritualResult;ritualResult=null;summoning=false;const token=++summonToken;closeModal();renderShell('summon');const featured=result.results?.find(r=>['legendary','mythical'].includes(r.champion.rarity)&&CHARACTER_CLIPS[r.champion.id]);if(featured&&!skip){await playCinematic(CHARACTER_CLIPS[featured.champion.id],{profile,reduced:reducedAnimation(),label:featured.champion.name+' revealed'});}if(screen==='summon'&&token===summonToken)openModal('Summon Results',summonResults(result),'summon-results');}
@@ -625,7 +624,7 @@ document.addEventListener('change',async event=>{
 
 });
 async function boot(){try{
-  const responses=await Promise.all([fetch('./data/champions.json?v=0.53.12'),fetch('./data/effects.json?v=0.53.12')]);if(responses.some(r=>!r.ok))throw Error('Roster files could not be loaded.');[roster,effects]=await Promise.all(responses.map(r=>r.json()));byId=new Map(roster.map(c=>[c.id,c]));profile=defaultProfile();renderRoute();
+  const responses=await Promise.all([fetch('./data/champions.json?v=0.53.13'),fetch('./data/effects.json?v=0.53.13')]);if(responses.some(r=>!r.ok))throw Error('Roster files could not be loaded.');[roster,effects]=await Promise.all(responses.map(r=>r.json()));byId=new Map(roster.map(c=>[c.id,c]));profile=defaultProfile();renderRoute();
 }catch(error){app.innerHTML=`<main class="loading"><h1>The Runes Could Not Awaken.</h1><p>${esc(error.message)}</p><p>Run this game through its local server or static hosting, rather than opening index.html as a file.</p><button class="button gold" onclick="location.reload()">Try again</button></main>`;}}
 boot();
 

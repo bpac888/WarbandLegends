@@ -1,9 +1,9 @@
-import {SPECIAL_EVENT_STAGES} from './special-events.js?v=0.53.12';
-import {TITAN_STAGES} from './titan-catalog.js?v=0.53.12';
-import {CHAMPIONSHIP_STAGE} from './championship-catalog.js?v=0.53.12';
-import {WEEKLY_STAGES,weeklyWindow} from './weekly.js?v=0.53.12';
-import {authoredStage} from './chapter.js?v=0.53.12';
-import {ARENA_STAGES,EVENT_STAGES,SPECIAL_EVENTS,eventWindow,eventAttemptsLeft} from './modes.js?v=0.53.12';
+import {SPECIAL_EVENT_STAGES} from './special-events.js?v=0.53.13';
+import {TITAN_STAGES} from './titan-catalog.js?v=0.53.13';
+import {CHAMPIONSHIP_STAGE} from './championship-catalog.js?v=0.53.13';
+import {WEEKLY_STAGES,weeklyWindow} from './weekly.js?v=0.53.13';
+import {authoredStage} from './chapter.js?v=0.53.13';
+import {ARENA_STAGES,EVENT_STAGES,SPECIAL_EVENTS,eventWindow,eventAttemptsLeft} from './modes.js?v=0.53.13';
 // Independent Legends encounters. Structure/names/art adapted from the owner's source game.
 export const DIFFICULTIES=[
  {id:'normal',label:'Normal',realm:'The First Crossing',description:'A living realm. The first shadows gather.',art:'assets/scenes/world-map.svg',mult:1,color:'#92c99c'},

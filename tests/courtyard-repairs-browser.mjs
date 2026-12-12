@@ -22,7 +22,7 @@ try{
  await page.goto('http://legends.local/capture');
  const comparison=await page.evaluate(async()=>{
   const THREE=await import('/src/vendor/three.module.js');
-  const {createCourtyardScenery}=await import('/src/courtyard-scenery.js');
+  const {createCourtyardScenery,SCENERY_RADIUS}=await import('/src/courtyard-scenery.js');
   const {COURTYARD_REPAIRS,courtyardRepairWeight}=await import('/src/courtyard-repairs.js');
   const width=2048,height=512,bottom=-.5,top=18;
   const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});renderer.setSize(width,height);renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.append(renderer.domElement);
@@ -33,7 +33,7 @@ try{
   for(const repairs of [[],COURTYARD_REPAIRS]){
    const scenery=await createCourtyardScenery(THREE,load,stone,repairs),base=scenery.material;
    const prefix=base.fragmentShader.slice(0,base.fragmentShader.lastIndexOf('void main(){'));
-   const material=new THREE.ShaderMaterial({uniforms:base.uniforms,toneMapped:false,vertexShader:'varying vec2 captureUV;void main(){captureUV=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 captureUV;'+prefix+`void main(){float angle=captureUV.x*6.28318530718;float y=mix(-.5,18.0,captureUV.y);vec3 floorColor=pavingColor(vec2(sin(angle)*17.55,-cos(angle)*17.55));gl_FragColor=vec4(courtyardPainting(angle,y,floorColor),1.);\n#include <colorspace_fragment>\n}`});
+   const material=new THREE.ShaderMaterial({uniforms:base.uniforms,toneMapped:false,vertexShader:'varying vec2 captureUV;void main(){captureUV=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 captureUV;'+prefix+`void main(){float angle=captureUV.x*6.28318530718;float y=mix(-.5,18.0,captureUV.y);vec3 floorColor=pavingColor(vec2(sin(angle)*${SCENERY_RADIUS.toFixed(2)},-cos(angle)*${SCENERY_RADIUS.toFixed(2)}));gl_FragColor=vec4(courtyardPainting(angle,y,floorColor),1.);\n#include <colorspace_fragment>\n}`});
    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),material);scene.add(mesh);renderer.render(scene,camera);
    const gl=renderer.getContext(),pixels=new Uint8Array(width*height*4);gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);captures.push(pixels);
    scene.remove(mesh);mesh.geometry.dispose();material.dispose();scenery.geometry.dispose();base.dispose();

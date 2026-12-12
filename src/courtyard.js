@@ -1,6 +1,6 @@
 // The courtyard is presentation state only: moving never spends Energy or changes a save.
 export const COURTYARD_START=Object.freeze({x:0,z:1.2,yaw:0,pitch:0});
-export const EYE_HEIGHT=1.65,STEP_LENGTH=1.45,COURTYARD_RADIUS=12.4;
+export const EYE_HEIGHT=1.65,STEP_LENGTH=1.45,COURTYARD_RADIUS=16.2;
 export const DOOR_POSTER=Object.freeze({x:.42,y:2.15,z:9.02,width:92,height:168,unitsPerPixel:.008});
 const tau=Math.PI*2;
 export const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
