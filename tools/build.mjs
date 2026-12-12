@@ -67,7 +67,7 @@ for(const id of ['colosseum-phone','colosseum-wide',...ARENA_RIVALS.map(r=>r.pre
 // Validate the current viewer and its non-WebGL fallback, including the unified panorama.
 const courtyardArt=new Set([
  ...COURTYARD_SCENERY.map(p=>p.art),...COURTYARD_REPAIRS.map(p=>p.art),...COURTYARD_PLACES.map(p=>p.art).filter(Boolean),
- ...['tavern','tavern-rear-garden','coin-pouch','villager-man','villager-woman','limestone-paving','afternoon-sky','garden-perimeter'].map(id=>'./assets/courtyard/'+id+'.webp'),
+ ...['tavern','tavern-rear-garden','coin-pouch','courtyard-guard','villager-woman','limestone-paving','afternoon-sky','garden-perimeter'].map(id=>'./assets/courtyard/'+id+'.webp'),
 ]);
 for(const path of courtyardArt)if((await stat(path)).size<10000)throw Error('Missing courtyard artwork: '+path);
 for(const c of roster){if(!/^assets\/champions\/[a-zA-Z0-9_ -]+\.webp$/.test(c.portrait)||(await stat(c.portrait)).size<1000)throw Error(`Missing portrait: ${c.id}`);}

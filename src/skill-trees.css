@@ -1,0 +1,27 @@
+body.menu-theme .page-champion .skill-trees{margin:10px 0;border:1px solid #bda785;border-radius:10px}
+.skill-trees>summary{cursor:pointer;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.skill-trees>summary h2{margin:0;font-size:20px;display:flex;align-items:center;gap:6px}
+.skill-trees>summary h2 svg{width:19px;height:19px}
+.skill-trees>summary span{font-size:14px;font-weight:700}
+.skill-trees-body{padding:0 8px 8px}
+.skill-tree-toolbar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 4px;color:#41404a;font-size:14px}
+.skill-tree-toolbar button{min-height:44px}
+.skill-tree{--skill-line:#9d5b52;--skill-bg:#f5d8ca;--skill-ink:#652a2c;padding:8px;border:1px solid var(--skill-line);border-radius:8px;background:var(--skill-bg)}
+.skill-tree-def{--skill-line:#627da2;--skill-bg:#dce8f5;--skill-ink:#263d62}
+.skill-tree-sup{--skill-line:#5c8974;--skill-bg:#dfede2;--skill-ink:#244937}
+.skill-tree-nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 6px}
+.skill-node{position:relative;display:grid;place-content:center;gap:2px;min-width:0;min-height:63px;padding:5px 3px;border:1px solid var(--skill-line);border-radius:7px;background:#fff9ed;color:var(--skill-ink);text-align:center;line-height:1.2;font-size:14px;overflow-wrap:anywhere}
+.skill-node[data-position="0"]{grid-column:1/-1;justify-self:center;width:70%}
+.skill-node:not([data-position="0"])::before{position:absolute;content:"";width:1px;height:13px;top:-14px;left:50%;background:var(--skill-line)}
+.skill-node:disabled{background:#ffffff7a;color:var(--skill-ink);opacity:1}
+.skill-node.is-learned{background:var(--skill-ink);color:#fff}
+body.menu-theme .page-champion .skill-node small{font-size:12px;line-height:1.2;color:inherit}
+.skill-node[data-position="0"]::after{
+ position:absolute;content:"";width:1px;height:7px;bottom:-8px;left:50%;background:var(--skill-line)
+}
+.skill-node:is([data-position="1"],[data-position="2"])::before{height:6px;top:-7px}
+.skill-node:is([data-position="1"],[data-position="2"])::after{
+ position:absolute;content:"";height:1px;top:-8px;width:calc(50% + 4px);background:var(--skill-line)
+}
+.skill-node[data-position="1"]::after{left:50%}
+.skill-node[data-position="2"]::after{right:50%}

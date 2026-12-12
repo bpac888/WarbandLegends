@@ -1,4 +1,4 @@
-import {BUFFS,DEBUFFS,EFFECTS,effectName} from './effects.js?v=0.53.11';
+import {BUFFS,DEBUFFS,EFFECTS,effectName} from './effects.js?v=0.53.12';
 
 // The resolver and ability views consume the same order. Never sort only the UI.
 export function specialPlan(spec){
@@ -18,7 +18,7 @@ export function enemyTargetLabel(spec){return spec.target==='enemy'?'Selected en
 export function scopeLabel(scope,spec){return scope==='enemy'?enemyTargetLabel(spec):scopes[scope]||scope;}
 export function describeSpecial(spec,extras={}){
  return specialPlan(spec).map((step,index)=>{
-  if(step.kind==='heal')return {kind:step.kind,order:index+1,name:'Restore health',scope:scopeLabel(step.scope,spec),description:`Restore ${Math.round(step.amount*100)}% of each recipient’s max HP, up to their normal maximum.`,duration:0};
+  if(step.kind==='heal')return {kind:step.kind,order:index+1,name:'Restore health',scope:scopeLabel(step.scope,spec),description:`Restore ${Math.round(step.amount*100)}% max HP per recipient.`,duration:0};
   if(step.kind==='damage')return {kind:step.kind,order:index+1,name:'Direct damage',scope:spec.aoe?'All living enemies':enemyTargetLabel(spec),description:`Deal ${Math.round(step.amount*100)}% ATK damage${step.pierce?', ignoring 25% of effective DEF':''}.`,duration:0};
   const e=step.effect,rule=EFFECTS[e.id]||extras[e.id]||{};
   return {kind:step.kind,order:index+1,id:e.id,name:effectName(e.id),scope:scopeLabel(e.scope,spec),description:rule.desc||'',duration:e.turns,timed:!!rule.timed,periodic:['heal','poison','burn','frostbite','bleed'].includes(e.id)};
@@ -28,7 +28,7 @@ export function specialTargeting(spec){
  const targets=spec.target==='self'?'Casts immediately on the caster.':spec.target==='ally'?'Choose a living ally.':'Choose a living enemy.';
  const automatic=(spec.damage&&!spec.aoe&&spec.target!=='enemy')||spec.effects.some(e=>e.scope==='enemy'&&spec.target!=='enemy');
  const single=(!spec.aoe&&spec.damage)||spec.effects.some(e=>e.scope==='enemy');
- return targets+(spec.aoe?' Area damage hits every living enemy.':'')+(automatic?' The lowest current-HP living enemy is chosen automatically for enemy-targeted actions.':'')+(single?' Taunt can redirect the single enemy target; rune lanes stay unchanged.':'');
+ return targets+(spec.aoe?' Area damage hits every living enemy.':'')+(automatic?' Automatically targets the lowest current-HP enemy.':'')+(single?' Taunt can redirect single-target attacks.':'');
 }
 
 // A higher charge can trade focused damage for area coverage. Describe, don't rank it.

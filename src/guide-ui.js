@@ -1,8 +1,8 @@
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {factionGuideHTML} from './faction-ui.js?v=0.53.11';
-import {EFFECTS} from './effects.js?v=0.53.11';
-import {effectIcon} from './icons.js?v=0.53.11';
-import {SUMMON_ODDS} from './progression.js?v=0.53.11';
+import {factionGuideHTML} from './faction-ui.js?v=0.53.12';
+import {EFFECTS} from './effects.js?v=0.53.12';
+import {effectIcon} from './icons.js?v=0.53.12';
+import {SUMMON_ODDS} from './progression.js?v=0.53.12';
 export const guideTopics={roster:'battles',champion:'battles',summon:'summon'};
 const battleRules=[
  ['Elements','<img class="element-advantages" src="./assets/guide/element-advantages.webp" alt="Red beats Green; Green beats Blue; Blue beats Red. Yellow and Purple are strong against each other.">'],
@@ -38,5 +38,5 @@ function effectsGuideHTML(kind){
 export function guideHTML(id='overview',champion=null,effectKind='buff',profile={},account=null){
  const key=['heroes','growth','overview'].includes(id)?'battles':id;
  const selected=topics.find(t=>t[0]===key)||topics[0];
- return `<div class="guide-layout"><nav aria-label="Guide topics">${topics.map(([key,label])=>`<button class="${key===selected[0]?'active':''}" aria-pressed="${key===selected[0]}" data-action="guide-topic" data-topic="${key}">${label}</button>`).join('')}</nav><section aria-label="${selected[1]}">${selected[0]==='tools'?`<div class="guide-tools">${account?`<p class="account-save-status">Signed in as ${esc(account.email)}. Progress saves automatically.</p><button class="button outline" data-action="account-logout">Log out</button>`:''}<button class="button outline" data-action="nav" data-page="splash">Title Screen</button><button class="button outline guide-restart" data-action="restart-preview">Restart Journey</button></div>`:selected[0]==='effects'?effectsGuideHTML(effectKind):selected[2].map(([title,body])=>`<article><h3>${title}</h3>${content(body)}</article>`).join('')}</section></div>`;
+ return `<div class="guide-layout"><nav aria-label="Guide topics">${topics.map(([key,label])=>`<button class="${key===selected[0]?'active':''}" aria-pressed="${key===selected[0]}" data-action="guide-topic" data-topic="${key}">${label}</button>`).join('')}</nav><section aria-label="${selected[1]}">${selected[0]==='tools'?`<div class="guide-tools">${account?`<p class="account-save-status">Signed in as ${esc(account.email)}. Progress saves automatically.</p><button class="button outline" data-action="account-logout">Log out</button>`:''}<button class="button outline" data-action="nav" data-page="splash">Title Screen</button>${profile?.tutorial?.skipped?'<button class="button outline" data-action="tutorial-resume">Resume Tutorial</button>':''}<button class="button outline guide-restart" data-action="restart-preview">Restart Journey</button></div>`:selected[0]==='effects'?effectsGuideHTML(effectKind):selected[2].map(([title,body])=>`<article><h3>${title}</h3>${content(body)}</article>`).join('')}</section></div>`;
 }

@@ -1,6 +1,7 @@
-import {bumpPath} from './keeper.js?v=0.53.11';
-import {premiumItemCount,takePremiumItem} from './premium-items.js?v=0.53.11';
-import {ascensionTier,currentLevelCap,ascensionRequirements,awakeningRank,awakeningRequirements,awakenedStats,ASCENSION_CAPS,normalLevelCap,LIMIT_BREAK_LEVELS,LIMIT_BREAK_RANKS} from './ascension.js?v=0.53.11';
+import {skillStats} from './skill-trees.js?v=0.53.12';
+import {bumpPath} from './keeper.js?v=0.53.12';
+import {premiumItemCount,takePremiumItem} from './premium-items.js?v=0.53.12';
+import {ascensionTier,currentLevelCap,ascensionRequirements,awakeningRank,awakeningRequirements,awakenedStats,ASCENSION_CAPS,normalLevelCap,LIMIT_BREAK_LEVELS,LIMIT_BREAK_RANKS} from './ascension.js?v=0.53.12';
 // Hero growth is separate from the immutable maximum-level roster and combat effects.
 export const LEVEL_CAPS=Object.freeze({common:30,rare:50,legendary:70,mythical:80});
 const XP_WEIGHTS={common:1,rare:1.25,legendary:1.6,mythical:2};
@@ -26,12 +27,15 @@ export function developedChampion(champion,profile,{preview=false,sandbox=false}
  const owned=!!profile.collection[champion.id],d=heroDevelopment(profile,champion);
  const level=preview||!owned?levelCap(champion):d.level;
  const tier=sandbox?0:preview||!owned?ASCENSION_CAPS[champion.rarity].length-1:ascensionTier(profile,champion),rank=sandbox?0:preview||!owned?champion.rarity==='common'?0:LIMIT_BREAK_RANKS:awakeningRank(profile,champion);
- return {...champion,...awakenedStats(statsAtLevel(champion,level),rank,tier),level,levelCap:levelCap(champion)};
+ return {...champion,...championStats(champion,level,rank,tier,sandbox||preview||!owned?null:profile.heroSkills?.[champion.id]),level,levelCap:levelCap(champion)};
+}
+export function championStats(champion,level,rank,tier,skills){
+ return skillStats(awakenedStats(statsAtLevel(champion,level),rank,tier),skills,level,champion.role);
 }
 export function trainingQuote(profile,champion){
  const d=heroDevelopment(profile,champion),physicalCap=currentLevelCap(profile,champion);
  const error=!profile.collection[champion.id]?'Collect this champion before training.':d.atCap?(ascensionTier(profile,champion)<ASCENSION_CAPS[champion.rarity].length-1?'Ascend this champion to raise the level cap.':awakeningRank(profile,champion)<LIMIT_BREAK_RANKS&&champion.rarity!=='common'?'Limit Break this champion to raise the level cap by five.':'This champion is at maximum level.'):null;
- const tier=ascensionTier(profile,champion);return {...d,physicalCap,bankedXp:profile.heroXp?.[champion.id]||0,cost:0,error,current:awakenedStats(statsAtLevel(champion,d.level),awakeningRank(profile,champion),tier),next:awakenedStats(statsAtLevel(champion,Math.min(physicalCap,d.level+1)),awakeningRank(profile,champion),tier)};
+ const tier=ascensionTier(profile,champion);return {...d,physicalCap,bankedXp:profile.heroXp?.[champion.id]||0,cost:0,error,current:championStats(champion,d.level,awakeningRank(profile,champion),tier,profile.heroSkills?.[champion.id]),next:championStats(champion,Math.min(physicalCap,d.level+1),awakeningRank(profile,champion),tier,profile.heroSkills?.[champion.id])};
 }
 export function trainChampion(profile,champion,expectedXp){
  return {profile,error:'Feed Common or Rare heroes to grow this champion.'};
@@ -59,7 +63,7 @@ export function ascendChampion(profile,champion,expectedTier,{tome=false}={}){
 export function awakeningQuote(profile,champion,{tome=false}={}){
  const rank=awakeningRank(profile,champion),requirements=awakeningRequirements(champion,rank),d=heroDevelopment(profile,champion);
  const error=!profile.collection[champion.id]?'Collect this champion before a Limit Break.':!requirements?'No more Limit Breaks are available.':ascensionTier(profile,champion)!==ASCENSION_CAPS[champion.rarity].length-1||d.level!==currentLevelCap(profile,champion)?'Fully ascend and reach the current level cap before a Limit Break.':tome&&premiumItemCount(profile,'tome-of-limit-break')<1?'No Tome of Limit Break is owned.':!tome&&profile.gold<requirements.gold?'More gold is needed.':!tome&&Object.entries(requirements.items).some(([id,n])=>(profile.materials?.[id]||0)<n)?'Gather the missing Limit Break materials.':null;
- const tier=ascensionTier(profile,champion);return {rank,requirements,error,current:awakenedStats(statsAtLevel(champion,d.level),rank,tier),next:awakenedStats(statsAtLevel(champion,d.level),Math.min(LIMIT_BREAK_RANKS,rank+1),tier)};
+ const tier=ascensionTier(profile,champion);return {rank,requirements,error,current:championStats(champion,d.level,rank,tier,profile.heroSkills?.[champion.id]),next:championStats(champion,d.level,Math.min(LIMIT_BREAK_RANKS,rank+1),tier,profile.heroSkills?.[champion.id])};
 }
 export function awakenChampion(profile,champion,expectedRank,{tome=false}={}){
  const q=awakeningQuote(profile,champion,{tome});if(q.error)return {profile,error:q.error};if(expectedRank!==q.rank)return {profile,error:'Awakening changed. Review the new requirements.'};

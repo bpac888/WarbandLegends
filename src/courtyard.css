@@ -60,3 +60,55 @@ body:has(.courtyard-home) #app{padding-bottom:0}
 .courtyard-stick .stick-ring{position:absolute;left:var(--stick-x,50%);top:var(--stick-y,50%);width:68px;height:68px;box-sizing:border-box;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #dac18baf;background:radial-gradient(circle,#1f322780 43%,#253321ac 63%,#6e6654a8 66%,#253321a8 71%);box-shadow:0 2px 9px #181b1b57;pointer-events:none}
 .stick-thumb{position:absolute;left:50%;top:50%;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#efe0b7,#9a8666 62%,#574a36);border:1px solid #eadabb;transform:translate(calc(-50% + var(--thumb-x,0px)),calc(-50% + var(--thumb-y,0px)));box-shadow:0 2px 4px #0008}
 .courtyard-stick span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:600 13px/1.2 system-ui;text-shadow:0 1px 3px black,0 0 4px black;pointer-events:none}
+
+.courtyard-scene .courtyard-npc {
+ width:var(--npc-size,44px);
+ height:var(--npc-size,44px);
+ display:grid;
+ align-items:end;
+ justify-items:center;
+ padding:0;
+ border:0;
+ background:transparent;
+ box-shadow:none;
+}
+.courtyard-talk {
+ display:block;
+ padding:3px 8px;
+ border:1px solid #e1be797a;
+ border-radius:12px;
+ color:#fff1cf;
+ background:#26352ddd;
+ font:600 12px/1.2 system-ui,sans-serif;
+}
+.courtyard-npc-art {
+ display:block;
+ width:100%;
+ height:100%;
+ background-repeat:no-repeat;
+ background-position:center;
+ background-size:contain;
+}
+.courtyard-npc-art.npc-guard {background-image:url('../assets/courtyard/courtyard-guard.webp')}
+.courtyard-npc-art.npc-villager {
+ background-image:url('../assets/courtyard/villager-woman.webp');
+ background-position:left center;
+ background-size:400% 100%;
+}
+.courtyard-npc .courtyard-npc-art {
+ position:absolute;
+ bottom:18%;
+ width:57%;
+ height:95%;
+ z-index:-1;
+}
+.has-world .courtyard-npc .courtyard-npc-art {display:none}
+#modal[data-view="courtyard-dialogue"] {width:min(420px,calc(100vw - 20px))}
+.courtyard-dialogue {
+ display:grid;
+ grid-template-columns:clamp(64px,22vw,100px) minmax(0,1fr);
+ align-items:center;
+ gap:12px;
+}
+.courtyard-dialogue .courtyard-npc-art {height:auto;aspect-ratio:3/5}
+#modal .courtyard-dialogue p {font-size:16px;line-height:1.45;margin:0}

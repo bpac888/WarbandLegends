@@ -1,0 +1,86 @@
+/* Slow portrait movement, with a localized glow and a few drifting particles. */
+.champion-showcase:has(> .mythical-portrait-effects) { isolation:isolate; }
+.champion-showcase:has(> .mythical-portrait-effects) > img {
+ transform-origin:50% 42%;
+ animation:mythical-portrait-drift 11s ease-in-out infinite;
+}
+.mythical-portrait-effects {
+ position:absolute;
+ inset:0;
+ z-index:1;
+ overflow:hidden;
+ pointer-events:none;
+}
+.mythical-portrait-light {
+ position:absolute;
+ left:var(--light-x);
+ top:var(--light-y);
+ width:48%;
+ aspect-ratio:1;
+ border-radius:50%;
+ background:radial-gradient(ellipse,rgb(var(--portrait-light) / .52),rgb(var(--portrait-light) / .14) 43%,transparent 72%);
+ mix-blend-mode:screen;
+ transform:translate(-50%,-50%);
+ animation:mythical-light-pulse 6.8s ease-in-out infinite;
+}
+.mythical-portrait-mote {
+ position:absolute;
+ left:calc(12% + var(--mote) * 14%);
+ bottom:calc(8% + var(--row) * 12%);
+ width:3px;
+ aspect-ratio:1;
+ border-radius:50%;
+ background:rgb(var(--portrait-light));
+ box-shadow:0 0 5px 1px rgb(var(--portrait-light) / .64);
+ opacity:0;
+ animation:mythical-mote-rise 6.2s ease-in-out infinite;
+ animation-delay:calc(var(--mote) * -1.1s);
+}
+[data-portrait-motion="snow"] .mythical-portrait-mote {
+ top:calc(8% + var(--row) * 13%);
+ bottom:auto;
+ width:2px;
+ animation-name:mythical-snowfall;
+}
+[data-portrait-motion="arc"] .mythical-portrait-mote {
+ bottom:calc(26% + var(--row) * 13%);
+ animation-name:mythical-mote-arc;
+}
+[data-portrait-motion="motes"] .mythical-portrait-mote {
+ animation-duration:8s;
+ box-shadow:0 0 8px 2px rgb(var(--portrait-light) / .47);
+}
+@keyframes mythical-portrait-drift {
+ 0%,100%{transform:scale(1.01)}
+ 47%{transform:scale(1.045) translate(-.5%,.35%)}
+}
+@keyframes mythical-light-pulse {
+ 0%,100%{opacity:.22;transform:translate(-50%,-50%) scale(.82)}
+ 45%{opacity:.65;transform:translate(-50%,-50%) scale(1.13)}
+ 70%{opacity:.38;transform:translate(-50%,-50%) scale(.98)}
+}
+@keyframes mythical-mote-rise {
+ 14%{opacity:.7}
+ 75%{opacity:.25}
+ 100%{transform:translate(13px,-55px);opacity:0}
+}
+@keyframes mythical-snowfall {
+ 20%{opacity:.7}
+ 80%{opacity:.35}
+ 100%{transform:translate(-18px,66px);opacity:0}
+}
+@keyframes mythical-mote-arc {
+ 20%{opacity:.65}
+ 54%{transform:translate(23px,-18px);opacity:.48}
+ 100%{transform:translate(45px,-8px);opacity:0}
+}
+.menu-motion-paused :is(.champion-showcase:has(> .mythical-portrait-effects) > img,.mythical-portrait-effects > i),
+body:has(#modal[open]) :is(.champion-showcase:has(> .mythical-portrait-effects) > img,.mythical-portrait-effects > i) {
+ animation-play-state:paused;
+}
+body.reduce-animation .champion-showcase:has(> .mythical-portrait-effects) > img {animation:none}
+body.reduce-animation .mythical-portrait-effects {display:none}
+@media(prefers-reduced-motion:reduce) {
+ .champion-showcase:has(> .mythical-portrait-effects) > img {animation:none}
+ .mythical-portrait-effects {display:none}
+}

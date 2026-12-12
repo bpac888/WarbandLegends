@@ -22,16 +22,21 @@ const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message)
  const ready=async()=>{await page.locator('.arena-fighter>img').evaluate(i=>i.decode());await page.waitForFunction(()=>getComputedStyle(document.querySelector('.arena-fighter')).visibility!=='hidden');await settle();};
  const swipe=async(dx,dy=0)=>{const b=await page.locator('.arena-floor').boundingBox(),x=b.x+b.width/2-dx/2,y=b.y+b.height*.55-dy/2;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let n=1;n<=6;n++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*n/6,y:y+dy*n/6}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
  await go('arena');await ready();await page.evaluate(()=>window.arenaPainting=document.querySelector('.arena-scene-art'));
- const before=await page.locator('.arena-scene').boundingBox();
+ const sceneGeometry=()=>page.locator('.arena-scene').evaluate(scene=>{
+  const {width,height,left,top}=scene.getBoundingClientRect();
+  return {width,height,x:left+window.scrollX,y:top+window.scrollY};
+ });
+ const before=await sceneGeometry();
  const imageMotion=()=>page.locator('.arena-fighter>img').evaluate(i=>getComputedStyle(i).transform);
- const startMotion=await imageMotion(),startGlow=await page.locator('.glow-left').evaluate(e=>getComputedStyle(e).opacity);
- await page.waitForTimeout(750);assert.notEqual(await imageMotion(),startMotion,'rival should breathe gently');assert.notEqual(await page.locator('.glow-left').evaluate(e=>getComputedStyle(e).opacity),startGlow,'firelight should flicker');
- assert.deepEqual(await page.locator('.arena-scene').boundingBox(),before,'animation must not shift the layout');
+ const shadowMotion=()=>page.locator('.arena-rival-shadow').evaluate(e=>getComputedStyle(e).transform);
+ const startMotion=await imageMotion(),startShadow=await shadowMotion(),startGlow=await page.locator('.glow-left').evaluate(e=>getComputedStyle(e).opacity);
+ await page.waitForTimeout(750);assert.notEqual(await imageMotion(),startMotion,'rival should shift its stance');assert.notEqual(await shadowMotion(),startShadow,'the shadow follows the stance');assert.notEqual(await page.locator('.glow-left').evaluate(e=>getComputedStyle(e).opacity),startGlow,'firelight should flicker');
+ assert.deepEqual(await sceneGeometry(),before,'animation must not shift the layout');
  await swipe(-150);assert.equal(await index(),1);await ready();await swipe(150);assert.equal(await index(),0);await ready();
  await swipe(0,90);assert.equal(await index(),0);
  await page.locator('.arena-floor').focus();await page.keyboard.press('ArrowLeft');assert.equal(await index(),8);await ready();await page.keyboard.press('ArrowRight');assert.equal(await index(),0);await page.keyboard.press('End');assert.equal(await index(),8);await page.keyboard.press('Home');assert.equal(await index(),0);
  await page.locator('.arena-next').evaluate(b=>{for(let n=0;n<22;n++)b.click();});assert.equal(await index(),4);await ready();assert.ok((await page.locator('.arena-challenge').getAttribute('data-stage')).endsWith(ARENA_RIVALS[4].preset_id));assert.ok((await page.locator('.arena-fighter>img').getAttribute('src')).includes(ARENA_RIVALS[4].preset_id));
- assert.ok(await page.evaluate(()=>window.arenaPainting===document.querySelector('.arena-scene-art')));assert.deepEqual(await page.locator('.arena-scene').boundingBox(),before);
+ assert.ok(await page.evaluate(()=>window.arenaPainting===document.querySelector('.arena-scene-art')));assert.deepEqual(await sceneGeometry(),before);
  for(const [width,height] of [[320,700],[390,844],[430,932],[760,1000],[1440,1000],[844,390],[568,320]]){
   await page.setViewportSize({width,height});await go('arena');await ready();
   assert.equal(await page.locator('.arena-fighter>img').count(),1);assert.equal(await page.locator('.arena-challenge').count(),1);
@@ -46,8 +51,8 @@ const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message)
   await page.screenshot({path:root+`artifacts/arena-scene-${width}x${height}.png`,fullPage:true});
  }
  await page.setViewportSize({width:390,height:844});await go('arena');await page.locator('.arena-floor').focus();await page.keyboard.press('Home');
- for(const n of [0,4,8]){await page.locator('.arena-floor').focus();await page.keyboard.press('Home');for(let k=0;k<n;k++)await page.keyboard.press('ArrowRight');await ready();const r=ARENA_RIVALS[n];await page.locator('.arena-challenge').click();assert.equal(await page.locator('#modal-title').innerText(),r.player_name);assert.ok(await page.getByRole('button',{name:'Confirm',exact:true}).isEnabled());assert.equal(await page.locator('#modal .encounter-preview,#modal .encounter-tactics,#modal .recommended-level').count(),0);assert.ok((await page.locator('#modal').boundingBox()).height<190);assert.equal(await page.locator('#modal .modal-body button').count(),1);assert.equal(await page.locator('.arena-fighter>img').evaluate(i=>getComputedStyle(i).animationPlayState),'paused');await page.screenshot({path:root+`artifacts/arena-confirm-${n}.png`});await page.locator('[data-action="close"]').first().click();}
- await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.arena-next').click();await ready();assert.equal(await page.locator('.arena-fighter').evaluate(e=>e.getAnimations().length),0);assert.equal(await page.locator('.arena-fighter>img').evaluate(e=>e.getAnimations().length),0);assert.equal(await page.locator('.arena-environment-life').evaluate(e=>e.getAnimations({subtree:true}).length),0);
+ for(const n of [0,4,8]){await page.locator('.arena-floor').focus();await page.keyboard.press('Home');for(let k=0;k<n;k++)await page.keyboard.press('ArrowRight');await ready();const r=ARENA_RIVALS[n];await page.locator('.arena-challenge').click();assert.equal(await page.locator('#modal-title').innerText(),r.player_name);assert.ok(await page.getByRole('button',{name:'Confirm',exact:true}).isEnabled());assert.equal(await page.locator('#modal .encounter-preview,#modal .encounter-tactics,#modal .recommended-level').count(),0);assert.ok((await page.locator('#modal').boundingBox()).height<225);assert.ok(await page.locator('#modal .entry-current-team summary').isVisible());assert.equal(await page.locator('#modal .modal-body button:visible').count(),1);assert.equal(await page.locator('.arena-fighter>img').evaluate(i=>getComputedStyle(i).animationPlayState),'paused');await page.screenshot({path:root+`artifacts/arena-confirm-${n}.png`});await page.locator('[data-action="close"]').first().click();}
+ await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.arena-next').click();await ready();assert.equal(await page.locator('.arena-fighter').evaluate(e=>e.getAnimations().length),0);assert.equal(await page.locator('.arena-fighter>img').evaluate(e=>e.getAnimations().length),0);assert.equal(await page.locator('.arena-rival-shadow').evaluate(e=>e.getAnimations().length),0);assert.equal(await page.locator('.arena-environment-life').evaluate(e=>e.getAnimations({subtree:true}).length),0);
  // Start the selected rival's actual encounter and preserve normal 1-Energy entry.
  const chosen=ARENA_RIVALS[await index()];const energyBefore=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).energy,PROFILE_KEY);
  await page.locator('.arena-challenge').click();await page.getByRole('button',{name:'Confirm',exact:true}).click();await page.locator('.board').waitFor();assert.equal(await page.locator('.enemy-unit').count(),4);

@@ -1,17 +1,18 @@
-import {EVENT_BOSSES} from './special-events.js?v=0.53.11';
-import {TITANS,TITAN_RULES} from './titan-catalog.js?v=0.53.11';
-import {CHAMPIONSHIP_RULES} from './championship-catalog.js?v=0.53.11';
-import {initializeWeekly,weeklyRunes,weeklyDamage,weeklyCopy,weeklyMirror,weeklyBeforeEnemies,weeklyFinish,weeklyAfterAction,weeklyUnitSpecial} from './weekly-combat.js?v=0.53.11';
-import {weeklyWindow,weeklyDetails,validWeeklyBattle} from './weekly.js?v=0.53.11';
-import {factionRule,initializeFactionBonuses,factionUpkeep,validFactionState} from './faction-bonuses.js?v=0.53.11';
-import {awakenedStats,normalLevelCap,ASCENSION_CAPS,LIMIT_BREAK_BUFF_TURNS} from './ascension.js?v=0.53.11';
-import {specialPlan,describeSpecial,specialTargeting,enemyTargetLabel} from './special-plan.js?v=0.53.11';
-import {SCENARIOS,validScenario} from './chapter.js?v=0.53.11';
+import {skillBonuses} from './skill-trees.js?v=0.53.12';
+import {EVENT_BOSSES} from './special-events.js?v=0.53.12';
+import {TITANS,TITAN_RULES} from './titan-catalog.js?v=0.53.12';
+import {CHAMPIONSHIP_RULES} from './championship-catalog.js?v=0.53.12';
+import {initializeWeekly,weeklyRunes,weeklyDamage,weeklyCopy,weeklyMirror,weeklyBeforeEnemies,weeklyFinish,weeklyAfterAction,weeklyUnitSpecial} from './weekly-combat.js?v=0.53.12';
+import {weeklyWindow,weeklyDetails,validWeeklyBattle} from './weekly.js?v=0.53.12';
+import {factionRule,initializeFactionBonuses,factionUpkeep,validFactionState} from './faction-bonuses.js?v=0.53.12';
+import {normalLevelCap,ASCENSION_CAPS,LIMIT_BREAK_BUFF_TURNS} from './ascension.js?v=0.53.12';
+import {specialPlan,describeSpecial,specialTargeting,enemyTargetLabel} from './special-plan.js?v=0.53.12';
+import {SCENARIOS,validScenario} from './chapter.js?v=0.53.12';
 // Pure, deterministic combat. No network, UI, original-game API, or shared saves.
-import {EFFECTS,BUFFS,DEBUFFS,DOTS,OPPOSITES,effectName} from './effects.js?v=0.53.11';
-import {statsAtLevel,levelCap} from './development.js?v=0.53.11';
-import {CAMPAIGN_STAGES,getEncounter,encounterAppearance,enemyLanes} from './encounters.js?v=0.53.11';
-export {effectName} from './effects.js?v=0.53.11';
+import {EFFECTS,BUFFS,DEBUFFS,DOTS,OPPOSITES,effectName} from './effects.js?v=0.53.12';
+import {statsAtLevel,levelCap,championStats} from './development.js?v=0.53.12';
+import {CAMPAIGN_STAGES,getEncounter,encounterAppearance,enemyLanes} from './encounters.js?v=0.53.12';
+export {effectName} from './effects.js?v=0.53.12';
 export const VERSION = 3;
 export const COLS = 7, ROWS = 5, SIZE = COLS * ROWS;
 export const COLORS = ['red', 'green', 'blue', 'yellow', 'purple'];
@@ -87,7 +88,7 @@ export function createBattle(roster,teamIds,stageId=STAGES[0].id,seed=Date.now()
   const state={version:VERSION,id:`runes-${seed>>>0}-${stage.id}`,stageId,rng:seed>>>0||1,nextTile:1,eventId:0,moves:0,cascades:0,phase:'playing',log:[],heroes:teamIds.map((id,i)=>makeUnit(byId.get(id),'hero',i)),enemies:[]};
   if(options.progression){
     state.progression=true;state.sandbox=options.sandbox===true;
-    for(const hero of state.heroes){const source=byId.get(hero.id);hero.level=state.sandbox?normalLevelCap(source):Math.max(1,Math.min(levelCap(source),Math.trunc(options.levels?.[hero.id])||1));const tier=state.sandbox?0:Math.max(0,Math.min(ASCENSION_CAPS[source.rarity].length-1,Math.trunc(options.ascensions?.[hero.id])||0));const rank=!state.sandbox&&source.rarity!=='common'&&tier===ASCENSION_CAPS[source.rarity].length-1&&Number.isInteger(options.awakenings?.[hero.id])?Math.max(0,Math.min(2,options.awakenings[hero.id])):0;if(rank)hero.awakening=rank;Object.assign(hero,awakenedStats(statsAtLevel(source,hero.level),rank,tier));hero.maxHp=hero.hp;}
+    for(const hero of state.heroes){const source=byId.get(hero.id);hero.level=state.sandbox?normalLevelCap(source):Math.max(1,Math.min(levelCap(source),Math.trunc(options.levels?.[hero.id])||1));const tier=state.sandbox?0:Math.max(0,Math.min(ASCENSION_CAPS[source.rarity].length-1,Math.trunc(options.ascensions?.[hero.id])||0));const rank=!state.sandbox&&source.rarity!=='common'&&tier===ASCENSION_CAPS[source.rarity].length-1&&Number.isInteger(options.awakenings?.[hero.id])?Math.max(0,Math.min(2,options.awakenings[hero.id])):0;if(rank)hero.awakening=rank;Object.assign(hero,championStats(source,hero.level,rank,tier,state.sandbox||stage.loanTeam?null:options.heroSkills?.[hero.id]));hero.maxHp=hero.hp;}
   }
   if(stage.mode==='weekly')state.weeklyKey=weeklyKey;
   if(stage.loanTeam){state.progression=true;state.sandbox=options.sandbox===true;for(const h of state.heroes){delete h.awakening;h.level=Math.min(stage.loanLevel,levelCap(byId.get(h.id)));Object.assign(h,statsAtLevel(byId.get(h.id),h.level));h.maxHp=h.hp;}}
@@ -102,7 +103,7 @@ export function createBattle(roster,teamIds,stageId=STAGES[0].id,seed=Date.now()
   if(options.progression||!['ashen-gate','frozen-pass','veil-sanctum'].includes(stage.id)){const stats=stage.stats;for(const [i,enemy]of state.enemies.entries()){enemy.hp=enemy.maxHp=Math.round(stats[0]*(i===1?(stage.bossHp||1.15):['dungeon','event'].includes(stage.mode)?.65:1));enemy.atk=Math.round(stats[1]*(['dungeon','event'].includes(stage.mode)&&i!==1?.75:1));enemy.def=stats[2];}}
   if(stage.mode==='championships'){
     state.championship={id:options.matchId,practice:options.practice===true};
-    for(const enemy of state.enemies){enemy.championshipDefender=true;const source=byId.get(enemy.id),d=options.defense;enemy.level=Math.max(1,Math.min(levelCap(source),Math.trunc(d.levels?.[enemy.id])||1));const tier=Math.max(0,Math.min(ASCENSION_CAPS[source.rarity].length-1,Math.trunc(d.ascensions?.[enemy.id])||0)),rank=source.rarity!=='common'&&tier===ASCENSION_CAPS[source.rarity].length-1?Math.max(0,Math.min(2,Math.trunc(d.awakenings?.[enemy.id])||0)):0;if(rank)enemy.awakening=rank;Object.assign(enemy,awakenedStats(statsAtLevel(source,enemy.level),rank,tier));enemy.maxHp=enemy.hp;}
+    for(const enemy of state.enemies){enemy.championshipDefender=true;const source=byId.get(enemy.id),d=options.defense;enemy.level=Math.max(1,Math.min(levelCap(source),Math.trunc(d.levels?.[enemy.id])||1));const tier=Math.max(0,Math.min(ASCENSION_CAPS[source.rarity].length-1,Math.trunc(d.ascensions?.[enemy.id])||0)),rank=source.rarity!=='common'&&tier===ASCENSION_CAPS[source.rarity].length-1?Math.max(0,Math.min(2,Math.trunc(d.awakenings?.[enemy.id])||0)):0;if(rank)enemy.awakening=rank;Object.assign(enemy,championStats(source,enemy.level,rank,tier,d.heroSkills?.[enemy.id]));enemy.maxHp=enemy.hp;}
   }
   if(['titans','special-event'].includes(stage.mode)){
     const titan=stage.mode==='special-event'?EVENT_BOSSES[stage.raidIndex]:TITANS[stage.titanIndex],enemy=state.enemies[0];if(stage.mode==='special-event')state.specialEvent={eventId:stage.eventId,key:options.titanMonth};state.titan={month:options.titanMonth,index:stage.raidIndex??stage.titanIndex,initialHp:options.titanHp||titan.health};state.championship={id:options.matchId,practice:false};enemy.titanBoss=true;enemy.name=titan.name;enemy.portrait=titan.art;enemy.color=titan.color;enemy.dualColors=titan.dualColors;enemy.neutralAffinity=!!titan.dualColors;enemy.passive=null;enemy.faction='titan';enemy.role='attack';enemy.special=clone(titan.special);enemy.manaSpeed='slow';enemy.manaMax=12;enemy.maxHp=options.titanMaxHp||titan.health;enemy.hp=options.titanHp||titan.health;
@@ -122,6 +123,16 @@ export function createBattle(roster,teamIds,stageId=STAGES[0].id,seed=Date.now()
   if(state.progression&&!state.sandbox)for(const hero of [...state.heroes,...(state.championship?state.enemies:[])])if(hero.awakening===2){
     const power={attack:'inc_atk',defense:'inc_def',support:'mana_surge'}[hero.role];
     if(power)applyEffect(state,hero,hero,power,LIMIT_BREAK_BUFF_TURNS);
+  }
+  if(state.progression&&!state.sandbox&&!stage.loanTeam){
+    const grant=(units,skills)=>{
+      for(const unit of units){
+        const {mana}=skillBonuses(skills?.[unit.id],unit.level,unit.role);
+        if(mana)gainMana(unit,mana,{flat:true});
+      }
+    };
+    grant(state.heroes,options.heroSkills);
+    if(stage.mode==='championships')grant(state.enemies,options.defense.heroSkills);
   }
   initializeFactionBonuses(state,{roll:()=>roll(state),log:(...args)=>message(state,...args),gainMana});
   if(state.championship&&!state.titan)initializeFactionBonuses({...state,heroes:state.enemies},{roll:()=>roll(state),log:(...args)=>message(state,...args),gainMana});

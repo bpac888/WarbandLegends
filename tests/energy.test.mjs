@@ -28,7 +28,7 @@ test('a daily refill is all at once at midnight, only once per day, with no grad
  const summer={...p,energyDate:'2026-10-19'};assert.equal(energyStatus(summer,new Date('2026-10-20T06:59:59Z')).current,2);assert.equal(energyStatus(summer,new Date('2026-10-20T07:00:00Z')).current,51);
 });
 test('profile level-ups refill immediately, including multi-level gains, but ordinary XP does not',()=>{
- const p={...fresh(),energy:0};const partial=addAccountXp(p,50);assert.equal(partial.energy,0);
+ const p={...fresh(),energy:0,energyDate:playerDate()};const partial=addAccountXp(p,50);assert.equal(partial.energy,0);
  const level2=addAccountXp(partial,50);assert.equal(level2.energy,52);
  const level50=addAccountXp(p,accountThreshold(50));assert.equal(level50.energy,100);
 });

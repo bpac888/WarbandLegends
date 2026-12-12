@@ -1,6 +1,6 @@
-import {LOOT_TICKET_ART} from './loot-ticket-item.js?v=0.53.11';
-import {energyCost,energyStatus} from './keeper.js?v=0.53.11';
-import {materialArt,materialById} from './ascension.js?v=0.53.11';
+import {LOOT_TICKET_ART} from './loot-ticket-item.js?v=0.53.12';
+import {energyCost,energyStatus} from './keeper.js?v=0.53.12';
+import {materialArt,materialById} from './ascension.js?v=0.53.12';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function lootTicketEntry(profile,stage){
  if(stage.mode!=='campaign'||profile.openRoster||!profile.cleared.includes(stage.id))return '';

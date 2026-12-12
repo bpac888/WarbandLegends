@@ -1,14 +1,16 @@
-import {createCourtyardScenery,createCourtyardGround,createCourtyardSky,COURTYARD_SCENERY} from './courtyard-scenery.js?v=0.53.11';
-import {courtyardLife} from './courtyard-life.js?v=0.53.11';
-import {COURTYARD_START,COURTYARD_PLACES,EYE_HEIGHT,pointOnPath,wrapAngle,walkCourtyard,stepCourtyard,approachPlace,distanceTo,projectCourtyardPoint,projectDoorPoster} from './courtyard.js?v=0.53.11';
-import {wantedPoster} from './courtyard-ui.js?v=0.53.11';
-import {playerDate} from './keeper.js?v=0.53.11';
+import {COURTYARD_NPCS} from './courtyard-npcs.js?v=0.53.12';
+import {createCourtyardScenery,createCourtyardGround,createCourtyardSky,COURTYARD_SCENERY} from './courtyard-scenery.js?v=0.53.12';
+import {courtyardLife} from './courtyard-life.js?v=0.53.12';
+import {COURTYARD_START,COURTYARD_PLACES,EYE_HEIGHT,pointOnPath,wrapAngle,walkCourtyard,stepCourtyard,approachPlace,distanceTo,projectCourtyardPoint,projectDoorPoster} from './courtyard.js?v=0.53.12';
+import {wantedPoster} from './courtyard-ui.js?v=0.53.12';
+import {playerDate} from './keeper.js?v=0.53.12';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const artUrl=name=>new URL('../assets/courtyard/'+name,import.meta.url).href;
 
 // A disposable viewer. It never reads storage or owns profile/reward logic.
-export function mountCourtyard(root,{profile,onNavigate,onProfile,isPaused=()=>false}){
+export function mountCourtyard(root,{profile,onNavigate,onProfile,onTalk,isPaused=()=>false}){
  const state={...COURTYARD_START},target={...state},abort=new AbortController(),options={signal:abort.signal},buttons=new Map([...root.querySelectorAll('[data-courtyard-target]')].map(b=>[b.dataset.courtyardTarget,b]));
+ const npcButtons=new Map([...root.querySelectorAll('[data-courtyard-npc]')].map(b=>[b.dataset.courtyardNpc,b]));
  const canvas=root.querySelector('canvas'),backdrop=root.querySelector('.courtyard-backdrop'),live=root.querySelector('.courtyard-live'),placeName=root.querySelector('.courtyard-place'),compass=root.querySelector('.courtyard-compass i');
  let alive=true,graphics=null,frame=0,lastDraw=0,width=1,height=1,fov=70,drag=null,activeKey=null,returnTimer=null,fallbackArt='';
  let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,7 +31,7 @@ export function mountCourtyard(root,{profile,onNavigate,onProfile,isPaused=()=>f
   if(distanceTo(state,place)>place.range+.12){Object.assign(target,approachPlace(target,place));dismissHint();live.textContent='Approaching '+place.name+'.';return;}
   if(id==='profile')onProfile();else if(id==='tavern')reset();else onNavigate(id);
  };
- root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.courtyardTarget;if(id){e.stopPropagation();activate(id);}else if(b.hasAttribute('data-courtyard-reset'))reset();},options);
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.courtyardNpc){if(!isPaused())onTalk?.(b.dataset.courtyardNpc);return;}const id=b.dataset.courtyardTarget;if(id){e.stopPropagation();activate(id);}else if(b.hasAttribute('data-courtyard-reset'))reset();},options);
  root.addEventListener('pointerdown',e=>{
   if(e.button!==0||isPaused()||e.target.closest('button'))return;
   const zone=e.target.closest('[data-stick]');
@@ -73,6 +75,15 @@ export function mountCourtyard(root,{profile,onNavigate,onProfile,isPaused=()=>f
   const ease=reduce?1:.24;for(const axis of ['x','z','pitch'])state[axis]+=(target[axis]-state[axis])*ease;state.yaw=wrapAngle(state.yaw+wrapAngle(target.yaw-state.yaw)*ease);
   root.dataset.x=state.x.toFixed(3);root.dataset.z=state.z.toFixed(3);root.dataset.yaw=state.yaw.toFixed(3);
   if(graphics&&!graphics.lost)graphics.render(state,now,reduce);else{const facing=[...COURTYARD_SCENERY.map(p=>({...p,...pointOnPath(p.u,p.id==='championships'?15:9)})),COURTYARD_PLACES.find(p=>p.id==='tavern')].sort((a,b)=>Math.abs(wrapAngle(Math.atan2(-(a.x-state.x),-(a.z-state.z))-state.yaw))-Math.abs(wrapAngle(Math.atan2(-(b.x-state.x),-(b.z-state.z))-state.yaw)))[0];const art=facing?.art||'./assets/courtyard/tavern.webp';if(fallbackArt!==art){fallbackArt=art;backdrop.style.backgroundImage=`url("${new URL(art,document.baseURI).href}")`;}backdrop.style.backgroundSize='cover';backdrop.style.backgroundPosition=`50% ${50+state.pitch*35}%`;}
+  const people=graphics&&!graphics.lost?graphics.npcPositions():COURTYARD_NPCS.map(npc=>({...npc,y:1.25,opacity:1}));
+  for(const npc of people){
+   const button=npcButtons.get(npc.id),point=projectCourtyardPoint(npc,state,width,height,fov);
+   button.hidden=!point||point.x<28||point.x>width-28||point.y<40||point.y>height-90||npc.opacity<.5||distanceTo(state,npc)>9;
+   if(button.hidden)continue;
+   button.style.left=point.x+'px';
+   button.style.top=point.y+'px';
+   button.style.setProperty('--npc-size',clamp(point.focal/point.depth*1.05,44,170)+'px');
+  }
   compass.style.transform=`rotate(${state.yaw}rad)`;
   let nearest=null,nearestAngle=.6;
   for(const place of COURTYARD_PLACES){const button=buttons.get(place.id),p=projectCourtyardPoint(place,state,width,height,fov),distance=distanceTo(state,place),near=distance<=place.range+.12;
@@ -92,11 +103,11 @@ export function mountCourtyard(root,{profile,onNavigate,onProfile,isPaused=()=>f
  const image=new Image();image.onload=()=>{if(!graphics)markReady();};image.onerror=markReady;image.src=artUrl('garden-perimeter.webp');
  buildGraphics(canvas).then(view=>{if(!alive){view?.destroy();return;}graphics=view;if(view){root.classList.add('has-world');view.resize(width,height,fov);}else root.classList.add('courtyard-flat');markReady();}).catch(()=>{root.classList.add('courtyard-flat');markReady();});
  frame=requestAnimationFrame(render);
- return {getState:()=>({...state}),updateProfile,reset,destroy(){if(!alive)return;alive=false;abort.abort();observer.disconnect();stopInput();clearTimeout(returnTimer);cancelAnimationFrame(frame);graphics?.destroy();image.onload=image.onerror=null;}};
+ return {resize,getState:()=>({...state}),updateProfile,reset,destroy(){if(!alive)return;alive=false;abort.abort();observer.disconnect();stopInput();clearTimeout(returnTimer);cancelAnimationFrame(frame);graphics?.destroy();image.onload=image.onerror=null;}};
 }
 
 async function buildGraphics(canvas){
- const THREE=await import('./vendor/three.module.js?v=0.53.11');
+ const THREE=await import('./vendor/three.module.js?v=0.53.12');
  let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});}catch{return null;}
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x729bbb);
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(70,1,.1,90),textures=[],loader=new THREE.TextureLoader();camera.rotation.order='YXZ';
@@ -112,6 +123,6 @@ async function buildGraphics(canvas){
  const points=new Float32Array(72);for(let i=0;i<24;i++){points[i*3]=Math.sin(i*7.3)*7;points[i*3+1]=.7+(i%7)*.43;points[i*3+2]=Math.cos(i*3.9)*7;}
  const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(points,3));const dust=new THREE.Points(dustGeometry,new THREE.PointsMaterial({map:sparkle,size:.065,transparent:true,depthWrite:false,opacity:.65,color:0xffe3a0}));scene.add(dust);
  let dead=false,lost=false,lastPose='';canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;canvas.closest('.courtyard-scene')?.classList.remove('has-world');});
- return {get lost(){return lost;},resize(w,h,fov){if(dead)return;lastPose='';camera.aspect=w/h;camera.fov=fov;camera.updateProjectionMatrix();renderer.setSize(w,h,false);},render(s,now,reduced){if(dead||lost)return;const pose=[s.x,s.z,s.pitch,s.yaw].join(',');if(reduced&&pose===lastPose)return;lastPose=pose;camera.position.set(s.x,EYE_HEIGHT,s.z);camera.rotation.set(s.pitch,s.yaw,0,'YXZ');animationTime+=previousFrame===null?0:Math.min((now-previousFrame)/1000,.06);previousFrame=now;if(!reduced){dust.position.y=Math.sin(animationTime*.22)*.13;}scenery.material.uniforms.atmosphereTime.value=reduced?0:animationTime;life.animate(s,animationTime,reduced);renderer.render(scene,camera);},destroy(){if(dead)return;dead=true;life.dispose();scene.traverse(o=>{o.geometry?.dispose();for(const material of Array.isArray(o.material)?o.material:o.material?[o.material]:[])material.dispose();});textures.forEach(t=>t.dispose());renderer.dispose();renderer.forceContextLoss();}};
+ return {npcPositions:life.positions,get lost(){return lost;},resize(w,h,fov){if(dead)return;lastPose='';camera.aspect=w/h;camera.fov=fov;camera.updateProjectionMatrix();renderer.setSize(w,h,false);},render(s,now,reduced){if(dead||lost)return;const pose=[s.x,s.z,s.pitch,s.yaw].join(',');if(reduced&&pose===lastPose)return;lastPose=pose;camera.position.set(s.x,EYE_HEIGHT,s.z);camera.rotation.set(s.pitch,s.yaw,0,'YXZ');animationTime+=previousFrame===null?0:Math.min((now-previousFrame)/1000,.06);previousFrame=now;if(!reduced){dust.position.y=Math.sin(animationTime*.22)*.13;}scenery.material.uniforms.atmosphereTime.value=reduced?0:animationTime;life.animate(s,animationTime,reduced);renderer.render(scene,camera);},destroy(){if(dead)return;dead=true;life.dispose();scene.traverse(o=>{o.geometry?.dispose();for(const material of Array.isArray(o.material)?o.material:o.material?[o.material]:[])material.dispose();});textures.forEach(t=>t.dispose());renderer.dispose();renderer.forceContextLoss();}};
  }catch(error){textures.forEach(t=>t.dispose());renderer.dispose();renderer.forceContextLoss();throw error;}
 }

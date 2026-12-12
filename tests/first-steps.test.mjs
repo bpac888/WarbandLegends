@@ -20,3 +20,13 @@ test('ten summons and an early team change never strand the tutorial; early acti
 });
 
 test('Championship visit quest unlocks after the shop and its introduction is shown once',()=>{let p=defaultProfile();assert.equal(championshipLessonPending(p),false);p={...p,claimed:['tutorial-shop']};assert.equal(championshipLessonPending(p),true);assert.equal(championshipLessonPending({...p,openRoster:true}),false);p=recordTutorial(p,'championships');assert.equal(championshipLessonPending(normalizeProfile(p,roster)),false);assert.equal(questProgress(p,q('tutorial-championships')),1);const done=claim(p,'tutorial-championships');assert.equal(championshipLessonPending(done),false);assert.ok(claimQuest(done,'tutorial-championships',roster).error);});
+
+test('skipping hides guidance across reloads and preserves earned tutorial progress',()=>{
+ const p=recordTutorial(defaultProfile(),'special');
+ const skipped=normalizeProfile(recordTutorial(p,'skipped'),roster);
+ assert.equal(firstStepsHTML(skipped,'home'),'');
+ assert.equal(nextFirstStep(skipped),null);
+ assert.equal(skipped.tutorial.special,true);
+ assert.deepEqual(skipped.claimed,p.claimed);
+ assert.equal(nextFirstStep({...skipped,tutorial:{...skipped.tutorial,skipped:false}}).id,'practice');
+});

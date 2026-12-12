@@ -1,5 +1,5 @@
-import {ARENA_RIVALS} from './modes.js?v=0.53.11';
-import {TOKEN_ART} from './currency-art.js?v=0.53.11';
+import {ARENA_RIVALS} from './modes.js?v=0.53.12';
+import {TOKEN_ART} from './currency-art.js?v=0.53.12';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const arenaIndex=n=>((Math.trunc(n)||0)%ARENA_RIVALS.length+ARENA_RIVALS.length)%ARENA_RIVALS.length;
 export const rivalArt=r=>`./assets/arena/${r.preset_id}.webp`;
@@ -9,7 +9,7 @@ export function mountArenaScene(container,{selected=0,onSelect=()=>{}}={}){
  if(!container)return;let index=arenaIndex(selected),gesture=null,revision=0;const floor=container.querySelector('.arena-floor'),figure=container.querySelector('.arena-fighter'),image=figure.querySelector('img'),challenge=container.querySelector('.arena-challenge');
  const warm=()=>{for(const delta of [-1,1]){const next=new Image();next.src=rivalArt(ARENA_RIVALS[arenaIndex(index+delta)]);}};warm();
  function select(next,direction=1){index=arenaIndex(next);onSelect(index);const r=ARENA_RIVALS[index],job=++revision;container.dataset.rivalIndex=index;container.querySelector('.arena-rival-identity h2').textContent=r.player_name;container.querySelector('.arena-rival-rating').textContent=`${r.rating} Rating`;container.querySelector('.arena-rival-position').textContent=`${index+1} / ${ARENA_RIVALS.length}`;challenge.dataset.stage='arena-'+r.preset_id;challenge.setAttribute('aria-label','Challenge '+r.player_name);figure.getAnimations().forEach(a=>a.cancel());figure.style.visibility='hidden';image.alt=r.player_name+' stands across the arena';image.src=rivalArt(r);
- image.decode().catch(()=>{}).then(()=>{if(job!==revision||!container.isConnected)return;figure.style.visibility='visible';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)figure.animate([{opacity:0,transform:`translateX(${direction*24}px)`},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'});});warm();
+ image.decode().catch(()=>{}).then(()=>{if(job!==revision||!container.isConnected)return;figure.style.visibility='visible';if(!document.body.classList.contains('reduce-animation')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)figure.animate([{opacity:0,transform:`translateX(${direction*24}px)`},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'});});warm();
  }
  container.querySelectorAll('[data-arena-step]').forEach(button=>button.addEventListener('click',()=>{const d=Number(button.dataset.arenaStep);select(index+d,d);}));
  floor.addEventListener('keydown',event=>{const d={ArrowLeft:-1,ArrowRight:1}[event.key];if(d){event.preventDefault();select(index+d,d);}else if(event.key==='Home'||event.key==='End'){event.preventDefault();select(event.key==='Home'?0:ARENA_RIVALS.length-1);}});
