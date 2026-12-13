@@ -1,21 +1,21 @@
-import {learnedSkills} from './skill-trees.js?v=0.53.13';
-import {normalizeChampionshipProgress,validChampionshipProgress} from './championship-progress.js?v=0.53.13';
-import {validTeamPreferences} from './team-preferences.js?v=0.53.13';
-import {normalizeJournal} from './campaign-journal.js?v=0.53.13';
-import {normalizeWeekly,completeWeekly,validWeeklyProfile} from './weekly.js?v=0.53.13';
-import {tutorialState} from './tutorial.js?v=0.53.13';
-import {normalizePremiumItems,validPremiumItems,boostedGold} from './premium-items.js?v=0.53.13';
-import {normalizeTeams} from './teams.js?v=0.53.13';
-import {baseHeroId,validCopyId,heroForId,battleRoster,nextCopyId,splitLegacyCopies} from './hero-copies.js?v=0.53.13';
-import {defaultKeeper,normalizeKeeper,validKeeper,addAccountXp,accountBattleXp,bumpPath} from './keeper.js?v=0.53.13';
-import {GEM_LIMIT,INITIAL_GEMS,SUMMON_COST,TEN_SUMMON_COST,GEM_INTERVAL} from './economy.js?v=0.53.13';
-import {QUESTS,questProgress,claimQuest} from './quests.js?v=0.53.13';
+import {learnedSkills} from './skill-trees.js?v=0.53.14';
+import {normalizeChampionshipProgress,validChampionshipProgress} from './championship-progress.js?v=0.53.14';
+import {validTeamPreferences} from './team-preferences.js?v=0.53.14';
+import {normalizeJournal} from './campaign-journal.js?v=0.53.14';
+import {normalizeWeekly,completeWeekly,validWeeklyProfile} from './weekly.js?v=0.53.14';
+import {tutorialState} from './tutorial.js?v=0.53.14';
+import {normalizePremiumItems,validPremiumItems,boostedGold} from './premium-items.js?v=0.53.14';
+import {normalizeTeams} from './teams.js?v=0.53.14';
+import {baseHeroId,validCopyId,heroForId,battleRoster,nextCopyId,splitLegacyCopies} from './hero-copies.js?v=0.53.14';
+import {defaultKeeper,normalizeKeeper,validKeeper,addAccountXp,accountBattleXp,bumpPath} from './keeper.js?v=0.53.14';
+import {GEM_LIMIT,INITIAL_GEMS,SUMMON_COST,TEN_SUMMON_COST,GEM_INTERVAL} from './economy.js?v=0.53.14';
+import {QUESTS,questProgress,claimQuest} from './quests.js?v=0.53.14';
 export {QUESTS,questProgress,claimQuest,GEM_INTERVAL};
-import {ASCENSION_CAPS,MATERIALS,MATERIAL_LIMIT,currentLevelCap,materialDrops,addMaterials,validateAscension} from './ascension.js?v=0.53.13';
-import {defaultModes,normalizeModes,validateModes,modeReward,settleMode} from './mode-progression.js?v=0.53.13';
-import {ENCOUNTERS,DIFFICULTIES,getEncounter,entryError} from './encounters.js?v=0.53.13';
+import {ASCENSION_CAPS,MATERIALS,MATERIAL_LIMIT,currentLevelCap,materialDrops,addMaterials,validateAscension} from './ascension.js?v=0.53.14';
+import {defaultModes,normalizeModes,validateModes,modeReward,settleMode} from './mode-progression.js?v=0.53.14';
+import {ENCOUNTERS,DIFFICULTIES,getEncounter,entryError} from './encounters.js?v=0.53.14';
 // Local game-loop foundation. No purchases, original-game accounts or shared economy.
-import {addHeroXp,xpForLevel,levelCap,heroDevelopment} from './development.js?v=0.53.13';
+import {addHeroXp,xpForLevel,levelCap,heroDevelopment} from './development.js?v=0.53.14';
 export const PROFILE_VERSION=13;
 export const CAMPAIGN_REWARDS=Object.freeze(Object.fromEntries(ENCOUNTERS.map(e=>[e.id,e.rewards])));
 // Runa joins a rescue party: one element each, with Commons for early training.

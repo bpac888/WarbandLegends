@@ -1,6 +1,6 @@
-import {COURTYARD_RADIUS} from './courtyard.js?v=0.53.13';
-import {COURTYARD_NPCS} from './courtyard-npcs.js?v=0.53.13';
-import {createCourtyardBird,animateCourtyardBird} from './courtyard-birds.js?v=0.53.13';
+import {COURTYARD_RADIUS} from './courtyard.js?v=0.53.14';
+import {COURTYARD_NPCS} from './courtyard-npcs.js?v=0.53.14';
+import {createCourtyardBird,animateCourtyardBird} from './courtyard-birds.js?v=0.53.14';
 const WALKER_SPEED=.6, WALKER_LIMIT=COURTYARD_RADIUS-.55, WALKER_DURATION=2*WALKER_LIMIT/WALKER_SPEED;
 
 // Billboards face the viewer's position, while the art faces its projected travel.

@@ -1,5 +1,5 @@
-import {SPECIAL_EVENTS,EVENT_ATTEMPTS,eventWindow} from './modes.js?v=0.53.13';
-import {pacificMidnight} from './competition-calendar.js?v=0.53.13';
+import {SPECIAL_EVENTS,EVENT_ATTEMPTS,eventWindow} from './modes.js?v=0.53.14';
+import {pacificMidnight} from './competition-calendar.js?v=0.53.14';
 export const SPECIAL_EVENT_RULES={attacks:EVENT_ATTEMPTS,moves:30,percentHealthBase:50000};
 const special=(name,damage,effects)=>({name,charging:false,levels:[{level:1,speed:'slow',tiles:12,target:'enemy',damage,healing:0,healScope:'allies',aoe:true,effects}]});
 export const EVENT_BOSSES=[
