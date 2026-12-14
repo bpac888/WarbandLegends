@@ -787,8 +787,8 @@
       "usage": "detail",
       "source": "Redrawn character poses based on the original champion portrait",
       "path": "assets/cinematics/mythical-nayara-deep-well.mp4",
-      "bytes": 1238260,
-      "sha256": "ee1df5ab7fcaa3007d291744fa7d6857b2a7ea07a8c5a222b166f293f052bb05",
+      "bytes": 922043,
+      "sha256": "2402e29b03b0bdf57a66b868d2d0c2d6916b227c5d24156b5988b097235145aa",
       "probe": {
         "programs": [],
         "stream_groups": [],

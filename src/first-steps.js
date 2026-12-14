@@ -1,5 +1,5 @@
-import {SUMMON_COST} from './economy.js?v=0.53.14';
-import {tutorialState,tutorialFinished,TUTORIAL_QUESTS,tutorialProgress} from './tutorial.js?v=0.53.14';
+import {SUMMON_COST} from './economy.js?v=0.53.15';
+import {tutorialState,tutorialFinished,TUTORIAL_QUESTS,tutorialProgress} from './tutorial.js?v=0.53.15';
 const reward=(quest,title)=>({id:'quest',quest,title:'Quest reward ready',text:title,label:'Collect Quest Reward',page:'quests'});
 export function nextFirstStep(p){
  if(p.openRoster||p.tutorial?.skipped||tutorialFinished(p))return null;

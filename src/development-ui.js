@@ -1,8 +1,8 @@
-import {skillTreePanel} from './skill-tree-ui.js?v=0.53.14';
-import {ascensionPanel} from './ascension-ui.js?v=0.53.14';
-import {trainingQuote,developedChampion,heroDevelopment} from './development.js?v=0.53.14';
-import {ASCENSION_CAPS,ascensionTier,awakeningRank,tierLevel} from './ascension.js?v=0.53.14';
-import {glyph} from './card-ui.js?v=0.53.14';
+import {skillTreePanel} from './skill-tree-ui.js?v=0.53.15';
+import {ascensionPanel} from './ascension-ui.js?v=0.53.15';
+import {trainingQuote,developedChampion,heroDevelopment} from './development.js?v=0.53.15';
+import {ASCENSION_CAPS,ascensionTier,awakeningRank,tierLevel} from './ascension.js?v=0.53.15';
+import {glyph} from './card-ui.js?v=0.53.15';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function levelMark(champion,profile,{preview=false,showTier=true}={}){const owned=!!profile.collection[champion.id]&&!preview,d=heroDevelopment(profile,champion),stage=tierLevel(profile,champion,d.level);return `<span class="hero-level-mark" title="${owned?'Ascension tier and level':'Maximum-level codex preview'}">${owned?`${showTier?`T${stage.tier} · `:''}Lv. ${stage.level}`:'MAX'}</span>`;}
 export function rankTrack(champion,profile,{preview=false}={}){
